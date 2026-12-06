@@ -128,8 +128,8 @@ Number properties are Text properties with a number hint (min, max, step, unit).
 
 ## Appearance
 
-- **Size with `rem` and `em`.** 1rem is 2 % of the video's width, so a widget scales with the video. Put the base size on `:host` (from a Number property) and size everything inside in `em`.
-- **Phones.** The player makes its text a third larger on phones (1rem is 2.625 % of the width there). A box that just holds the content on a computer overflows on a phone. Let the content scroll, or shrink the text until it fits: `w.fit(".card")` does it in one line, and the Poll, Lead form and Info card widgets use it.
+- **Size with `rem` and `em`.** 1rem is 2 % of the video's width on every device, phones included, so a widget scales with the video. Put the base size on `:host` (from a Number property) and size everything inside in `em`.
+- **Small boxes.** A box drawn smaller than its content, or a text longer than the default, overflows. Let the content scroll, or shrink the text until it fits: `w.fit(".card")` does it in one line, and the Poll, Lead form and Info card widgets use it.
 - **The box.** `:host` fills the box the creator drew. A box larger than what you draw catches clicks meant for what is under it, so give the template a default box that fits its content (drag the box's handles in the preview). `position: fixed` is relative to the box.
 - **360° videos.** The widget sits on the sphere; the host has `data-c8-360`, where `rem` is not tied to the video: `:host([data-c8-360]) { font-size: 28px; }`.
 - **Fonts.** Google Fonts (`@import url("https://fonts.googleapis.com/css2?…")`) and `@font-face` work. Other `@import`s are not loaded.

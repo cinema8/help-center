@@ -102,13 +102,13 @@ The properties are the settings a creator fills in for each placement. Their key
 
 ## CSS
 
-- **Size with `rem` and `em`.** 1rem is 2 % of the video's width, so a widget keeps its look at any size. Put the base
-  size on `:host` and use `em` inside.
-- **Phones.** On a phone the player makes its text a third larger: 1rem is 2.625 % of the video's width there. A box that
-  just holds the text on a computer overflows on a phone; let the text shrink to fit (below), or let the part scroll.
+- **Size with `rem` and `em`.** 1rem is 2 % of the video's width on every device, phones included, so a widget keeps its
+  look at any size. Put the base size on `:host` and use `em` inside.
+- **Small boxes.** A box drawn smaller than its content, or a text longer than the default, overflows; let the text
+  shrink to fit (below), or let the part scroll.
 
 ```js filename="Fit the text to the box"
-// .card's text shrinks until the card fits the box (on phones too), and again when the box or its content changes
+// .card's text shrinks until the card fits the box (a small box, a long text), and again when the box or its content changes
 w.fit(".card");
 ```
 
@@ -263,11 +263,10 @@ w.gsap.from(split.chars, { opacity: 0, y: "0.4em", stagger: 0.03, duration: 0.3 
   (space plays and pauses the video). A key your code handles with `e.preventDefault()` stays in the widget.
 - Stop a form's submit in JS (`e.preventDefault()`), or the page reloads.
 - Size fields in `em` like the rest, with no `px` floor (`max(16px, 1em)`): a floor does not shrink with the video nor
-  with `w.fit`, so on a phone the fields grow over the rest of the card and push it out of its box. The player's page
-  never zooms in on a field.
-- In a low box (a phone's: its text is a third larger) a form can put its labels in its fields as placeholders and
-  tighten its spacing: `.wrap { container-type: size; }` and `@container (max-height: 24em) { … }` (the `em` there
-  is the box's text size).
+  with `w.fit`, so on a small video (a phone's) the fields grow over the rest of the card and push it out of its box.
+  The player's page never zooms in on a field.
+- In a low box a form can put its labels in its fields as placeholders and tighten its spacing:
+  `.wrap { container-type: size; }` and `@container (max-height: 24em) { … }` (the `em` there is the box's text size).
 - Give fields `autocomplete` (`email`, `given-name`) so phones can fill them.
 
 ## Questions
