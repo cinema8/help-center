@@ -113,7 +113,10 @@ w.fit(".card");
 ```
 
 - **The box.** `:host` fills the element's box. `position: fixed` is relative to the box, not the player: to cover the
-  whole video, make the element's box the whole video.
+  whole video, make the element's box the whole video. In the player the box takes every click on it, its empty part
+  too. A widget whose box is larger than what it draws on purpose (a window the viewer drags over the whole video) lets
+  the clicks on its empty part through to the video with `:host { pointer-events: none; }`, and gives its parts that
+  take clicks `pointer-events: auto`.
 - **360°.** In a 360° video the host has `data-c8-360`: `:host([data-c8-360]) { font-size: 28px; }`.
 - **Fonts.** `@import url("https://fonts.googleapis.com/css2?family=…")` and `@font-face` work (font hosts only). Any other
   `@import` is not loaded: paste the rules into the CSS.
@@ -259,9 +262,12 @@ w.gsap.from(split.chars, { opacity: 0, y: "0.4em", stagger: 0.03, duration: 0.3 
   link reached with Tab keeps them too (space presses it); one the viewer clicked or tapped leaves them to the player
   (space plays and pauses the video). A key your code handles with `e.preventDefault()` stays in the widget.
 - Stop a form's submit in JS (`e.preventDefault()`), or the page reloads.
-- Size fields in `em` like the rest. The player's page never zooms in on a field; a web page that embeds the player
-  may let an iPhone zoom in on a field under 16px (`font-size: max(16px, 1em)` stops it, but makes fields large on a
-  small video).
+- Size fields in `em` like the rest, with no `px` floor (`max(16px, 1em)`): a floor does not shrink with the video nor
+  with `w.fit`, so on a phone the fields grow over the rest of the card and push it out of its box. The player's page
+  never zooms in on a field.
+- In a low box (a phone's: its text is a third larger) a form can put its labels in its fields as placeholders and
+  tighten its spacing: `.wrap { container-type: size; }` and `@container (max-height: 24em) { … }` (the `em` there
+  is the box's text size).
 - Give fields `autocomplete` (`email`, `given-name`) so phones can fill them.
 
 ## Questions
