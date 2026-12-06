@@ -186,6 +186,7 @@ export default async function RootLayout({ children }) {
           docsRepositoryBase="https://github.com/cinema8/help-center/blob/main"
 					editLink={null}
 					feedback={{content: null}}
+					copyPageButton={false}
         >
           {children}
         </Layout>

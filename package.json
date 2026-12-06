@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/patch-nextra.mjs",
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/patch-nextra.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -12,9 +14,9 @@
   "dependencies": {
     "@heroicons/react": "2.2.0",
     "cinema8-react-player": "1.0.15",
-    "next": "^15.3.8",
-    "nextra": "4.2.17",
-    "nextra-theme-docs": "4.2.17",
+    "next": "^15.5.29",
+    "nextra": "4.6.1",
+    "nextra-theme-docs": "4.6.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-icons": "5.5.0"
@@ -23,7 +25,16 @@
     "@eslint/eslintrc": "3",
     "@tailwindcss/postcss": "4",
     "eslint": "9",
-    "eslint-config-next": "^15.3.6",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "4"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    },
+    "katex": "^0.18.2",
+    "@ts-morph/common": {
+      "minimatch": "^11.0.8"
+    }
   }
 }

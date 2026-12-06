@@ -55,7 +55,6 @@ fastlane/screenshots
 
 dist/
 .settings/
-package-lock.json
 .project
 .next/
 deploy/
