@@ -11,6 +11,7 @@ og:title: Cinema8 Help Center
 ---
 
 import { Callout } from 'nextra/components'
+import McpServerLink from '@components/mdx/McpServerLink'
 
 {/*
   Facts re-read in code on 2026-12-10 (P7b, D2); file:line in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §D.
@@ -27,7 +28,7 @@ A **personal link** is a watch link to one video made for one person. It can ope
 In the studio, personal links are on the video's page: **Share** → **Personalised links** (see [Creating personalized video links](/share-videos-securely/creating-personalized-video-links)). This page is the same feature through the REST API. Personal links are a plan feature.
 
 <Callout type="info">
-  To make personal links from an AI assistant instead, connect the [Cinema8 MCP server](/mcp-server) with the sharing tools: its `share_video` tool creates them after a person approves on cinema8.com, and `list_personalized_links` lists them.
+  To make personal links from an AI assistant instead, connect the <McpServerLink>Cinema8 MCP server</McpServerLink> with the sharing tools: its `share_video` tool creates them after a person approves on cinema8.com, and `list_personalized_links` lists them.
 </Callout>
 
 ## Before you start

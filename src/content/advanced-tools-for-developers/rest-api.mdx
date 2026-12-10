@@ -12,6 +12,7 @@ og:title: Cinema8 REST API
 ---
 
 import { Callout, Steps } from 'nextra/components'
+import McpServerLink, { McpServerOnly } from '@components/mdx/McpServerLink'
 
 {/*
   Facts re-read in code and probed on 2026-12-10 (P7b, D2); file:line in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §A, §B.
@@ -31,7 +32,7 @@ The REST API is how your own servers and scripts work with a Cinema8 account: li
 </Callout>
 
 <Callout type="info">
-  Connecting an **AI assistant** (Claude, ChatGPT and others)? Use the [Cinema8 MCP server](/mcp-server) instead: it signs in with your Cinema8 account in the browser, needs no API key, and asks you before it changes anything that matters. See [Connect an assistant](/mcp-server/connect).
+  Connecting an **AI assistant** (Claude, ChatGPT and others)? Use the <McpServerLink>Cinema8 MCP server</McpServerLink> instead: it signs in with your Cinema8 account in the browser, needs no API key, and asks you before it changes anything that matters.<McpServerOnly> See <McpServerLink to="/mcp-server/connect">Connect an assistant</McpServerLink>.</McpServerOnly>
 </Callout>
 
 ## The basics

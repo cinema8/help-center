@@ -12,6 +12,7 @@ og:title: Cinema8 Help Center
 ---
 
 import { Callout } from 'nextra/components'
+import McpServerLink from '@components/mdx/McpServerLink'
 
 {/*
   Merged 2026-12-10 (P7b, D2; PLAN §14.4 #11): integrating-cinema8-with-other-platforms (truncated inside a code block,
@@ -64,7 +65,7 @@ Cinema8 exports a video as a **SCORM 1.2** or **SCORM 2004** package for Moodle,
 | [REST API](/advanced-tools-for-developers/rest-api) | Your server works with your account: videos, users, analytics, personal links. |
 | [JavaScript API](/advanced-tools-for-developers/javascript-api) | The player on your page: play, pause, seek, read and set variables, hear events. |
 | [Widget API v2](/advanced-tools-for-developers/widget-api) | Your own interactive elements inside the video. |
-| [Cinema8 MCP server](/mcp-server) | Work with Cinema8 from an AI assistant such as Claude or ChatGPT. |
+| <McpServerLink>Cinema8 MCP server</McpServerLink> | Work with Cinema8 from an AI assistant such as Claude or ChatGPT. |
 
 The JavaScript API runs on the page that embeds the video:
 

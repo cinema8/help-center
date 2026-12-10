@@ -10,6 +10,8 @@ og:title: Cinema8 Help Center
 
 ---
 
+import McpServerLink from '@components/mdx/McpServerLink'
+
 {/*
   Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #3). Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §A–§C:
   the REST API takes API keys (base64 in the header) and user tokens, it has no OAuth server; the only OAuth server is
@@ -35,7 +37,7 @@ The MCP server is for people working through an assistant. For unattended automa
 
 - **API keys.** A key belongs to one user of your account and acts with that user's roles. It is sent base64-encoded in the `Authorization: Bearer …` header of REST requests. Keep it on your server: see [Generating an API key](/advanced-tools-for-developers/generating-api-key-for-integrations).
 - **User tokens for single sign-on.** Your server exchanges its API key for a token of one of your users (impersonation). The player takes that token, so the viewer is known without a second sign-in: see [Authentication and single sign-on](/advanced-tools-for-developers/authentication-and-sso).
-- **OAuth is only for AI assistants.** The REST API does not offer OAuth sign-in. The [Cinema8 MCP server](/mcp-server) uses OAuth so that an assistant acts as the person who signed in, within the permissions they ticked.
+- **OAuth is only for AI assistants.** The REST API does not offer OAuth sign-in. The <McpServerLink>Cinema8 MCP server</McpServerLink> uses OAuth so that an assistant acts as the person who signed in, within the permissions they ticked.
 
 ## REST API
 

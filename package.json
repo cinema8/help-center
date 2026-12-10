@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/patch-nextra.mjs",
     "dev": "next dev --turbopack",
-    "prebuild": "node scripts/patch-nextra.mjs",
+    "prebuild": "node scripts/patch-nextra.mjs && node scripts/check-hidden-links.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

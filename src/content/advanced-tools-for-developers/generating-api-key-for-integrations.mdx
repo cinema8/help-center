@@ -12,6 +12,7 @@ og:title: Cinema8 Help Center
 
 import { Callout, Steps } from 'nextra/components'
 import { HotspotImage } from '@/components/mdx/HelpUI'
+import McpServerLink from '@components/mdx/McpServerLink'
 
 {/*
   Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #4). Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §B:
@@ -33,7 +34,7 @@ An API key lets your own server call the Cinema8 [REST API](/advanced-tools-for-
 To learn more, see our guide on [Getting Started with Cinema8 Platform](/host-manage-and-customise/getting-started-with-cinema8-cms-a-platform-built-for-growth).
 </Callout>
 
-The REST API signs in with API keys only; it does not offer OAuth. OAuth is used by the [Cinema8 MCP server](/mcp-server), so that an AI assistant signs in as a person in the browser and needs no key.
+The REST API signs in with API keys only; it does not offer OAuth. OAuth is used by the <McpServerLink>Cinema8 MCP server</McpServerLink>, so that an AI assistant signs in as a person in the browser and needs no key.
 
 ## How to Generate an API Key
 
@@ -108,7 +109,7 @@ Cinema8 API keys do **not expire**, and you can create **multiple keys** for dif
 - **Every admin can see the keys.** The API keys tab lists each key of the account with its user, and admins can copy them.
 - **Revoke a key by deleting it** (the bin icon next to it). It stops working at once; create a new one for the integration.
 - **Deactivating or deleting a user deletes their keys**, and ends their sign-ins and AI assistant connections.
-- **Never paste a key into a chat with an AI assistant.** Connect the [MCP server](/mcp-server) instead; it needs no key.
+- **Never paste a key into a chat with an AI assistant.** Connect the <McpServerLink>MCP server</McpServerLink> instead; it needs no key.
 </Callout>
 
 ## Related Resources
