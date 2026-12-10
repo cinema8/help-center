@@ -15,6 +15,7 @@ const meta = {
   "ai": "AI tools",
   "account": "Users and roles",
   "widget-authoring": "Widget authoring",
+  "search": "Search and fetch",
   '###more': { type: 'separator', title: 'More' },
   'prompts-and-resources': 'Prompts, resources and skills',
 };

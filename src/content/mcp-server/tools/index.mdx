@@ -14,7 +14,7 @@ Every tool of the Cinema8 MCP Server at tool version `2027-01-04`, by toolset. W
 
 | Toolset | Default or opt-in | Connection address | Tools | What it is for |
 |---|---|---|---|---|
-| [Core](/mcp-server/tools/core) | always on | every address | 3 | who is connected and what the connection may do; finding things by name; following long-running jobs |
+| [Core](/mcp-server/tools/core) | always on | every address | 4 | who is connected and what the connection may do; finding things by name; following long-running jobs |
 | [Library and folders](/mcp-server/tools/library) | default | `https://mcp.cinema8.com/mcp` | 12 | uploads, imports, folders, renaming and deleting media |
 | [Videos](/mcp-server/tools/videos) | default | `https://mcp.cinema8.com/mcp` | 13 | videos, their analysis, subtitles, chapters, who can watch, embed codes |
 | [Creative Studio](/mcp-server/tools/studio) | default | `https://mcp.cinema8.com/mcp` | 20 | building and changing interactive videos in the new Creative Studio; widgets from the library |
@@ -28,8 +28,9 @@ Every tool of the Cinema8 MCP Server at tool version `2027-01-04`, by toolset. W
 | [AI tools](/mcp-server/tools/ai) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=ai` | 11 | AI generation (images, voice, dubbing, avatars) that spends AI tokens |
 | [Users and roles](/mcp-server/tools/account) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=account` | 6 | the account's users, roles and invitations; your notifications |
 | [Widget authoring](/mcp-server/tools/widget-authoring) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` | 9 | write your own widgets (Widget API v2) as drafts that a person reviews and publishes in the widget editor |
+| [Search and fetch](/mcp-server/tools/search) | opt-in | `https://mcp.cinema8.com/mcp?read_only=true&toolsets=search` | 2 | search and fetch, for ChatGPT company knowledge: read only |
 
-The default address lists 57 tools. An opt-in address lists the core tools and that toolset only. To combine toolsets, name every one you want, in alphabetical order: for example `https://mcp.cinema8.com/mcp?toolsets=analytics,branding,library,studio,videos` lists the default tools and the player themes. `read_only=true` comes first and keeps only the tools that read. Any other spelling or order is refused with a message that names the right address.
+The default address lists 58 tools. An opt-in address lists the core tools and that toolset only. To combine toolsets, name every one you want, in alphabetical order: for example `https://mcp.cinema8.com/mcp?toolsets=analytics,branding,library,studio,videos` lists the default tools and the player themes. `read_only=true` comes first and keeps only the tools that read. Any other spelling or order is refused with a message that names the right address.
 
 ## How to read a tool entry
 

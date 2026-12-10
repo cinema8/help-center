@@ -14,7 +14,7 @@ On every connection, whatever its address.
 | | |
 |---|---|
 | Permissions | `read` (View your content) |
-| Tools | 3 (3 that only read) |
+| Tools | 4 (3 that only read) |
 | Tool version | `2027-01-04` |
 
 | Tool | What it does | Kind | Asks you |
@@ -22,6 +22,7 @@ On every connection, whatever its address.
 | [`get_account`](#get_account) | Who is connected and what this connection may do. | Reads | No |
 | [`search_library`](#search_library) | Finds interactive videos, uploaded media and images by words in their name or description or spoken in a video (transcript, subtitles), or videos by tag; for the first spoken matches it gives the moments. | Reads | No |
 | [`get_job`](#get_job) | The state of long-running work another tool reported (a media item processing, an analysis, an upload, an import, a translation, a report export, an AI generation). | Reads | No |
+| [`send_feedback`](#send_feedback) | Sends the user's note about this connection to the Cinema8 team (a tool that failed or did the wrong thing, something missing), linked to that tool's recent calls. | Changes | No |
 
 ## Account and connection [#get_account]
 
@@ -124,3 +125,34 @@ The state of long-running work another tool reported (a media item processing, a
 | `cost` | object, optional | AI tokens: charged once it ends. |
 | `error` | object, optional |  |
 | `next_poll_seconds` | number | When to look again; null when the job has finished. |
+
+## Send feedback to Cinema8 [#send_feedback]
+
+`send_feedback`
+
+Sends the user's note about this connection to the Cinema8 team (a tool that failed or did the wrong thing, something missing), linked to that tool's recent calls. Only when the user asks or agrees; no personal data or video content in it.
+
+| | |
+|---|---|
+| Kind | Changes your account |
+| Permission | any permission |
+| Asks you | No |
+| On read-only connections | Not listed |
+| Since | `2027-01-04` |
+
+**Inputs**
+
+| Name | Type | Meaning |
+|---|---|---|
+| `message` | string | What went wrong or is missing, in a few sentences. |
+| `tool` | string, optional | The tool it is about, if any. |
+
+**Result**
+
+| Field | Type | Meaning |
+|---|---|---|
+| `feedback_id` | string |  |
+| `tool` | string, optional |  |
+| `linked_calls_last_hour` | number | This connection's calls (of that tool, if named) in the hour before, which the team sees with the note. |
+| `masked` | number, optional | How many e-mail addresses and phone numbers were removed; absent when none. |
+| `notes` | array |  |

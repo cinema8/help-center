@@ -9,7 +9,7 @@ description: "The Sharing and lead capture tools of the Cinema8 MCP Server: what
 
 Intro forms, channels and playlists, sharing a video by e-mail or personal link, SCORM export.
 
-Opt-in: on a connection with the address `https://mcp.cinema8.com/mcp?toolsets=sharing`, which lists 17 tools (these and the core tools).
+Opt-in: on a connection with the address `https://mcp.cinema8.com/mcp?toolsets=sharing`, which lists 18 tools (these and the core tools).
 
 | | |
 |---|---|
@@ -32,7 +32,7 @@ Opt-in: on a connection with the address `https://mcp.cinema8.com/mcp?toolsets=s
 | [`delete_channel`](#delete_channel) | Deletes a channel with its playlists and subscriber sign-ups, or only some of its playlists (playlist_ids); the videos stay. | Deletes | On cinema8.com |
 | [`share_video`](#share_video) | Gives named people their own watch link to a video. | Changes | On cinema8.com |
 | [`list_personalized_links`](#list_personalized_links) | A video's personal links by label: valid dates, first played, still usable or not. | Reads | No |
-| [`start_scorm_export`](#start_scorm_export) | Packages a video for an LMS as SCORM 1.2 or 2004 (4th edition); the video stays hosted by Cinema8. | Reads | No |
+| [`start_scorm_export`](#start_scorm_export) | Packages a video for an LMS as SCORM 1.2 or 2004; the video stays hosted by Cinema8. | Reads | No |
 
 ## A video's intro form [#get_intro_form]
 
@@ -526,7 +526,7 @@ A video's personal links by label: valid dates, first played, still usable or no
 
 `start_scorm_export`
 
-Packages a video for an LMS as SCORM 1.2 or 2004 (4th edition); the video stays hosted by Cinema8. Returns a job; when get_job says done, it gives a Cinema8 page that downloads the zip with the user's own sign-in.
+Packages a video for an LMS as SCORM 1.2 or 2004; the video stays hosted by Cinema8. Returns a job; when get_job says done, it gives a Cinema8 page that downloads the zip with the user's own sign-in.
 
 | | |
 |---|---|

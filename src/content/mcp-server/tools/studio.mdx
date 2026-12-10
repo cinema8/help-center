@@ -26,9 +26,9 @@ On every connection with the default address, `https://mcp.cinema8.com/mcp`.
 | [`search_widgets`](#search_widgets) | Finds ready-made widgets (buttons, forms, polls, menus, product cards, lower thirds…) for a purpose, best first. | Reads | No |
 | [`get_widget`](#get_widget) | A widget's settings (key, type, default or choices, clickable), suggested box and collection fields; read it before add_widget. | Reads | No |
 | [`get_interaction_suggestions`](#get_interaction_suggestions) | The questions, calls to action and lead forms the Cinema8 AI suggested for a video in the studio, with their moments (seconds) and whether they were used. | Reads | No |
-| [`add_overlay`](#add_overlay) | Adds 1–10 elements on the picture of a video as one revision. | Changes | When needed |
+| [`add_overlay`](#add_overlay) | Adds 1–10 elements on a video's picture as one revision. | Changes | When needed |
 | [`add_widget`](#add_widget) | Places 1–10 widgets from search_widgets on a video as one revision; settings by get_widget's keys, left out keep the defaults (box and name too). | Changes | When needed |
-| [`add_question`](#add_question) | Adds 1–10 questions to a video as one revision, each at `at` seconds (pausing it). | Changes | When needed |
+| [`add_question`](#add_question) | Adds 1–10 questions to a video as one revision, each pausing it at `at`. | Changes | When needed |
 | [`add_moment`](#add_moment) | Adds 1–10 moments to a video as one revision, at `at` seconds. | Changes | When needed |
 | [`update_elements`](#update_elements) | Changes 1–50 elements of a video as one revision; only the fields given change. | Changes | When needed |
 | [`update_question`](#update_question) | Changes one question as one revision. | Changes | When needed |
@@ -284,7 +284,7 @@ The questions, calls to action and lead forms the Cinema8 AI suggested for a vid
 
 `add_overlay`
 
-Adds 1–10 elements on the picture of a video as one revision: text, image (image_id or frame_at_seconds), hotspot (a clickable area), shape, countdown, lottie; start / end in seconds, position + size or box, actions. A button is a text with an on click action (open_url, jump_to, …), not a link in its text. The editor's defaults fill the rest. A target may be the ref of an item of the call. Needs the revision of your last read; a published video asks once (live_edit_token).
+Adds 1–10 elements on a video's picture as one revision. A button is a text with an on click action, not a link in its text. Needs the revision of your last read; a published video asks once (live_edit_token).
 
 | | |
 |---|---|
@@ -373,7 +373,7 @@ Places 1–10 widgets from search_widgets on a video as one revision; settings b
 
 `add_question`
 
-Adds 1–10 questions to a video as one revision, each at `at` seconds (pausing it): singleChoice (options, one correct; a poll or branch marks any one), multipleChoice, freeText (accepted_answers; none = any), fillInTheBlank (a "___" per blanks entry), dragAndDrop (a "___" per drop area), matching (pairs), recordedAnswer. Optional: feedback, actions on correct / wrong (e.g. wrong → jump_to to rewatch), variable_name. Option texts are plain. Needs the revision of your last read.
+Adds 1–10 questions to a video as one revision, each pausing it at `at`. A singleChoice has one correct option (a poll or branch marks any one); actions run on correct / wrong (e.g. wrong → jump_to). Needs the revision of your last read.
 
 | | |
 |---|---|
