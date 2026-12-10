@@ -22,6 +22,10 @@ not make a new version; removing or renaming a tool, or changing what an input m
 
 **Added, before launch (same version: additive)**
 
+- Views in the chat (MCP Apps), for assistants that show them: charts on `get_analytics_overview`,
+  `get_video_analytics`, `compare_videos` and `get_audience_breakdown`; an upload panel on `start_media_upload`; a
+  storyboard on `get_scene_preview`. Every tool's answer stays the same. `compare_videos`' answer also gives each video's
+  retention every 5 % of the video. See [Views in the chat](/mcp-server/views).
 - Core: `send_feedback` sends a note to the Cinema8 team when you ask for it (not on read-only connections). See
   [Sending feedback](/mcp-server/using#send-feedback).
 - Opt-in toolset `search` (`?read_only=true&toolsets=search`, read only, on its own): `search` and `fetch`, for ChatGPT

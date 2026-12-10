@@ -1,0 +1,70 @@
+---
+title: "Views in the chat: charts, upload panel and scene preview"
+description: "The charts, the upload panel and the scene preview that some AI assistants show inside the conversation for Cinema8 tools, and what stays the same in assistants that show text only."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Views in the chat"
+og:description: "Charts, an upload panel and a scene preview inside your AI assistant's conversation."
+---
+
+{/* OWNER (PLAN §12, decision 38): the views are built and tested with a test host; which assistants show them, and how,
+    is checked by hand in each one before launch (P7d). Confirm the list under "Which assistants show views" then. */}
+
+# Views in the chat
+
+Some AI assistants can show a small interactive view inside the conversation, next to a tool's answer. Cinema8 offers
+three: charts for analytics, an upload panel, and a storyboard of an interactive video. Everything a view shows is also
+in the tool's answer the assistant reads, so you can ask about it, and assistants that show no views work the same way
+with text.
+
+## Which assistants show views [#which-assistants]
+
+Assistants that support the open MCP Apps standard show them, among them Claude (web, desktop and mobile) and ChatGPT.
+Claude Code and other assistants that work in a terminal show the text answer only. There is nothing to switch on: the
+views come with the connection.
+
+## Charts [#charts]
+
+When you ask about analytics, four tools show a chart under the answer:
+
+| Tool | What the chart shows |
+|---|---|
+| [`get_analytics_overview`](/mcp-server/tools/analytics#get_analytics_overview) | Views per day (or watch time), with the period's totals and their change against the period before |
+| [`get_video_analytics`](/mcp-server/tools/analytics#get_video_analytics) | The retention curve of one video, with the biggest drop and the most replayed part marked |
+| [`compare_videos`](/mcp-server/tools/analytics#compare_videos) | The retention curves of up to five videos on one chart, views per day, and their totals with the leader of each number marked |
+| [`get_audience_breakdown`](/mcp-server/tools/analytics#get_audience_breakdown) | Bars per device, browser, system, source or country; 24 columns for the hour of the day, the busiest hour marked |
+
+Every chart has its numbers in a table under it, and follows the assistant's light or dark theme. See
+[Analytics](/mcp-server/analytics) for what each number means.
+
+## Uploading from the chat [#upload-panel]
+
+When you ask the assistant to add a video or an audio file from your device, it shows an upload panel. Pick the file and
+it goes straight to your Cinema8 library, not into the chat. The panel shows the progress, then tells the assistant
+that the file has arrived, so it can follow the processing and use the file.
+
+- Up to 5 GB a file. Images, and anything the panel cannot send, go through the one-time upload link as before: the
+  panel offers it too. See [Uploading files](/mcp-server/using#uploading-files).
+- The panel can only send the kind of file the assistant asked for (a video, or an audio file).
+- An upload from the panel counts as two of the uploads a connection may start in an hour (the link it replaces, and
+  its own). See [Limits](/mcp-server/limits).
+
+## Scene preview [#scene-preview]
+
+When the assistant gives you the preview of an interactive video
+([`get_scene_preview`](/mcp-server/tools/studio#get_scene_preview)), the view shows a storyboard: the video's name and
+length, up to four frames, and every interactive element on a timeline, coloured by kind, with a list of them. Two
+buttons open the full preview and the editor in Cinema8, with your own sign-in.
+
+The storyboard shows where things are, not how they play: open the preview to try the video. Frames appear for media
+hosted by Cinema8, not for YouTube or Vimeo videos.
+
+## Your data in a view [#your-data]
+
+- A view shows only what the tool returned for you. Names and texts in it are shown as plain text, never run.
+- Views load nothing from other sites. The upload panel sends your file only to Cinema8's storage, at an address that
+  works for that one file for an hour and is never shown.
+- A view does nothing on its own: the upload panel works only with the file you pick, and links open only when you
+  click them.

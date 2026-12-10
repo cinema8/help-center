@@ -5,6 +5,7 @@ const meta = {
   connect: 'Connect an assistant',
   permissions: 'Permissions and approvals',
   using: 'Using the MCP server',
+  views: 'Views in the chat',
   skills: 'Skills',
   '###what': { type: 'separator', title: 'What you can do' },
   'creative-studio': 'Creative Studio',
