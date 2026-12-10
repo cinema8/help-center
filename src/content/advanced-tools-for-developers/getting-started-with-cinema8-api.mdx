@@ -1,6 +1,6 @@
 ---
 title: "Developer’s guide to getting started with the Cinema8 API"
-description: "Learn about Cinema8's API integrations including AuthO 2.0 support, REST API, JavaScript, and more for interactive video. Visit Cinema8."
+description: "Which Cinema8 API to use for what: the REST API with an API key, the JavaScript and Widget APIs in a web page, and the MCP server for AI assistants. Visit Cinema8."
 
 og:type: website
 og:locale: en_US
@@ -10,92 +10,103 @@ og:title: Cinema8 Help Center
 
 ---
 
+{/*
+  Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #3). Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §A–§C:
+  the REST API takes API keys (base64 in the header) and user tokens, it has no OAuth server; the only OAuth server is
+  the MCP service's (cinema8-mcp README.md:3); impersonation: framework ImpersonateAuthenticationWs (probed on 8190);
+  the JavaScript API takes a user token (SDK cinema8.player.api.js:433-434), never an API key.
+*/}
+
 # Getting Started with Cinema8 API
 
-Cinema8 provides a rich API suite to help developers build dynamic, interactive, and personalized video experiences. Whether you're developing web or mobile applications, embedding secure content, or integrating Cinema8 with enterprise platforms, our APIs and development tools enable full control and customization.
+Cinema8 gives developers several ways in: a REST API for your servers, a JavaScript API for the player on your pages, a Widget API for your own interactive elements, webhooks from a video to your server, and an MCP server for AI assistants. This page says which one fits which job and how each one signs in.
 
-Cinema8 REST APIs use **OAuth 2.0** for authentication and authorization. You can create secure user sessions, enable SSO, and control access to embedded players or backend services.
+## Which should I use?
 
-## 🔑 Authentication and OAuth 2.0
+| | Use it for | Runs | Signs in with |
+|---|---|---|---|
+| **REST API** | Automation and integrations: your server lists videos, manages users, reads analytics, creates personal links | On your server | An **API key** (Integrations → API keys) |
+| **JavaScript API and Widget API** | The player inside your web page or app, and interactive elements inside the video | In the viewer's browser | Nothing secret: a known viewer is passed as a **user token** made on your server |
+| **MCP server** | Working with Cinema8 from an AI assistant such as Claude or ChatGPT | In the assistant | The person's own Cinema8 sign-in in the browser (OAuth); **no API key** |
 
-Cinema8 supports all standard OAuth 2.0 flows for:
+The MCP server is for people working through an assistant. For unattended automation, use the REST API.
 
-* Web applications
-* Client-side (SPA) apps
-* Native/mobile apps
-* Limited-input devices
+## Authentication
 
-➡️ [Generating API Key for Integrations](/advanced-tools-for-developers/generating-api-key-for-integrations)
-➡️ [Authentication & SSO](/advanced-tools-for-developers/authentication-and-sso)
+- **API keys.** A key belongs to one user of your account and acts with that user's roles. It is sent base64-encoded in the `Authorization: Bearer …` header of REST requests. Keep it on your server: see [Generating an API key](/advanced-tools-for-developers/generating-api-key-for-integrations).
+- **User tokens for single sign-on.** Your server exchanges its API key for a token of one of your users (impersonation). The player takes that token, so the viewer is known without a second sign-in: see [Authentication and single sign-on](/advanced-tools-for-developers/authentication-and-sso).
+- **OAuth is only for AI assistants.** The REST API does not offer OAuth sign-in. The [Cinema8 MCP server](/mcp-server) uses OAuth so that an assistant acts as the person who signed in, within the permissions they ticked.
 
-## 🧰 REST API
+## REST API
 
 Use the REST API to:
 
-* List, create, and manage projects
-* Upload media
-* Retrieve analytics
+* List and read videos and media
+* Manage the users of your account
+* Read analytics
+* Create personal links for named viewers
 
-➡️ [Cinema8 REST API](/advanced-tools-for-developers/rest-api)
-➡️ [How to Use Cinema8 Data API](/advanced-tools-for-developers/how-to-use-cinema8-data-api)
-➡️ [Cinema8 Private Token API](/advanced-tools-for-developers/cinema8-private-token-api)
+➡️ [REST API](/advanced-tools-for-developers/rest-api): the base URL, the header and a first request
+➡️ [Personal links API](/advanced-tools-for-developers/cinema8-private-token-api)
 
-## 🖥️ JavaScript API
+## JavaScript API
 
 Control the embedded video player through JavaScript. Trigger actions, get/set variables, listen for playback events, and more.
 
 ➡️ [Cinema8 JavaScript API](/advanced-tools-for-developers/javascript-api)
 ➡️ [JavaScript WebHooks – Custom Callbacks](/advanced-tools-for-developers/javascript-webhooks-custom-callbacks)
 
-## 🧩 Widget API & Development
+## Widget API & Development
 
 Widgets extend interactive videos. You can:
 
 * Use built-in widgets from the library
 * Create custom widgets
-* Capture user data and send events
+* Save what viewers enter to a collection, and read it back for polls and leaderboards
 
 ➡️ [Widget API v2](/advanced-tools-for-developers/widget-api)
 ➡️ [Widget API v2 Reference](/advanced-tools-for-developers/widget-api-reference)
 ➡️ [Question Templates](/advanced-tools-for-developers/question-template-api)
 
-## 🔄 Server-Side & Client-Side Integration
+## Server-Side & Client-Side Integration
 
 Cinema8 supports both server and client integration models:
 
-* **WebHooks:** for backend data sync
+* **Webhooks:** a video calls your server at a moment you choose and can show what it answers
 * **JavaScript Callbacks:** for frontend apps
 * **Variable & Studio Logic:** for no-code workflows inside Creative Studio
 
-➡️ [WebSocket API](/advanced-tools-for-developers/websocket-api)
+➡️ [Webhooks in a video](/integrations-and-third-party-platforms/webhooks)
+➡️ [Webhook reference](/integrations-and-third-party-platforms/webhook-reference)
 ➡️ [Sample Codes in Cinema8](/advanced-tools-for-developers/sample-codes-in-cinema8)
 
-## 🎬 Embedding Cinema8 Videos
+## Embedding Cinema8 Videos
 
 Multiple embedding options are supported:
 
 * Iframe
-* SCORM (1.2 & 2004)
+* SCORM (1.2 and 2004)
 * JavaScript Embed
 * Dynamic parameters
 
 ➡️ [SCORM-Compatible Exports for LMS](/integrations-and-third-party-platforms/scorm-compatible-exports-for-lms)
-➡️ [Support for CMI5 and xAPI](/advanced-tools-for-developers/support-for-cmi5-and-xapi)
+➡️ [Learning standards](/advanced-tools-for-developers/support-for-cmi5-and-xapi): SCORM 1.2 and 2004; xAPI, cmi5, LTI and AICC are not supported
+➡️ [Working with video URL parameters](/integrations-and-third-party-platforms/working-with-video-url-parameters)
 
-## 🧪 Studio, Variables, and Advanced Video Logic
+## Studio, Variables, and Advanced Video Logic
 
 Cinema8 Creative Studio lets you:
 
 * Create logic-driven videos
 * Define reusable variables
 * Capture analytics
-* Trigger conditional actions based on API or viewer input
+* Trigger conditional actions based on what a webhook answers or what the viewer does
 
 ➡️ [Widget API v2](/advanced-tools-for-developers/widget-api)
 ➡️ [Using Variables in Interaction Design](/design-advanced-interactivity/using-variables-in-interaction-design)
 
 ---
 
-Cinema8's API ecosystem is designed for scale, flexibility, and interactivity. Use the links above to dive deeper into each capability. If you're just starting out, begin by [Generating Your API Key](/advanced-tools-for-developers/generating-api-key-for-integrations) and reviewing the [Authentication Guide](/advanced-tools-for-developers/authentication-and-sso).
+If you're just starting out, begin by [generating your API key](/advanced-tools-for-developers/generating-api-key-for-integrations) and [testing it](/advanced-tools-for-developers/rest-api#test-your-key).
 
 Need help? [Contact Us](https://cinema8.com/contact-us)

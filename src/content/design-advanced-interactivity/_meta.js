@@ -24,7 +24,6 @@ export default {
     type: 'separator',
     title: 'Video Branching Tools'
   },
-  'how-to-use-server-side-webhooks-to-inject-custom-variables-in-to-video': 'How to Use Server Side Webhooks to Inject Custom Variables into Video',
   'using-the-video-branching-editor': 'Using the Video Branching Editor',
   'connecting-questions-in-branching-videos': 'Connecting Questions in Branching Videos',
   'how-to-make-branching-video-with-different-finals': 'How to Make Branching Video with Different Finals',

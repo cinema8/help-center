@@ -13,6 +13,15 @@ og:title: Cinema8 Help Center
 
 import { Steps, Callout } from 'nextra/components'
 
+{/*
+  Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #14; N131): there is no field-mapping screen; the four services and what each
+  receives (backend provider/crm/<service>/…ProviderImpl.deliver; ContactMapper.java:15-24, 73-130); the server sends a collection's new
+  records every minute with retries (IntegrationDeliveryServiceImpl.java); studio paths: Integrations → CRM & Email
+  integrations (integrations/menu.js:23-26), the widget's Save to / Also send to (creative-studio DatastoreField.tsx:336-405),
+  Analytics → Collections → Also send to… / Sending (datastore/Datastores.js:207-225). No Calendly code exists.
+  ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §F.
+*/}
+
 # How to Embed In-Video Lead Generation Forms in Cinema8
 
 Cinema8 allows you to create interactive videos with built-in lead capture forms and connect them directly to platforms like **Mailchimp**, **HubSpot**, **Constant Contact** and **Campaign Monitor**.
@@ -52,14 +61,19 @@ Cinema8 supports integrations with:
 
 These integrations help you automate video lead generation workflows and send collected viewer data directly into your marketing systems.
 
+## How leads reach your CRM
+
+A lead form in a video is a **widget** that saves what the viewer enters to a **collection** (Cinema8's own store of form answers). A collection can also **send** each new record to one list of a connected service. Cinema8's server does the sending within about a minute, so nothing depends on the viewer's browser staying open.
+
+There is no field-mapping screen. The widget says which of its fields is the e-mail address, the first and last name, the phone number, the company and the consent (on its **Saving records** page in the widget editor), and Cinema8 sends those to the service's matching fields, as listed in [What each service receives](#what-each-service-receives). For other fields or another tool, use a [webhook](/integrations-and-third-party-platforms/webhooks).
+
 ## How to connect a form integration in Cinema8
 
 <Steps>
 ### Step 1: Open the integrations panel
 
-- Go to the Cinema8 main menu
-- Click **Integrations**
-- Select one of the available integrations:
+- In the studio's sidebar, click **Integrations**
+- Open the **CRM & Email integrations** tab, which lists:
   - Mailchimp
   - HubSpot
   - Constant Contact
@@ -72,41 +86,9 @@ These integrations help you automate video lead generation workflows and send co
 - Click **Connect**
 - Log into your selected platform
 - Authorise Cinema8 access permissions
-- Your integration will appear in the integrations panel once connected
+- The service shows as connected. If it ever shows **Needs reconnecting**, click **Reconnect**: records wait until it is connected again.
 
-### Step 3: Select a list or audience
-
-Choose where collected leads should be stored.
-
-Examples:
-
-- Mailchimp audience list
-- HubSpot CRM pipeline
-- Constant Contact mailing list
-- Campaign Monitor subscriber segment
-
-### Step 4: Configure field mappings
-
-Map Cinema8 form fields to your CRM or email marketing platform fields.
-
-Common mappings include:
-
-- Email address
-- First name
-- Last name
-- Company name
-- Phone number
-- Job title
-
-Example:
-
-- Cinema8 Email → HubSpot Email
-- Cinema8 Company → HubSpot Company Name
-
-### Step 5: Save integration settings
-
-- Review your setup
-- Click **Save Settings**
+You choose the **list** (a Mailchimp audience, a HubSpot static contact list, a Constant Contact list, a Campaign Monitor list) later, for each collection.
 </Steps>
 
 ## How to embed a video lead generation form in Cinema8
@@ -119,35 +101,25 @@ Example:
 
 ### Step 2: Add a lead generation form
 
-- Open the **Components** panel
-- Drag and drop the **Form** component onto the timeline
-- Position the form at the desired point in the video
+- In Creative Studio, open the **Widgets** tab on the left
+- Find a widget that collects an e-mail address, such as **Lead form**, and add it to the video
+- Position it at the desired point in the video
 
-This allows you to embed an in-video lead generation form directly into your interactive content.
+This allows you to embed an in-video lead generation form directly into your interactive content. (The **Form** element of Creative Studio has no CRM setting; its answers can be sent to your own server with a [webhook](/integrations-and-third-party-platforms/webhooks) that posts user interactions.)
 
 ![Integration Setup](https://static-01.cinema8.com/gallery/28354/9b09dc45-aa7e-4f74-9cd7-0914ca8c61b4/integration2.webp)
 
 ### Step 3: Configure your video lead capture form
 
-Add the form fields you want viewers to complete.
-
-Recommended fields:
-
-- Name
-- Email address
-- Company
-- Phone number
-- Job title
+Fill in the widget's properties: its heading, the labels of its fields, the consent text and what it says after sending. The **Lead form** widget asks for an e-mail address, optionally a first and last name, and consent; to ask for more (company, phone number), make your own copy of it in **Customisation → Widgets** and declare the new fields on its **Saving records** page.
 
 ![Integration Fields](https://static-01.cinema8.com/gallery/28354/7e55b431-d425-404b-b223-4d2ddd0234d2/integration3.webp)
 
 You can also:
 
-- Make fields required
-- Add placeholder text
-- Include GDPR consent checkboxes
-- Customise CTA button labels
-- Add validation rules
+- Write your own consent text: when a widget declares a consent field, a record without consent is not sent to the service
+- Customise the button label
+- Choose what the widget says when the e-mail address is wrong or the form could not be sent
 
 <Callout type="info">
 Keep video lead generation forms short to improve conversion rates.
@@ -155,19 +127,13 @@ Keep video lead generation forms short to improve conversion rates.
 
 ### Step 4: Connect the form to your CRM or email platform
 
-Inside the form settings:
+In the widget's settings in Creative Studio:
 
-- Open the **Integration** section
-- Select your connected platform
-- Choose the destination audience or contact list
-- Match form fields with CRM fields
+- **Save to**: choose a collection, or **New collection**
+- **Also send to**: choose the connected service and list, shown as *Service · List*
+- For Mailchimp only: **Ask to confirm by email** (Mailchimp sends new people a confirmation e-mail first) and **Tag with the video's name**
 
-Supported workflows include:
-
-- Video-to-CRM lead capture
-- Video email signup automation
-- Interactive video contact collection
-- Marketing automation triggers
+The setting belongs to the collection: every widget that saves to it sends there too. You can also set it outside Creative Studio: in the sidebar, **Analytics → Collections**, the collection's menu → **Also send to…**. Records saved before a service was attached are not sent.
 
 ### Step 5: Configure post-submit actions
 
@@ -176,9 +142,8 @@ After a viewer submits the form, Cinema8 can:
 - Continue the video automatically
 - Display a thank-you message
 - Redirect users to another page
-- Launch a Calendly booking widget
-- Trigger another interactive element
-- Show personalised video content
+- Jump to another moment or another video
+- Show another interactive element
 
 This helps turn interactive videos into conversion-focused lead generation experiences.
 
@@ -189,7 +154,24 @@ This helps turn interactive videos into conversion-focused lead generation exper
 - Publish your video
 
 Your in-video lead generation form is now live.
+
+### Step 7: Check that leads arrive
+
+In **Analytics → Collections**, the collection's menu → **Sending** lists each new record and what happened to it: **Added**, **Already there · updated**, **Waiting**, **Failed**, or **Not sent** with the reason. A failed delivery can be sent again with **Retry**. Cinema8 tries again by itself after 1, 5 and 30 minutes, 2 hours and 12 hours.
 </Steps>
+
+## What each service receives
+
+Cinema8 sends one contact per record, created or updated by e-mail address:
+
+| Service | What is sent | Notes |
+|---|---|---|
+| **Mailchimp** | E-mail address; first name, last name, phone and company into `FNAME`, `LNAME`, `PHONE` and `COMPANY` when the audience has those merge fields | Status *subscribed*, or *pending* with **Ask to confirm by email**; optional tag with the video's name |
+| **HubSpot** | E-mail, first name, last name, phone and company, into the contact's `email`, `firstname`, `lastname`, `phone` and `company` | The contact is added to the chosen list; no tags, no confirmation e-mail |
+| **Constant Contact** | E-mail address, first name, last name, phone number and company name | Added to the chosen list; your Constant Contact account's confirmed opt-in setting applies |
+| **Campaign Monitor** | E-mail address and name (first and last name together) | Consent to track is set to *Yes* only when the viewer gave consent; the list's confirmed opt-in setting applies |
+
+A record is **not sent** when it has no valid e-mail address, when the widget asks for consent and the viewer did not give it, or when your plan does not include CRM integrations. Other fields stay in the collection, where you can see and export them.
 
 ## Best practices for video lead generation
 

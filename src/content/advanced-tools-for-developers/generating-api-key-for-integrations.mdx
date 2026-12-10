@@ -13,30 +13,40 @@ og:title: Cinema8 Help Center
 import { Callout, Steps } from 'nextra/components'
 import { HotspotImage } from '@/components/mdx/HelpUI'
 
+{/*
+  Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #4). Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §B:
+  studio Integrations → API keys (cinema8-admin-v2 integrations/menu.js:15-18, apiKeys/index.js:155, 215-245);
+  /token-grant needs SUPER_ADMIN or COMPANY_ADMIN (framework TokenGrantingTicketWs); no OAuth in the REST API;
+  the JavaScript API takes a user token, not a key (SDK cinema8.player.api.js:433-434); deactivation sets the user's keys
+  DELETED (gplayer-rest UserWsImpl.java:548-551, 690-692; TeamService.java:121-130); a deleted key answers 401 at once and
+  a key is 40 hex characters (probe on 8190: p7/logs/d2-probe-key-delete.log); sensitive data encryption encrypts viewers'
+  register data (playback-core SensitiveData.java:16-24).
+*/}
+
 # Generating API Key for Integrations
 
 ## Setting Up API Keys for Cinema8 Platform Integration
 
-Before you can start using the Cinema8 Platform APIs and SDKs, you must sign up and create a billing account.
+An API key lets your own server call the Cinema8 [REST API](/advanced-tools-for-developers/rest-api) as one user of your account. You need to be an **admin** of the account to create keys.
 
 <Callout type="info" title="New Users">
 To learn more, see our guide on [Getting Started with Cinema8 Platform](/host-manage-and-customise/getting-started-with-cinema8-cms-a-platform-built-for-growth).
 </Callout>
 
-Cinema8 supports the **OAuth** specification to authorize access to API endpoints.
+The REST API signs in with API keys only; it does not offer OAuth. OAuth is used by the [Cinema8 MCP server](/mcp-server), so that an AI assistant signs in as a person in the browser and needs no key.
 
 ## How to Generate an API Key
 
 <Steps>
 
 ### Go to the Integrations Area  
-Navigate to the **Cinema8 admin panel**, and go to the **Integrations** section under the sidebar.
+In the studio's sidebar, click **Integrations**.
 
-### Select "API Keys"  
-In the top tabs, click on the **API Keys** tab.
+### Select "API keys"  
+In the top tabs, click the **API keys** tab.
 
 ### Assign the Key to a User  
-Choose a user from the dropdown. API keys will inherit the selected user’s roles and permissions.
+Choose a user from the dropdown. The key acts as that user, with the user's roles and permissions; most of the REST API needs an admin user.
 
 ### Create the API Key  
 Click the **Create** button to generate a new API key.
@@ -71,24 +81,39 @@ Click the **Create** button to generate a new API key.
       x: 52,
       y: 82,
       title: "Sensitive Data Encryption",
-      description: "Optional: enable encryption for sensitive API interactions."
+      description: "Optional, on some plans: encrypt viewers' personal data (names, e-mail addresses, form answers) with your own public key before Cinema8 stores it. It does not change API requests."
     }
   ]}
 />
 
 ## Add the API Key to Your Request
 
-Include your API key in every **REST** or **JavaScript API** request.  
-Replace `YOUR_API_KEY` with your actual key in the sample code.
+Send the key, base64-encoded, in the `Authorization` header of every **REST API** request:
 
-[→ View sample code on Cinema8 GitHub](https://github.com/cinema8/player.js/tree/master/codesamples)
+```http
+Authorization: Bearer <your API key, base64-encoded>
+```
+
+Then [test your key](/advanced-tools-for-developers/rest-api#test-your-key) with one request.
+
+The **JavaScript API** and widgets never take an API key: they run in the viewer's browser, where anyone can read them. To tell the player who is watching, your server makes a user token with its key and passes only that token to the page: see [Authentication and single sign-on](/advanced-tools-for-developers/authentication-and-sso).
 
 <Callout type="info" title="Good to Know">
 Cinema8 API keys do **not expire**, and you can create **multiple keys** for different users or use cases.
 </Callout>
 
+<Callout type="warning" title="Rules for keys">
+- **Never put a key in a web page, an app, a widget or a code repository.** A key acts as its user everywhere in the account; keep it on your server.
+- **A key can do everything its user can.** There are no read-only or narrower keys: make the key for a user whose role allows only what the integration needs.
+- **Every admin can see the keys.** The API keys tab lists each key of the account with its user, and admins can copy them.
+- **Revoke a key by deleting it** (the bin icon next to it). It stops working at once; create a new one for the integration.
+- **Deactivating or deleting a user deletes their keys**, and ends their sign-ins and AI assistant connections.
+- **Never paste a key into a chat with an AI assistant.** Connect the [MCP server](/mcp-server) instead; it needs no key.
+</Callout>
+
 ## Related Resources
 
+- [REST API](/advanced-tools-for-developers/rest-api)  
 - [Authentication & SSO](/advanced-tools-for-developers/authentication-and-sso)  
 - [JavaScript API](/advanced-tools-for-developers/javascript-api)  
-- [REST API](/advanced-tools-for-developers/rest-api)
+- [JavaScript player examples on GitHub](https://github.com/cinema8/player.js/tree/master/codesamples)

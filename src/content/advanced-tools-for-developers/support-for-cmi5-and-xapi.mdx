@@ -1,6 +1,6 @@
 ---
-title: "Integration guide for CMI5 and xAPI support in Cinema8"
-description: "Learn about Cinema8's support for learning specifications such as cmi5 and xAPI formats to export data for LMS compatibility. Visit Cinema8."
+title: "Learning standards in Cinema8: SCORM 1.2 and 2004 (no xAPI, cmi5, LTI or AICC)"
+description: "Which e-learning standards Cinema8 supports: SCORM 1.2 and SCORM 2004 export for your LMS. xAPI, cmi5, LTI and AICC are not supported. Visit Cinema8."
 
 og:type: website
 og:locale: en_US
@@ -11,31 +11,42 @@ og:title: Cinema8 Help Center
 
 ---
 
-# Support for CMI5 and xAPI
+import { Callout } from 'nextra/components'
 
-## Learning Standard Integrations in Cinema8
+{/*
+  Rewritten 2026-12-10 (P7b, D2; PLAN §14.4 #13, decision 29; N131). Kept at its address rather than redirected: readers
+  who search for xAPI or cmi5 support land here, and a redirect to the SCORM page would not answer their question.
+  Facts: two SCORM packages, 1.2 and 2004 (backend ScormPackages.java:12-18; templates etc/scorm/spec_1_2, spec_2004_4);
+  no xAPI, cmi5, LTI or AICC code (C-docs §3.3.3; re-checked 2026-12-10). Decision 30 (owner, 2026-12-10): "SCORM 2004"
+  without an edition. Widget API v2: "Not available: … fetch to other sites" (help-center widget-api.mdx, Limits and support).
+*/}
 
-Cinema8 currently provides strong support for industry-standard learning specifications:
+# Learning standards
 
-### ✅ SCORM Support
+Cinema8 exports interactive videos for learning platforms (LMS) as **SCORM** packages.
 
-Cinema8 supports:
+| Standard | Supported |
+|---|---|
+| **SCORM 1.2** | Yes: export a package |
+| **SCORM 2004** | Yes: export a package |
+| xAPI (Tin Can) | No |
+| cmi5 | No |
+| LTI | No |
+| AICC | No |
 
-- **SCORM 1.2**
-- **SCORM 2004** (All editions)
+## SCORM export
 
-To learn more about exporting SCORM-compatible packages from Cinema8 for use in your LMS, see:
+From a video's **Share** options, the **SCORM export** tab makes a package: choose SCORM 1.2 or SCORM 2004, optionally a minimum watch time for completion, and upload the ZIP to your LMS. The package holds no video file: it plays the video from Cinema8, so learners need to reach Cinema8 over the internet while they watch.
 
-👉 [SCORM-Compatible Exports for LMS](/integrations-and-third-party-platforms/scorm-compatible-exports-for-lms)
+- [Exporting SCORM packages from Cinema8](/share-videos-securely/exporting-scorm-packages-from-cinema8)
+- [SCORM-compatible exports for LMS](/integrations-and-third-party-platforms/scorm-compatible-exports-for-lms)
 
-### ✅ xAPI Integration
+## If you need xAPI or another standard
 
-While native **cmi5** support is currently under development, **xAPI integration** is already possible using the [Cinema8 Widget Development Environment](/advanced-tools-for-developers/widget-api).
+Cinema8 does not send xAPI statements and has no cmi5, LTI or AICC package. Widgets are not a supported way to send xAPI statements either: [Widget API v2](/advanced-tools-for-developers/widget-api#limits-and-support) widgets do not call other sites.
 
-You can send xAPI statements from within a widget using custom JavaScript and connect to your LRS (Learning Record Store).
+To get viewers' answers into another system, a [webhook](/integrations-and-third-party-platforms/webhooks) can post the video's variables and the viewer's answers to your own server at the moments you choose; your server can then record them in the format your learning record store expects.
 
-> If you need help setting up an xAPI integration or want a tailored solution, please [contact our team](https://cinema8.com/contact-us).
-
----
-
-Cinema8 is committed to supporting open learning standards and expanding LMS interoperability.
+<Callout type="info">
+  Need a standard that is not listed here? [Tell us](https://cinema8.com/contact-us) which one and for which platform.
+</Callout>

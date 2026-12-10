@@ -1,6 +1,6 @@
 ---
 title: "How to Connect Cinema8 with Other Platforms and Tools"
-description: "Learn how to integrate Cinema8 with analytics, LMS, and marketing platforms for a smooth multi-platform experience. Visit Cinema8."
+description: "Where each Cinema8 integration lives: video platforms, CRM and e-mail services, webhooks, analytics, ads, embeds, learning platforms and the developer APIs. Visit Cinema8."
 
 og:type: website
 og:locale: en_US
@@ -11,42 +11,75 @@ og:title: Cinema8 Help Center
 
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
+
+{/*
+  Merged 2026-12-10 (P7b, D2; PLAN §14.4 #11): integrating-cinema8-with-other-platforms (truncated inside a code block,
+  runtime-1 c8PlayerApi used as the embedding page's API) redirects here. Facts: the Integrations tabs
+  (cinema8-admin-v2 integrations/menu.js:10-27), the four CRM services (IntegrationProviderType.java:3-5), SCORM 1.2 and
+  2004 only (ScormPackages.java:12-18), the JavaScript API (SDK cinema8.player.api.js:7, 673, 763);
+  ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §A, §E, §F, §G.
+*/}
 
 # Connecting Cinema8 with Other Platforms
 
 <Callout type="info">
-Cinema8 integrations allow you to enhance your workflows by connecting to third-party platforms like analytics tools, content embeds, and custom APIs.
+Most integrations are set up in the studio without code. For your own systems, the REST API, webhooks and the JavaScript API give full control.
 </Callout>
 
-Cinema8 offers seamless integration with various platforms to help you:
+## In the studio: Integrations
 
-- Track performance using analytics
-- Embed videos in third-party environments
-- Extend workflows with API-driven automation
+In the studio's sidebar, click **Integrations**. Its tabs:
 
-## How to Integrate Cinema8 with Other Platforms
+| Tab | What it connects |
+|---|---|
+| **Streaming platforms** | Your account on another video platform, to bring its videos into your Cinema8 library. |
+| **API keys** | Keys for your own server to use the [REST API](/advanced-tools-for-developers/rest-api). See [Generating an API key](/advanced-tools-for-developers/generating-api-key-for-integrations). |
+| **Webhooks** | Your server, called from a video while it plays. See [Webhooks in a video](/integrations-and-third-party-platforms/webhooks). |
+| **CRM & Email integrations** | Mailchimp, HubSpot, Constant Contact and Campaign Monitor, to receive the leads your videos collect. See [In-video lead generation forms](/integrations-and-third-party-platforms/how-to-embed-video-lead-generation-forms). |
 
-<Steps>
+For any other CRM or tool, a [webhook](/integrations-and-third-party-platforms/webhooks) can send the viewer's answers to your own server, which passes them on.
 
-### Step 1: Open Integration Settings
+## Analytics, ads and fonts
 
-Log in to your Cinema8 dashboard, navigate to **Account Settings**, and select the **Integrations** tab.
+- **Google Analytics** through Google Tag Manager, set per player theme: [Integrating Cinema8 with Google Analytics](/integrations-and-third-party-platforms/integrating-cinema8-with-google-analytics).
+- **Ads** with Google Ad Manager (DFP) and VAST: [DFP and VAST ads](/integrations-and-third-party-platforms/monetise-with-dfp-and-vast) and [Ads in your interactive videos](/integrations-and-third-party-platforms/ads-in-your-interactive-videos).
+- **Google Fonts** in interactive layers: [How to use Google Fonts](/integrations-and-third-party-platforms/how-to-use-google-fonts-in-interactive-videos).
 
-### Step 2: Choose a Platform
+## Embedding in other sites
 
-Cinema8 supports integrations with platforms like **Google Analytics**, **Iframely**, and custom APIs. Click on the platform you want to configure.
+- [Responsive iframe embeds](/integrations-and-third-party-platforms/responsive-iframe-embeds)
+- [oEmbed and Player.js](/integrations-and-third-party-platforms/cinema8-support-for-oembed-and-player-js)
+- [Iframely](/integrations-and-third-party-platforms/iframely-integration-with-cinema8)
+- [Video URL parameters](/integrations-and-third-party-platforms/working-with-video-url-parameters): start time, subtitles, autoplay, personal links and more
 
-### Step 3: Complete Required Fields
+## Learning platforms (LMS)
 
-Follow the instructions for the selected platform. This might include adding an API key, inserting a tracking code, or configuring an iframe URL.
+Cinema8 exports a video as a **SCORM 1.2** or **SCORM 2004** package for Moodle, Blackboard, Canvas, Akademi.net and other SCORM-compliant platforms. xAPI, cmi5, LTI and AICC are not supported. See [SCORM-compatible exports for LMS](/integrations-and-third-party-platforms/scorm-compatible-exports-for-lms) and [Learning standards](/advanced-tools-for-developers/support-for-cmi5-and-xapi).
 
-### Step 4: Test the Integration
+## For developers
 
-Verify everything is working by checking the data flow (e.g., events appearing in Google Analytics) or ensuring embedded content loads correctly.
+| | |
+|---|---|
+| [REST API](/advanced-tools-for-developers/rest-api) | Your server works with your account: videos, users, analytics, personal links. |
+| [JavaScript API](/advanced-tools-for-developers/javascript-api) | The player on your page: play, pause, seek, read and set variables, hear events. |
+| [Widget API v2](/advanced-tools-for-developers/widget-api) | Your own interactive elements inside the video. |
+| [Cinema8 MCP server](/mcp-server) | Work with Cinema8 from an AI assistant such as Claude or ChatGPT. |
 
-</Steps>
+The JavaScript API runs on the page that embeds the video:
+
+```js filename="example.js"
+var player = new Cinema8Player("#video", {
+  id: "YVX3wMX4",
+  onplay: function () {
+    console.log("Video started");
+  }
+});
+
+// later, for example after a purchase on your page
+player.setVariable("score", 100);
+```
 
 <Callout type="important">
-Each platform may have its own specific setup steps. Visit the [Cinema8 Knowledge Base](/) for detailed guides on supported integrations.
+Each integration has its own setup steps; follow the linked guide for the one you need.
 </Callout>

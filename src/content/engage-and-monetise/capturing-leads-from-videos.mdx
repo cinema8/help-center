@@ -13,6 +13,12 @@ og:title: Cinema8 Help Center
 
 import { Steps, Callout } from 'nextra/components'
 
+{/*
+  Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #15; N131, decision 29): the CRM services are Mailchimp, HubSpot, Constant Contact
+  and Campaign Monitor (backend IntegrationProviderType.java:3-5), not Salesforce or Zoho; no field mapping (ContactMapper.java);
+  ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §F. The "advanced workflows" links pointed nowhere (#).
+*/}
+
 # Capturing Leads from Videos
 
 Cinema8’s interactive tools make it easy to turn passive viewers into active leads. By embedding lead generation forms directly within your video content, you can collect valuable user information—without interrupting the viewer experience.
@@ -28,7 +34,7 @@ Cinema8’s interactive tools make it easy to turn passive viewers into active l
   Capture information without redirecting users to another page.
 
 - **CRM Integration**  
-  Automatically sync data with platforms like HubSpot, Salesforce, or Zoho.
+  Automatically send leads to Mailchimp, HubSpot, Constant Contact or Campaign Monitor. For any other system, a webhook can send them to your own server.
 
 ---
 
@@ -39,25 +45,25 @@ Cinema8’s interactive tools make it easy to turn passive viewers into active l
 ### Step 1: Add a Lead Generation Form
 
 - Open your project in **Cinema8 Creative Studio**.
-- From the **Widget Library**, drag the **Lead Generation Form** onto your video timeline.
+- In the **Widgets** tab on the left, find the **Lead form** widget (or your own lead form) and add it to the video.
 
 ### Step 2: Customise the Form
 
-- In the **Properties Panel**, configure:
-  - **Fields** — Add Name, Email, Phone, or custom fields.
-  - **Visibility** — Choose when the form appears (e.g. after 10 seconds).
-  - **Post-submission Action** — Show a thank-you message or redirect to a landing page.
+- In the widget's panel, configure:
+  - **Texts** — The heading, the field labels and the consent text.
+  - **Timing** — Move the widget on the timeline to choose when the form appears (e.g. after 10 seconds).
+  - **After sending** — Show a thank-you text, and choose what happens next (continue the video, jump, open a page).
 
 ### Step 3: Connect to Your CRM
 
-- Open the **Integration Settings**.
-- Choose your CRM (e.g. HubSpot, Salesforce, Zoho).
-- Map form fields to your CRM properties for real-time lead syncing.
+- Connect your service once under **Integrations → CRM & Email integrations**: Mailchimp, HubSpot, Constant Contact or Campaign Monitor.
+- In the widget's settings, choose a collection in **Save to** and the service's list in **Also send to**.
+- There is nothing to map: the e-mail address, names, phone, company and consent go to the service's matching fields. Each new lead is sent within about a minute.
 
 ### Step 4: Preview and Test
 
 - Use **Preview Mode** to confirm the form appears at the right time.
-- Submit a test entry and verify that the lead is correctly stored in your CRM.
+- Submit a test entry and verify that the lead arrives in your CRM (**Analytics → Collections**, the collection's menu → **Sending** shows each delivery).
 
 </Steps>
 
@@ -85,6 +91,6 @@ Ready to convert viewers into leads?
 
 For advanced workflows, explore:
 
-- [Using Forms to Generate Leads](#)
-- [Setting Up Conditional CTAs](#)
-- [CRM Integration in Cinema8](#)
+- [In-video lead generation forms and CRM integrations](/integrations-and-third-party-platforms/how-to-embed-video-lead-generation-forms)
+- [Conditional action element](/design-advanced-interactivity/conditional-action-element)
+- [Webhooks in a video](/integrations-and-third-party-platforms/webhooks)

@@ -277,8 +277,8 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-[#a101ff]" href="https://cinema8.com/scorm-lti" title="Scorm LTI">
-                    Scorm LTI export
+                  <a className="hover:text-[#a101ff]" href="https://cinema8.com/scorm-lti" title="SCORM export">
+                    SCORM export
                   </a>
                 </li>
                 <li>

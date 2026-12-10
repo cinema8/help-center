@@ -1,6 +1,6 @@
 ---
-title: "Guide to Authentication & SSO in Cinema8"
-description: "Learn how to configure user authentication and SSO integrations within our platform for secure access across organisations. Visit Cinema8."
+title: "Single sign-on for Cinema8 videos: a token for a known viewer"
+description: "Let viewers who already signed in to your site, LMS or app watch Cinema8 videos as themselves: your server exchanges its API key for a user token and the player takes it. Visit Cinema8."
 
 og:type: website
 og:locale: en_US
@@ -12,90 +12,127 @@ og:title: Cinema8 Help Center
 
 import { Callout, Steps } from 'nextra/components'
 
+{/*
+  Rewritten 2026-12-10 (P7b, D2; PLAN §14.4 #6) from the verified route, re-probed on the local backend 8190 (tenant 100):
+  p7/bin/d2-probe-api.sh, log p7/logs/d2-probe-api-1.log. Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §C:
+  route: framework web-base-ws-api 3.0.0 ImpersonateAuthenticationWs (PATH "/authenticate/impersonate", "/bearer",
+  form j_username, j_token, platformType), served under /v1 (open path applicationContext-security.xml:50);
+  answer {access_token, token_type "bearer", expires_in (ms), expires_on (epoch ms)}; lifetime from configuration
+  (jpa.token.validity, application.properties:208; 30 days locally); base64 key 403, wrong key 403, unknown user 401,
+  no DOMAIN\ 401, JSON body 415; the token works as "Authorization: Bearer <token>" and as ?token=;
+  player option authToken → &token= (SDK cinema8.player.api.js:433-434); another account's token refused (AccessGate.java:66-69);
+  POST /user/add (UserWs.java:43-46).
+*/}
+
 # Authentication & SSO
 
-## Implementing Authentication and Single Sign-On (SSO) in Cinema8
+## Let known viewers watch as themselves
 
-By default, Cinema8 videos play anonymously. In this mode, all viewer interactions are tracked under an anonymous identity.
+By default Cinema8 videos play **anonymously**: answers, progress and analytics belong to an anonymous viewer. When your viewers have already signed in somewhere you run (your website, intranet, LMS or app), you can let them watch as **their own Cinema8 user** without signing in again. Their views, answers and progress are then recorded under their name, and the video can greet them by name.
 
-If you'd like to track known users (e.g. from your intranet, LMS, mobile app, or SSO system), you can use the **Cinema8 Data API** to authenticate users via the `loginAsWithUsername` method and pass a valid token to the player.
+It works in two steps: **your server** exchanges its API key for a token of one user (impersonation), and **the page** gives that token to the player.
 
 <Callout type="warning">
-This method allows secure "on behalf of" authentication. It’s your responsibility to ensure user tokens are securely generated and not exposed client-side.
+  The API key stays on your server. Only the user token reaches the browser, and only for the user who is watching.
 </Callout>
 
----
+## Before you start
 
-## How to Authenticate a User
+- An [API key](/advanced-tools-for-developers/generating-api-key-for-integrations) of an **admin** of your account. The impersonation request takes the key **as it is** (not base64-encoded, unlike the REST API's header).
+- Your account's **domain code**: the `tenant.domain` field of [`GET /user/get-by-username/{username}`](/advanced-tools-for-developers/rest-api#test-your-key).
+- The viewer must be a user of your account. Create users with the REST API (`POST /user/add`) or invite them in the studio (your account menu at the top right → **User management**).
+
+## How to authenticate a viewer
 
 <Steps>
 
-### Step 1: Generate the Token with `loginAsWithUsername`
+### Step 1: Get a token for the user (on your server)
 
-Send a POST request to the following endpoint:
-
-```http filename="login-as.txt"
-POST https://cinema8.com/api/v1/authenticate/loginAsWithUsername/bearer
+```http
+POST https://cinema8.com/api/v1/v1/authenticate/impersonate/bearer
 Content-Type: application/x-www-form-urlencoded
+
+j_token=YOUR_API_KEY&j_username=YOURCO%5Cada.lovelace
 ```
 
-**Payload:**
+- The address has `v1` twice; that is correct.
+- `j_token`: your API key, **not** base64-encoded.
+- `j_username`: `DOMAIN\username`, with one backslash (`%5C` when URL-encoded), for example `YOURCO\ada.lovelace`.
+- The body is a form (`application/x-www-form-urlencoded`); a JSON body is refused with `415`.
 
-```txt
-token=YOUR_ADMIN_TOKEN
-username=accountname\\username
+```bash
+curl -s https://cinema8.com/api/v1/v1/authenticate/impersonate/bearer \
+  --data-urlencode "j_token=$C8_RAW_KEY" \
+  --data-urlencode 'j_username=YOURCO\ada.lovelace'
 ```
 
-- `token`: Your admin token from the Cinema8 Token Console  
-- `username`: The target username, including account name (e.g., `myaccount\\johndoe`)
+A working request answers `200`:
 
-**Success Response:**  
-`200 OK` — returns an `authToken` valid for 6 hours  
-**Error Response:**  
-`401 Unauthorized` — user not found in the system
+```json
+{
+  "access_token": "eyJhbGciOi…",
+  "token_type": "bearer",
+  "expires_in": 2592000000,
+  "expires_on": 1801472400000
+}
+```
 
-<Callout type="info">
-If the user doesn’t exist yet, create the user using the Cinema8 Data API before calling this method.
-</Callout>
+| Field | Meaning |
+|---|---|
+| `access_token` | The user's token. Use it as it is (do not base64-encode it). |
+| `token_type` | Always `bearer`. |
+| `expires_in` | How long the token is valid, in **milliseconds**. |
+| `expires_on` | When it stops working, in milliseconds since 1 January 1970 (UTC). |
 
-### Step 2: Pass the Token to the Player
+How long a token lives is set by Cinema8's configuration and can change: read `expires_in` or `expires_on` rather than assuming a number, and ask for a new token before the old one ends.
 
-Once you have the token, pass it into the `authToken` field of your JS Player config:
+### Step 2: Pass the token to the player (in the page)
+
+With the [JavaScript API](/advanced-tools-for-developers/javascript-api), give it as `authToken`:
 
 ```js filename="player-auth-token.js" showLineNumbers
 var player = new Cinema8Player("#video", {
   id: "YVX3wMX4",
-  style: "position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; width: 100%; height: 100%; border: 0;",
-  authToken: "YOUR_GENERATED_TOKEN",
+  authToken: "TOKEN_FROM_STEP_1",
   onready: function () {
-    console.log("onready fired");
-  },
-  onplay: function () {
-    console.log("onplay fired");
-  },
-  onpause: function () {
-    console.log("onpause fired");
-  },
-  onprogress: function () {
-    console.log("onprogress fired");
-  },
-  onend: function () {
-    console.log("onend fired");
+    console.log("ready, watching as a known user");
   }
 });
 ```
 
+In an iframe or a link, add it to the watch address as `token`:
+
+```text
+https://cinema8.com/video/YVX3wMX4?token=TOKEN_FROM_STEP_1
+```
+
+The player then knows the viewer: `${authenticatedUser.name}` in the video shows their first name, and their answers and progress are kept under their user (see [Studio development using variables](/design-advanced-interactivity/studio-development-using-variables)). A token of another Cinema8 account is refused.
+
 </Steps>
 
----
+## If it does not work
 
-## Best Practices
+| Answer | What it means |
+|---|---|
+| `401` | No user with that name in your account, or the name lacks `DOMAIN\`. |
+| `403` | The key is wrong, deleted or base64-encoded, or its user is not allowed to sign in as others (use an admin's key). |
+| `415` | The body was JSON: send a form. |
 
-- Store tokens in a cache or map with a 6-hour expiration policy
-- Always use HTTPS when transmitting tokens
-- Do not expose admin tokens to frontend clients
-- Use token rotation if building long-running or sensitive sessions
+## Use the token with the REST API
 
-<Callout type="important">
-All tracking and reporting in Cinema8 becomes user-specific once a valid token is used. This enables detailed analytics and personalization.
+The same token signs REST requests as that user, sent as it is:
+
+```http
+Authorization: Bearer TOKEN_FROM_STEP_1
+```
+
+## Good practice
+
+- Ask for a token when the viewer opens a page with a video, on your server, and only for the user who signed in to your site.
+- Keep a token until shortly before `expires_on`, then ask for a new one.
+- Always use HTTPS between your server, the page and Cinema8.
+- Never send the API key to the browser. If it ever leaked, [delete it](/advanced-tools-for-developers/generating-api-key-for-integrations) and create a new one.
+
+<Callout type="info">
+  Viewers who do not have a Cinema8 user can still be told apart: a [personal link](/advanced-tools-for-developers/cinema8-private-token-api) gives each person their own watch link, and the `externalUser` parameter of the [JavaScript API](/advanced-tools-for-developers/javascript-api) records a name and e-mail for an anonymous viewer.
 </Callout>

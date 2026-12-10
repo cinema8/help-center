@@ -1,0 +1,110 @@
+---
+title: "Webhook reference: the request, the answer, limits and security"
+description: "Exactly what a Cinema8 webhook sends to your server, what your answer may contain, the address and time limits, and how to secure the endpoint. Visit Cinema8."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+
+og:description: Learn how to use Cinema8 to create, publish, and analyze interactive videos.
+og:title: Cinema8 Help Center
+
+---
+
+import { Callout } from 'nextra/components'
+
+{/*
+  Written 2026-12-10 (P7b, D2; PLAN §14.4 #7). Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §E:
+  request: backend playback-core WebhookSender.java:312-327 (POST, Accept/Content-type JSON, then the webhook's headers);
+  body: WebhookBody.java:17-43, gplayer-playback WebhookController.java:40-46, 134-135, WebhookParameters.java:21-32,
+  cinema8-player core/src/actions/webhook.ts:33-52, core/src/context.ts:2-12, old page script.js:7104-7128;
+  address: WebhookUrlGuard.java:40-42, 60-89, 107-118, WebhookSender.java:52-55, 190-194 (no redirects, no cookies);
+  time: WebhookSender.java:56-57, 76, 98-100, PlaybackSettings.java:46-47; no retry: WebhookSender.java:64;
+  answer: WebhookUrlGuard.java:30 (64 KB), WebhookSender.java:335-361; player: core/src/player.ts:1127-1209,
+  core/src/actions/webhook.ts:66-76; script.js:7155-7213; ${…}: core/src/expr/text.ts:97-137.
+*/}
+
+# Webhook reference
+
+How to set a webhook up in a video is on [Webhooks in a video](/integrations-and-third-party-platforms/webhooks). This page is the exact contract between Cinema8 and your server.
+
+## The request
+
+When a viewer reaches an **Execute Webhook** action (or picks a question answer that runs one), Cinema8's server calls your webhook's address:
+
+```http
+POST <your Url>
+Content-Type: application/json
+Accept: application/json
+<each header you added to the webhook>
+```
+
+A header you add with the same name as one of these replaces it. No cookies are sent.
+
+### The body
+
+```json
+{
+  "username": "ada.lovelace",
+  "projectId": "zO1RvxDK",
+  "variables": { "score": 80, "firstName": "Ada" },
+  "customParameters": { "step": "checkout" },
+  "introductionForm": { "name": "Ada", "email": "ada@example.com" },
+  "userInteractions": [
+    { "id": 51234, "name": "Question 1", "type": "QUESTION", "interacted": true, "answer": "B" }
+  ]
+}
+```
+
+| Key | Type | What it holds |
+|---|---|---|
+| `username` | string or null | The viewer's Cinema8 user name when they watch signed in (for example through [single sign-on](/advanced-tools-for-developers/authentication-and-sso)); `null` for an anonymous viewer. Set by Cinema8's server. |
+| `projectId` | string | The video's hash id, the code in its watch address. |
+| `variables` | object | Every variable the video holds at that moment: variables set by elements, questions, earlier webhook answers and a [personal link](/advanced-tools-for-developers/cinema8-private-token-api). |
+| `customParameters` | object or null | The **custom parameters** added to this action in Creative Studio, as fixed text values. Set by Cinema8's server from the video, never by the viewer's browser. |
+| `introductionForm` | object or null | What the viewer entered in the video's intro form, by field, when it has one and they filled it in. |
+| `userInteractions` | list or null | Only when **Post user interactions** is on: what the viewer met of the element types you ticked, in the order met. Each item has the element's `id`, `name` and `type`, `interacted: true` when they acted on it, and `answer` for a question or a form. |
+
+Keys are always present in this order; a key with nothing in it is `null`. The shape of `answer` depends on the question type.
+
+## The answer
+
+| Your server answers | What happens in the video |
+|---|---|
+| `2xx` with a JSON object | Each top-level key becomes a video variable of that name (a key whose value did not change is left alone). Objects are kept whole: `${user.firstName}` reads inside them. |
+| `2xx` with an empty body, `{}`, or something that is not a JSON object (an array, text) | Nothing is set; the video goes on. |
+| `2xx` with more than 64 KB | Nothing is set. |
+| Any other status | Nothing is set; the viewer sees a small error icon for a few seconds, and a synchronous webhook leaves the video paused. |
+| No answer within the time limit, or the call is not made | Nothing is set; the video goes on. |
+
+Redirects are not followed: a `3xx` counts as an error status. When the video is embedded with the [JavaScript API](/advanced-tools-for-developers/javascript-api), the page's `onWebhookResponse(response)` callback is called after each successful call, with your answer.
+
+### Using the variables
+
+- In texts and HTML elements: `${discountCode}`, `${user.firstName}`, and `${name!default}` for a value to show while it is empty.
+- In conditions: the same names, with a dot for a value inside an object (`user.userName`). Names are exact.
+- The `${context.discountCode}` form found in older guides shows nothing: write `${discountCode}`.
+
+## Limits
+
+| | |
+|---|---|
+| **Address** | `http` or `https`, on port 80 or 443, with no user name or password in it. The host must resolve only to public internet addresses: local, private and cloud-internal addresses are refused. |
+| **Redirects** | Not followed. |
+| **Time** | 10 seconds to connect, 10 seconds between parts of the answer, 25 seconds for the whole call. |
+| **Slow addresses** | An address that timed out more than 20 times within 15 minutes is not called again until those 15 minutes have passed. |
+| **Load** | Each account gets its own share of Cinema8's webhook capacity; when an account has too many calls waiting at once, the extra calls are not made. |
+| **Retries** | None. A call that fails is not tried again. |
+| **Answer size** | 64 KB. |
+
+## Security
+
+- **Cinema8 does not sign its calls.** There is no signature or timestamp header. Add a header with a long random secret to the webhook (**Add headers to request**) and refuse calls without it. Use `https` so the secret and the data are encrypted on the way.
+- **Treat the body as input from a viewer.** `variables`, `introductionForm` and `userInteractions` come from the viewer's player, and a viewer can change what their browser sends. Only `username` and `customParameters` are added by Cinema8's server. Check anything that matters (a score that earns a reward, an e-mail address) on your side.
+- **Your answer reaches the viewer.** Whatever you answer becomes variables in the viewer's player; send only what that viewer may see.
+- **Personal data.** Variables, intro form answers and question answers can hold personal data. Store and keep them according to your own privacy rules.
+- **Your address and headers stay private.** The video sent to the viewer names the webhook, not its address or headers.
+
+## Manage webhooks with the REST API
+
+Webhooks can also be listed and changed through the [REST API](/advanced-tools-for-developers/rest-api) under `/webhook` (as the studio does). The studio's **Integrations → Webhooks** is the usual place.

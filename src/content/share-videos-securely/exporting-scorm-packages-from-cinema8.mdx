@@ -13,6 +13,13 @@ og:title: Cinema8 Help Center
 
 import { Steps, Callout } from 'nextra/components'
 
+{/*
+  Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #17; decision 30, owner 2026-12-10: "SCORM 2004" without an edition until an LMS
+  import test of each edition). Two packages: SCORM 1.2 and SCORM 2004 (backend ScormPackages.java:12-18). The Share button is
+  on the video's page (cinema8-admin-v2 projectLanding/components/LandingHeader.js:200-211); tab "SCORM export"
+  (public/locales/en/base.json:637); fields and Export (components/ShareDrawer/ShareScormExport.js:36-38, 128-213).
+*/}
+
 # Exporting SCORM Packages from Cinema8
 
 <Callout type="info">
@@ -23,14 +30,15 @@ SCORM allows Cinema8 videos to be embedded into popular LMS platforms while supp
 
 ### Step 1: Open Sharing Options
 
-Open your video in **Cinema8 Creative Studio**. Click the **Share** button in the top-right corner and navigate to the **SCORM Export** tab.
+Open your video's page in the studio (from **Videos**). Click the **Share** button at the top and open the **SCORM export** tab.
 
 ### Step 2: Configure SCORM Settings
 
 - **Select a SCORM version**:
   - *SCORM 1.2*: Compatible with most LMS platforms, including Moodle, Blackboard, and Akademi.net.
-  - *SCORM 2004 (3rd Edition)*: Offers extended tracking and reporting.
+  - *SCORM 2004*: Offers extended tracking and reporting.
 - **Set a minimum watch time**: Define how much of the video must be watched for the LMS to register completion.
+- **Optionally**, choose a personalised link or a subtitle track for the package.
 - Complete all required fields and save your configuration.
 
 ### Step 3: Export the SCORM Package

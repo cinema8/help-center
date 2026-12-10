@@ -1,11 +1,11 @@
 ---
-title: "Cinema8 Webhooks – Real-Time Event Reactions & Data Integration"
-description: "Learn about webhooks and how they can send real-time viewer events to external systems for unified workflows. Visit Cinema8."
+title: "Webhooks in a video: call your server and show what it answers"
+description: "Make a Cinema8 video call your own server at a moment you choose, send it the video's variables and the viewer's answers, and show or test what it answers: setup, the Execute Webhook action, variables and conditions. Visit Cinema8."
 
 og:type: website
 og:locale: en_US
 og:site_name: Cinema8 Help Center
- 
+
 og:description: Learn how to use Cinema8 to create, publish, and analyze interactive videos.
 og:title: Cinema8 Help Center
 
@@ -13,12 +13,131 @@ og:title: Cinema8 Help Center
 
 import { Callout, Steps } from 'nextra/components'
 
-# Webhooks
+{/*
+  Consolidated 2026-12-10 (P7b, D2; PLAN §14.4 #7) from seven pages (server-side-webhooks, creating-new-webhook-in-detail,
+  tips-tricks-creating-new-webhook-in-detail, how-to-use-server-side-web-hooks-…, how-to-use-webhook-parameters-…,
+  using-webhooks-in-interaction-design, and design-advanced-interactivity/how-to-use-server-side-webhooks-…), which redirect here.
+  Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §E: the form (cinema8-admin-v2 webhooks/form/CrudForm.js:231-345,
+  tools.json webhook.*), the action (scene_editor.html:2185-2222, "Execute Webhook", "+ Add Custom Parameter"), the body
+  (playback-core WebhookBody.java:17-43), answer keys → variables (cinema8-player core/src/player.ts:1194-1199; old page
+  script.js:7155-7172), ${…} (core/src/expr/text.ts:97-137; popcorn.gplayer.js renderVariables), conditions
+  (core/src/expr/condition.ts:36-95), synchronous (player.ts:1127-1209, 1241-1253; script.js:7095-7213).
+*/}
+
+# Webhooks in a video
+
+A **webhook** lets a video talk to your own server while someone watches. At a moment you choose (a click, an element appearing or ending, an answer to a question), Cinema8 sends your server the video's variables, and the viewer's answers if you want them. Whatever your server answers comes back into the video as **variables**: you can show them, test them in conditions, or let them choose what happens next.
+
+Typical uses:
+
+- Show a viewer their own discount code, booking slot or account details.
+- Check an answer against your system and branch on the result.
+- Record answers in your own database, LMS or CRM, in your own format.
+
+This page shows how to set one up. Every detail of the request, the answer and the limits is in the [Webhook reference](/integrations-and-third-party-platforms/webhook-reference).
 
 <Callout type="info">
-Webhooks provide a lightweight, real-time solution for triggering actions and sharing data between Cinema8 and external systems.
+  Webhooks are a plan feature. They are made by Cinema8's server, not the viewer's browser, so your server address and its headers are never shown to viewers.
 </Callout>
 
-Webhooks are incredibly useful and a resource-light way to implement event reactions. A webhook (also known as a web callback or HTTP push API) enables applications to provide real-time information to other applications. With webhooks, data is transmitted immediately, so you receive it as soon as it's available.
+<Steps>
 
-In Cinema8, webhooks allow real-time data exchange between server applications and interactive videos. You can transfer data directly from your backend services into Cinema8 experiences — enabling personalized content, business logic integrations, and interactive feedback loops.
+### Step 1: Create the webhook
+
+In the studio's sidebar, click **Integrations**, then the **Webhooks** tab, then **New webhook**.
+
+![The Webhooks tab of Integrations with the New webhook button](/screenshot/server-side-webhooks/image-2.webp)
+
+![The New webhook form: Name, Url, Add headers to request, Execute synchronously, Post user interactions](/screenshot/server-side-webhooks/image-3.webp)
+
+1. **Name**: how you will find it in Creative Studio.
+2. **Url**: your server's address, `https://…` (or `http://…`) on the standard port. It must be reachable from the internet; Cinema8 does not follow redirects.
+3. **Add headers to request**: a **Header name** and **Header value** your server checks, for example `X-Webhook-Secret` with a long random value. This is how your server knows the call came from your webhook: Cinema8 does not sign its calls.
+4. **Execute synchronously**: the video pauses and waits for your answer before it goes on. Turn it on when what comes next depends on the answer.
+5. **Post user interactions**: also send what the viewer did with the element types you tick (their answers to questions and forms, the elements they clicked).
+6. Click **Create**.
+
+<Callout type="warning">
+  The test address shown under the Url field no longer answers. To try a webhook, point it at your own endpoint (or a request-inspection service you trust) and look at what arrives.
+</Callout>
+
+### Step 2: Call it from the video
+
+In Creative Studio, select the element that should call it, for example a **Clickable Area** or an image the viewer clicks.
+
+![The On Click action set to Execute Webhook, with the Webhook field and + Add Custom Parameter](/screenshot/server-side-webhooks/image-5.webp)
+
+1. Set **On Click** (or **On Start** or **On End**) to **Execute Webhook**.
+2. In **Webhook**, choose the webhook you made.
+3. Optionally, **+ Add Custom Parameter**: a name and a fixed value sent with this call, for example `step` = `checkout`. Use them to tell your server which element called it.
+
+An answer option of a question can also run a webhook when the viewer picks it.
+
+### Step 3: Answer from your server
+
+Your server receives a `POST` with a JSON body like this (shortened):
+
+```json
+{
+  "username": null,
+  "projectId": "zO1RvxDK",
+  "variables": { "score": 80 },
+  "customParameters": { "step": "checkout" },
+  "introductionForm": null,
+  "userInteractions": null
+}
+```
+
+It answers `200` with a JSON **object**. Each top-level key becomes a variable of the video:
+
+```json
+{
+  "discountCode": "SPRING-4821",
+  "imageUrl": "https://example.com/coupon.png",
+  "user": { "firstName": "Ada", "userName": "ada.lovelace" }
+}
+```
+
+Answer within a few seconds: Cinema8 waits at most 25 seconds and does not try again. See the [Webhook reference](/integrations-and-third-party-platforms/webhook-reference) for every field and rule.
+
+### Step 4: Show the answer in the video
+
+Put the variable's name in `${…}` in an **HTML** element:
+
+```html
+Your code: ${discountCode}
+<img src="${imageUrl}" />
+Hello ${user.firstName}!
+```
+
+- `${user.firstName}` reads inside an object the answer returned.
+- `${firstName!there}` shows `there` while the variable is empty.
+- Write the name only: `${discountCode}`. A prefix such as `${context.discountCode}` shows nothing.
+- The text changes as soon as the answer arrives, so an element can show it while the video plays.
+
+### Step 5: Use the answer in conditions
+
+A **Conditional Action** element can test the same variables, by the same names, for example `user.userName` for a value inside the `user` object. Names are exact: `userName` and `username` are different variables. See [Conditional action element](/design-advanced-interactivity/conditional-action-element) and [Using variables in interaction design](/design-advanced-interactivity/using-variables-in-interaction-design).
+
+</Steps>
+
+## Synchronous or not
+
+| | **Execute synchronously** on | off |
+|---|---|---|
+| While waiting | The video pauses and its other actions wait | The video goes on |
+| Your server answers `2xx` | The variables are set, the video plays on and the waiting actions run | The variables are set |
+| No answer within 25 seconds, or the address is refused | Nothing is set; the video plays on and the waiting actions run | Nothing is set |
+| Your server answers an error status (`4xx`, `5xx`) | A small error icon shows for a few seconds and the video stays paused | A small error icon shows for a few seconds |
+
+Keep synchronous webhooks for moments where the next step needs the answer, keep your server fast, and answer `200` with `{}` when you have nothing to set.
+
+## On your own page
+
+When the video is embedded with the [JavaScript API](/advanced-tools-for-developers/javascript-api), your page hears each answer through `onWebhookResponse(response)`. To run code in your page without a server, use [JavaScript callbacks](/advanced-tools-for-developers/javascript-webhooks-custom-callbacks) instead.
+
+## Related
+
+- [Webhook reference](/integrations-and-third-party-platforms/webhook-reference): the request, the answer, limits and security
+- [Studio development using variables](/design-advanced-interactivity/studio-development-using-variables)
+- [HTML element](/engage-and-monetise/html-element)

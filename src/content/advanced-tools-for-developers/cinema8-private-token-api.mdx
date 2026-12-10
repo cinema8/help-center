@@ -1,6 +1,6 @@
 ---
-title: "Guide to using the Cinema8 Private Token API"
-description: "Learn how to integrate secure, token-based authentication for Cinema8 videos directly into your apps and services. Visit Cinema8."
+title: "Personal links API: watch links for named viewers"
+description: "Create, list, change and delete personal links to a Cinema8 video through the REST API: one watch link per viewer, with dates, a time limit and variables. Visit Cinema8."
 
 og:type: website
 og:locale: en_US
@@ -10,93 +10,140 @@ og:title: Cinema8 Help Center
 
 ---
 
-# Cinema8 Private Token API
+import { Callout } from 'nextra/components'
 
-## Integrating the Cinema8 Private Token API into Your Application
+{/*
+  Facts re-read in code on 2026-12-10 (P7b, D2); file:line in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §D.
+  Routes: backend gplayer-rest-api SceneWs.java:773-807; fields: gplayer-view SignedPrivateProjectVO.java:14-35;
+  behaviour: gplayer-rest SceneWsImpl.java:6616-6760 (list, add, update, delete), :3052-3075 (exists), :3077-3215 (import);
+  the watch page: playback-core AccessGate.java:46-60, gplayer-playback TrackingLinkStore.java:36-63.
+  Probed on the local backend 8190 (tenant 100): p7/logs/d2-probe-api-1.log.
+*/}
 
-This guide assists with integrating Cinema8 Private Token into your applications.
+# Personal links API
 
-As a standard, the authorization header will be sent to all services as follows:
+A **personal link** is a watch link to one video made for one person. It can open a **Private** video without a password, it can be limited to dates or to minutes after the first play, it can carry **variables** the video shows (a first name, a discount code), and the views made with it are recorded as that link's.
 
+In the studio, personal links are on the video's page: **Share** → **Personalised links** (see [Creating personalized video links](/share-videos-securely/creating-personalized-video-links)). This page is the same feature through the REST API. Personal links are a plan feature.
+
+<Callout type="info">
+  To make personal links from an AI assistant instead, connect the [Cinema8 MCP server](/mcp-server) with the sharing tools: its `share_video` tool creates them after a person approves on cinema8.com, and `list_personalized_links` lists them.
+</Callout>
+
+## Before you start
+
+- Requests go to `https://cinema8.com/api/v1` with your API key in the header, as described on [REST API](/advanced-tools-for-developers/rest-api):
+
+  ```http
+  Authorization: Bearer <your API key, base64-encoded>
+  ```
+
+- A video is named by its **hash id**, the code in its watch address: `ADQl3MO6` in `https://cinema8.com/video/ADQl3MO6`.
+- **Your own videos only, unless you manage every project.** A user who may work only on their own projects sees and changes personal links of their own videos; another person's video answers as if it did not exist.
+
+## The fields of a link
+
+| Field | Type | Meaning |
+|---|---|---|
+| `hashId` | string | The video. Required when you create a link. |
+| `token` | string | The link's code, made by Cinema8 (a random UUID). It names the link in the update and delete routes. |
+| `name` | string | Who the link is for (the studio's **Label**). Required in a file import; the list can filter by it. |
+| `email` | string | The person's e-mail address (optional; kept with the link, nothing is sent to it). |
+| `validFrom`, `validUntil` | number | The first and last moment the link works, in milliseconds since 1 January 1970 (UTC). Optional. |
+| `maxValidDuration` | number | Minutes the link keeps working after its first play. Optional. |
+| `variables` | object | Text values the video gets as variables when it is opened with this link, for example `{"firstName": "Ada"}`. |
+| `playedAt` | number | When the link was first played (read only). |
+
+Keys the API does not know are ignored.
+
+## Routes
+
+### List the links of a video
+
+```http
+POST /scene/tracking-token/list
+Content-Type: application/json
+
+{ "start": 0, "offset": 20, "filterMap": { "hashId": ["ADQl3MO6"] } }
 ```
-Authorization: Bearer base64_encode(API_KEY)
-```
 
-For a sample project with `ADQl3MO6` as the Hash ID, here are example requests:
+Answers `{"totalRecords": n, "resultSet": [ …links… ]}`. `start` is the first row, `offset` the page size (at most 100). Add `"refName": ["Ada Lovelace"]` to `filterMap` to find a link by its name. A video that is not yours (or not found) gives an empty list.
 
-### LIST
+### Create a link
 
-**POST**
-`https://cinema8.com/api/v1/scene/private-token/list`
+```http
+POST /scene/tracking-token
+Content-Type: application/json
 
-**Payload:**
-
-```json
-{
-  "start": 0,
-  "offset": 10,
-  "filterMap": {
-    "hashId": ["ADQl3MO6"]
-  }
-}
-```
-
----
-
-### ADD
-
-**POST**
-`https://cinema8.com/api/v1/scene/private-token`
-
-**Payload:**
-
-```json
 {
   "hashId": "ADQl3MO6",
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "validFrom": 1798794000000,
+  "validUntil": 1801472400000,
   "maxValidDuration": 30,
-  "referenceName": "john.doe@mail.com",
-  "validFrom": 1606471200000,
-  "validUntil": 1606557600000
+  "variables": { "firstName": "Ada" }
 }
 ```
 
----
+Answers the link with its new `token`. A video that is not yours (or not found) answers `404`. The dates in this example are 1 January and 1 February 2027, 09:00 UTC.
 
-### UPDATE
+### Change a link
 
-**PUT**
-`https://cinema8.com/api/v1/scene/private-token/[PRIVATE_TOKEN]`
-
-**Payload:**
-
-```json
-{
-  "maxValidDuration": 40,
-  "referenceName": "john2.doe2@mail.com",
-  "validFrom": 1606557600000,
-  "validUntil": 1606730400000
-}
+```http
+PUT /scene/tracking-token/{token}
+Content-Type: application/json
 ```
 
----
+Send **every** field you want the link to keep: a change replaces `name`, `email`, `validFrom`, `validUntil`, `maxValidDuration` and `variables`, and a field you leave out is emptied.
 
-### DELETE
+### Delete a link
 
-**DELETE**
-`https://cinema8.com/api/v1/scene/private-token/[PRIVATE_TOKEN]`
-
----
-
-### ANALYTICS
-
-**POST**
-`https://cinema8.com/api/v1/analytics/scene/heatmap?private-token=[PRIVATE_TOKEN]`
-
-**Payload:**
-
-```json
-{
-  "start": 0,
-  "offset": 10
-}
+```http
+DELETE /scene/tracking-token/{token}
 ```
+
+The link stops working. Deleting it again answers `404`.
+
+### Does a video have links?
+
+```http
+GET /scene/tracking-token/exists?projectId=ADQl3MO6
+```
+
+Answers `{"exists": true}` or `{"exists": false}`.
+
+### Import links from a file
+
+```http
+POST /scene/tracking-token/import?projectId=ADQl3MO6
+Content-Type: multipart/form-data   (one part named "file")
+```
+
+A CSV or Excel file (`.csv`, `.xlsx`, `.xls`). The first row is a header and is skipped; the columns are, in this order:
+
+| Column | Example |
+|---|---|
+| Name (required; a row without one is skipped) | `Ada Lovelace` |
+| E-mail | `ada@example.com` |
+| Valid from (`yyyy-MM-dd HH:mm:ss`) | `2027-01-01 09:00:00` |
+| Valid until (`yyyy-MM-dd HH:mm:ss`) | `2027-02-01 09:00:00` |
+| Minutes after the first play | `30` |
+| Variables, one `key: value` per line in the cell | `firstName: Ada` |
+
+The studio's **Personalised links** tab offers a sample CSV to start from. A request without a file answers `406`.
+
+## Give the link to the viewer
+
+The watch address of a link is the video's address with the link's token:
+
+```text
+https://cinema8.com/video/ADQl3MO6?tracking-token=TOKEN
+```
+
+- **Private videos.** A personal link opens a Private video that has no password. A password-protected video still asks for its password.
+- **When it stops working.** Before `validFrom`, after `validUntil`, or `maxValidDuration` minutes after its first play, the player shows that the link is not valid. A deleted link no longer works.
+- **Variables.** The link's variables reach the video as variables of those names: `${firstName}` in an HTML element shows `Ada`.
+- **Embedded players.** On your own page, the [JavaScript API](/advanced-tools-for-developers/javascript-api) passes a link with its `trackingToken` option, or add `tracking-token=TOKEN` to the embed address. The studio's embed code and SCORM export can also include a personal link.
+
+See also [Working with video URL parameters](/integrations-and-third-party-platforms/working-with-video-url-parameters) and [Secure sharing options](/share-videos-securely/secure-sharing-options-in-cinema8).

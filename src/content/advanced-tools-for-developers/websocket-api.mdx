@@ -1,6 +1,6 @@
 ---
-title: "Building real-time video interactions with the WebSocket API"
-description: "The WebSocket API within Cinema8's widget development environment allows you to create real-time communication and collaboration tools for interactive videos."
+title: "WebSocket API for runtime 1 widgets (earlier widgets)"
+description: "Live messages between viewers in runtime 1 widgets (c8PlayerApi.webSocket) and searching a collection's records. New widgets use Widget API v2 records instead."
 
 og:type: website
 og:locale: en_US
@@ -13,27 +13,42 @@ og:title: Cinema8 Help Center
 
 import { Steps, Callout } from 'nextra/components'
 
-# WebSocket API
+{/*
+  Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #8), and hidden like widget-api-runtime-1 (_meta.js display: 'hidden').
+  Facts in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §H: old page script.js:829-905 (webSocket(socketClientId, options):
+  options.datastore is the only option read; the player inserts the socket id when it loads the widget, cinema8-player
+  contracts/c8-player-api.md §3.1 rows 18-19), script.js:936-1000 (getDatastore(…).search → Promise), c8-socket
+  DatastoreSearchQuery.java:10-26 (offset 0, limit 100, sortField, sortOrder, groupBy, filters) and DataStorageImpl.java:42-71
+  (id, created, data, username, video, track, parent; no client_id), C8SocketHandler.java:700-706 (reading needs a readable
+  collection).
+*/}
+
+# WebSocket API (runtime 1)
+
+<Callout type="warning" className="mt-6 mb-8">
+  **This page describes runtime 1, the earlier Widget API.** Widgets written this way keep working. New widgets are written with [Widget API v2](/advanced-tools-for-developers/widget-api), where `w.records` saves, searches and counts a collection's records and `w.records.subscribe` hears new ones live: see [Collections](/advanced-tools-for-developers/widget-api#collections) and the [records reference](/advanced-tools-for-developers/widget-api-reference#records).
+</Callout>
 
 ## WebSocket-Powered Widget Development
 
-Cinema8 provides a WebSocket API that enables real-time interaction inside widgets. You can build live collaboration, chat, polling, or scoring mechanisms using this interface.
+A runtime 1 widget can open a live connection that every viewer of the same widget shares: one viewer publishes a message and the others receive it at once. It suits live chat, polls or scores. With a **collection**, the messages are also saved and can be searched later.
 
 <Callout type="info">
-This API is only available within the Cinema8 widget runtime (Creative Studio or embedded widgets).
+This API is only available inside a runtime 1 widget, through `c8PlayerApi` (see [Widget API: runtime 1](/advanced-tools-for-developers/widget-api-runtime-1)).
 </Callout>
 
 ## Creating a WebSocket Instance
 
-To create a WebSocket instance:
-
 ```js filename="websocket-init.js"
+var store = c8PlayerApi.getDatastore("collection"); // the key of the widget's Collection property
+
 var socket = new c8PlayerApi.webSocket({
-  persistent: true
+  datastore: store
 });
 ```
 
-- The `persistent` option determines whether data sent through the socket is stored or not.
+- Write it with `new`. When the player loads the widget, it adds the connection's id for this placement in front of your options, so the code you write passes only the options.
+- `datastore` is the only option: the collection that keeps the messages. Without it, messages are delivered live but not saved.
 
 ---
 
@@ -63,6 +78,8 @@ socket.onError = function (err) {
 };
 ```
 
+`onMessage` receives the messages viewers publish; any other kind of update (such as the number of viewers connected) goes to `onActiveConnectionsChange`.
+
 ---
 
 ## Publishing and Closing
@@ -86,9 +103,9 @@ c8PlayerApi.on("widgetDestroy", function () {
 
 ---
 
-## WebSocket Search
+## Searching Saved Records
 
-You can search previously published data using the `search()` method:
+Search is a method of the **collection**, not of the socket. It returns a promise:
 
 ```js filename="websocket-search.js"
 var queryFilter = {
@@ -101,22 +118,28 @@ var queryFilter = {
     { field: "data.score", operator: ">", value: 55 }
   ]
 };
+
+c8PlayerApi.getDatastore("collection").search(queryFilter).then(function (result) {
+  console.log(result);
+});
 ```
 
-You can also group results by a field using `groupBy`, such as `"data.liked"`.
+- `offset` starts at 0; `limit` is 100 when you leave it out.
+- `groupBy` groups the results by a field, such as `"data.liked"`.
+- Viewers can read records only from a collection that is **shown back** to viewers; a private collection (a form's) can be written to but not read.
 
 ---
 
-## WebSocket Data Model
+## Saved Record Model
 
-Each WebSocket message published from a widget includes the following structure:
+Each saved record has:
 
-- `client_id`: Unique ID for the widget instance  
-- `created`: Timestamp of creation  
-- `id`: Unique message ID  
-- `data`: Payload defined by the developer  
-- `username`: Automatically assigned from authenticated user (if available)
+- `id`: the record's id
+- `created`: when it was saved
+- `data`: what was published or saved
+- `username`: the viewer's user name, when they watch signed in
+- the video and the widget placement it came from, and `parent` when it replies to another record
 
 <Callout type="default">
-This model enables real-time data storage, filtering, and display for collaborative widget experiences.
+There is no `client_id` field: to tell records apart by viewer, put what you need in `data`.
 </Callout>

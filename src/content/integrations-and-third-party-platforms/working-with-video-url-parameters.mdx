@@ -13,12 +13,19 @@ og:title: Cinema8 Help Center
 
 import { Callout, Steps } from 'nextra/components'
 
+{/*
+  Corrected 2026-12-10 (P7b, D2; PLAN §14.4 #12): the JavaScript section used setVariable, which sets a video variable,
+  not a URL parameter (SDK cinema8.player.api.js:763); subtitle() and currentTime() are the methods (:687, :673).
+  tracking-token added: read by both players (old page script.js:6237-6238; cinema8-player core/src/params.ts:121), checked by
+  playback-core AccessGate.java:46-56. ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §D.
+*/}
+
 # Working with Video URL Parameters
 
 Cinema8 allows you to customize the behavior of your interactive videos by appending URL parameters. These parameters help you control playback, subtitles, user data, and much more.
 
 <Callout type="info">
-You can also use URL parameters in **embedded iframes** and update them dynamically using the [Cinema8 JavaScript API](/advanced-tools-for-developers/javascript-api).
+You can also use URL parameters in **embedded iframes**. On a page that uses the [Cinema8 JavaScript API](/advanced-tools-for-developers/javascript-api), the same settings are options of the player, and methods change them while the video plays.
 </Callout>
 
 
@@ -50,7 +57,8 @@ This URL starts the video at the **10th second** and automatically enables **Eng
 |---------------------|---------------------------------------------------------------------------------------------------------|---------|------------------------------------------------------------------------|
 | `autoplay`          | Plays video automatically if set to `1`.                                                               | `0`     | Values: `0` = false, `1` = true                                       |
 | `sub`               | Loads selected subtitle by language code.                                                              | `null`  | Use subtitle codes from Creative Studio.                             |
-| `token`             | Pass user authentication token for tracking and analytics.                                             | `null`  | Learn more in [Authentication Tokens](/advanced-tools-for-developers/authentication-and-sso).    |
+| `token`             | A user token from single sign-on: the viewer watches as that Cinema8 user.                             | `null`  | Learn more in [Authentication & SSO](/advanced-tools-for-developers/authentication-and-sso).    |
+| `tracking-token`    | A personal link's token: opens the video for that person, with the link's dates and variables.         | `null`  | Learn more in [Personal links API](/advanced-tools-for-developers/cinema8-private-token-api).    |
 | `externalVideoUrl`  | Loads an external video into Cinema8 player.                                                           | `null`  | Must be a valid video URL.                                           |
 | `controls`          | Show/hide player controls.                                                                             | `1`     | Values: `1` = show, `0` = hide                                       |
 | `muted`             | Mutes the video by default.                                                                            | `0`     | Values: `1` = muted, `0` = unmuted                                   |
@@ -80,14 +88,14 @@ This user data will be available in reporting dashboards but **will not create a
 
 ## 🔧 Controlling via JavaScript API
 
-You can also change or append URL parameters dynamically with the Cinema8 JavaScript API:
+On a page that embeds the video with the Cinema8 JavaScript API, change the same things with the player's methods:
 
 ```js
-player.setVariable('sub', 'en');
-player.setVariable('t', 15);
+player.subtitle('en');   // like sub=en
+player.currentTime(15);  // like t=15
 ```
 
-Use these methods to create dynamic video experiences based on user input or external data.
+`player.setVariable(name, value)` sets a **video variable** (one that the video's texts and conditions use), not a URL parameter.
 
 ---
 

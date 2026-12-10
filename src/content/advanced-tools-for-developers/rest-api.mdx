@@ -1,79 +1,128 @@
 ---
-title: "Cinema8 REST API Documentation | Authentication & Endpoints"
-description: "Access authentication methods, endpoints, and request examples to integrate Cinema8’s interactive video features. Visit Cinema8."
+title: "Cinema8 REST API: base URL, API key header and a first request"
+description: "How to call the Cinema8 REST API: the base URL, the API key header, a request to test your key, how to list videos and media, and where the full list of endpoints is. Visit Cinema8."
 
 og:type: website
 og:locale: en_US
 og:site_name: Cinema8 Help Center
- 
+
 og:description: Learn how to use Cinema8 to create, publish, and analyze interactive videos.
-og:title: Cinema8 REST API Documentation | Authentication & Endpoints
+og:title: Cinema8 REST API
 
 ---
 
 import { Callout, Steps } from 'nextra/components'
 
+{/*
+  Facts re-read in code and probed on 2026-12-10 (P7b, D2); file:line in ~/claude-work/cinema8-mcp/p7/agents/D2-facts.md §A, §B.
+  Base URL: cinema8-admin-v2 .env.production:3. Header: base64 accepted, raw key 401 (probe on 8190, tenant 100).
+  GET /user/get-by-username/{username}: gplayer-rest-api UserWs.java:28-31, 53-55 (probe 200; unknown name 404).
+  POST /scene/list, GET /scene/{id}, POST /media/list/VIDEO: probe 200. Error body {status, code, message, ...}: probe.
+  51 of 100 REST interfaces need COMPANY_ADMIN at class level (grep over gplayer-rest-api/.../ws/api).
+  Merged here: how-to-use-cinema8-data-api (its media routes were wrong: GET /media/list/ answers 404).
+*/}
+
 # REST API
 
-This section provides an overview of using the Cinema8 REST API and how to authenticate, access endpoints, and begin development.
+The REST API is how your own servers and scripts work with a Cinema8 account: list and read videos, manage users, read analytics, create [personal links](/advanced-tools-for-developers/cinema8-private-token-api) and more.
 
-## Before You Begin
-
-[→ Access the Cinema8 REST API documentation and Postman collection](https://documenter.getpostman.com/view/6096343/2s7ZT4xRyW)
-
-To begin, you’ll need an API key. You can generate one from your admin panel to authenticate requests to the Cinema8 API.
-
-<Callout type="info">
-Cinema8’s REST API allows you to access video scenes, folders, users, media assets, and analytics programmatically.
+<Callout type="warning">
+  **This is the API the Cinema8 studio itself uses.** It is not a versioned public API: endpoints can change when the studio changes. Test your integration after Cinema8 releases, and keep it to the requests you need.
 </Callout>
 
-## Getting Started
+<Callout type="info">
+  Connecting an **AI assistant** (Claude, ChatGPT and others)? Use the [Cinema8 MCP server](/mcp-server) instead: it signs in with your Cinema8 account in the browser, needs no API key, and asks you before it changes anything that matters. See [Connect an assistant](/mcp-server/connect).
+</Callout>
+
+## The basics
+
+| | |
+|---|---|
+| **Base URL** | `https://cinema8.com/api/v1` |
+| **Authentication** | `Authorization: Bearer <API key, base64-encoded>` |
+| **Request and answer bodies** | JSON (`Content-Type: application/json`) unless a route says otherwise |
+| **Who you are** | The user the API key belongs to, with that user's roles. Most of the API needs that user to be an **admin** of the account. |
+
+Create a key in the studio under **Integrations → API keys**: see [Generating an API key](/advanced-tools-for-developers/generating-api-key-for-integrations). The header carries the key **base64-encoded**; the key as it is answers `401`.
+
+```bash
+# Linux and macOS: encode your key once and keep it in a variable
+export C8_KEY=$(printf %s 'YOUR_API_KEY' | base64)
+```
+
+```powershell
+# Windows PowerShell
+$C8_KEY = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("YOUR_API_KEY"))
+```
+
+Do not paste your key into online base64 tools: anyone holding it can act as its user.
+
+## Test your key
 
 <Steps>
 
-### Step 1: Understand the Endpoint Structure
+### Ask for your own user
 
-All API endpoints start with:
+Replace `you@example.com` with the user name you sign in to Cinema8 with.
 
-```txt
-https://cinema8.com/api/v1/
+```bash
+curl -s https://cinema8.com/api/v1/user/get-by-username/you@example.com \
+  -H "Authorization: Bearer $C8_KEY"
 ```
 
-### Step 2: Use Authorization Headers
+### Check the answer
 
-To authenticate requests, include your API key in the request headers:
+A working key answers `200` with the user, for example (shortened):
 
-```http
-Authorization: Bearer <base_64_encoded(API_KEY)>
+```json
+{
+  "id": 12345,
+  "username": "you@example.com",
+  "name": "Ada",
+  "surname": "Lovelace",
+  "status": "ACTIVE",
+  "tenant": { "id": 100, "name": "Your company", "domain": "YOURCO" },
+  "securityGroups": [ { "name": "Admin" } ]
+}
 ```
 
-### Step 3: Replace Path Parameters
+`tenant.domain` is your account's code; [single sign-on](/advanced-tools-for-developers/authentication-and-sso) needs it.
 
-Some endpoints require dynamic parameters like `{video_id}`. Replace them with actual values when making requests.
+### If it does not work
+
+| Answer | What it means |
+|---|---|
+| `401` with `"message": "AUTHENTICATION_REQUIRED"` | No key, or a key that is not base64-encoded, or a deleted key. |
+| `404` | The key works, but there is no user with that name in your account. |
+| Another `4xx` | The key's user lacks the rights for this request: use a key of an admin. |
 
 </Steps>
 
-## Available Resources
+## Errors
 
-```md
-| Resource           | Endpoint                                |
-|--------------------|------------------------------------------|
-| Interactive Video  | https://cinema8.com/api/v1/scene         |
-| Folder             | https://cinema8.com/api/v1/folder        |
-| Media              | https://cinema8.com/api/v1/media         |
-| User               | https://cinema8.com/api/v1/user          |
-| Analytics          | https://cinema8.com/api/v1/analytics     |
+Errors answer with an HTTP status and a body such as:
+
+```json
+{ "status": 401, "code": 1000, "message": "AUTHENTICATION_REQUIRED", "developerMessage": null, "moreInfo": null }
 ```
 
-> Items like `{video_id}` in paths are placeholders for actual values.
+## Lists and paging
 
-## Example Request
+List routes take a search body: `start` is the first row (from 0), `offset` the number of rows, and `filterMap` filters by field, each value in a list. They answer `{"totalRecords": n, "resultSet": [ … ]}`. Dates are numbers: milliseconds since 1 January 1970 (UTC).
 
-```bash filename="get-user.sh"
-curl https://cinema8.com/api/v1/user \
-  -H "Authorization: Bearer YOUR_ENCODED_API_KEY"
-```
+| Request | Body | What it does |
+|---|---|---|
+| `POST /scene/list` | `{"start": 0, "offset": 20}` (add `"filterMap": {"name": ["intro"]}` to search by name) | Your videos: `id`, `hashId` (the code in the watch address), `name`, `visibility` and more. A user who works only on their own projects gets their own videos. |
+| `GET /scene/{id}` | none | One video, by its numeric `id` from the list (not its hash id). |
+| `POST /media/list/VIDEO` | `{"start": 0, "offset": 20}` | The videos in your media library (`IMAGE` and `AUDIO` list the other kinds). |
 
-## Postman Collection
+## All endpoints
 
-[→ Open the Cinema8 API Reference Documentation Site](https://documenter.getpostman.com/view/6096343/2s7ZT4xRyW)
+The requests the studio makes are collected in a [Postman documentation page](https://documenter.getpostman.com/view/6096343/2s7ZT4xRyW). It is kept by hand and can be behind the studio: check a request against your account before you depend on it.
+
+## Related
+
+- [Getting started with the Cinema8 API](/advanced-tools-for-developers/getting-started-with-cinema8-api): which API to use for what
+- [Personal links API](/advanced-tools-for-developers/cinema8-private-token-api)
+- [Authentication and single sign-on](/advanced-tools-for-developers/authentication-and-sso): a token for one of your users
+- [Webhook reference](/integrations-and-third-party-platforms/webhook-reference): calls from a video to your server
