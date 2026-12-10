@@ -1,0 +1,87 @@
+---
+title: "Changelog of the Cinema8 MCP Server"
+description: "Dated changes to the Cinema8 MCP Server: the tools, prompts, resources and skills added, changed or removed, by tool version."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Changelog of the Cinema8 MCP Server"
+og:description: "Tools, prompts and skills added, changed or removed."
+---
+
+{/* OWNER (PLAN decision 34): the version dates are the planned tool versions; set them to the published version date at
+    launch, before any client pins a version (a published version is permanent). Adding tools is not a new version. */}
+
+# Changelog
+
+Each heading is a tool version. `https://mcp.cinema8.com/mcp` always serves the latest; an address such as
+`https://mcp.cinema8.com/mcp/2026-12-01` keeps an earlier one. Adding a tool, an optional input or a result field does
+not make a new version; removing or renaming a tool, or changing what an input means, does.
+
+## 2027-01-04 [#v2027-01-04]
+
+**Added, before launch (same version: additive)**
+
+- Core: `send_feedback` sends a note to the Cinema8 team when you ask for it (not on read-only connections). See
+  [Sending feedback](/mcp-server/using#send-feedback).
+- Opt-in toolset `search` (`?read_only=true&toolsets=search`, read only, on its own): `search` and `fetch`, for ChatGPT
+  company knowledge. See [ChatGPT company knowledge](/mcp-server/connect#chatgpt-company-knowledge).
+- Skills 1.0.0: `quiz-from-video`, `chapters-and-subtitles`, `product-tour`, `lead-capture`, `branching-scenario`,
+  `reading-cinema8-analytics`, `interactive-video-design`, `widget-authoring`; served over MCP where switched on. The
+  prompts are made from them. See [Skills](/mcp-server/skills).
+- Opt-in toolset `widget-authoring`: `list_my_widgets`, `get_widget_source`, `list_widget_versions`,
+  `create_widget_draft`, `update_widget_draft`, `validate_widget_draft`, `preview_widget_draft`,
+  `request_widget_publish`, `get_widget_api_reference`; the prompt `write_widget`; the resources
+  `cinema8://widget-api/{rules, reference, types, guide, checklists}` and `cinema8://widget-api/starters/{name}`. A
+  person publishes every widget in the widget editor.
+- Analytics: `describe_report_schema`, `query_report` (custom reports) and `start_report_export` (CSV or Excel).
+- Opt-in toolset `viewers`: `list_viewers`, `get_viewer_journey`, `list_viewer_answers`, `list_collections`,
+  `list_collection_records` (viewer-level data, where switched on for the account).
+- Opt-in toolset `ai`: `list_ai_tools`, `estimate_ai_cost`, `generate_image`, `generate_video`, `generate_avatar_video`,
+  `generate_speech`, `dub_video` (not available yet), `enhance_media`, `save_ai_result`, `set_ask_ai`,
+  `get_ask_ai_insights`. Every generation is priced and asks first, within the connection's daily AI budget.
+- Opt-in toolsets `experiments` (`list_ab_tests`, `get_ab_test`, `get_ab_test_results`, `create_ab_test`,
+  `update_ab_test`, `start_ab_test`, `end_ab_test`, `delete_ab_test`) and `integrations` (`list_integrations`,
+  `retry_integration_delivery`).
+- Opt-in toolsets `sharing` (intro forms, channels and playlists, `share_video`, `list_personalized_links`,
+  `start_scorm_export`) and `account` (`list_users`, `get_user`, `list_roles`, `invite_user`, `update_user`,
+  `list_notifications`); the prompt `lead_capture`.
+- Media and library: `start_media_upload`, `finish_media_upload`, `import_media_from_url`, `update_media`,
+  `create_folder`, `update_folder`, `move_to_folder`, `delete_items`; videos: `update_video`, `duplicate_video`,
+  `set_video_sharing`, `translate_subtitles`; opt-in toolset `branding` (player themes).
+- Widgets from the library: `search_widgets`, `get_widget`, `add_widget`; the prompt `product_tour`; the resource
+  `cinema8://widgets/{id}`.
+
+**Added: building in the new Creative Studio**
+
+- Adding: `add_overlay`, `add_question`, `add_moment`. Changing: `update_elements`, `update_question`,
+  `set_element_actions`, `update_scene_settings`. Removing: `delete_elements`. Going back: `list_scene_revisions`,
+  `revert_scene`. Checking: `validate_scene`, `get_scene_preview`, `list_scene_references`,
+  `get_interaction_suggestions`.
+- Videos: `create_video`, `start_video_analysis`, `set_subtitles`, `set_chapters`.
+- Opt-in toolset `studio-advanced`: `get_scene_document`, `apply_scene_changes`; the resource
+  `cinema8://reference/scene-changes`.
+- The prompts `quiz_from_video`, `chapters_and_subtitles`, `branching_scenario`.
+
+**Changed**
+
+- `get_scene_elements` reads elements in the words the writing tools take, so what is read can be changed and written
+  back (the `2026-12-01` version keeps the document's words).
+- A writing tool refuses an input it does not know, naming it, instead of ignoring it.
+- `get_account` names the toolsets a connection does not have and the address that adds each.
+- `start_scorm_export` says “SCORM 1.2 or 2004”, without a SCORM 2004 edition.
+
+## 2026-12-01 [#v2026-12-01]
+
+**Added**
+
+- Account and library: `get_account`, `list_videos`, `get_video`, `list_media`, `get_media`, `search_library`,
+  `list_folders`, `get_frame_image`, `get_job`.
+- Understanding a video: `get_video_analysis` (transcript, summary, chapters), `get_subtitles`, `get_embed_code`.
+- The new Creative Studio, reading: `get_scene_outline`, `get_scene_elements`, `get_studio_reference`.
+- Analytics: `get_analytics_overview`, `get_audience_breakdown`, `list_video_metrics`, `get_video_analytics`,
+  `get_interaction_report`, `compare_videos`.
+- The resources `cinema8://reference/{elements, actions, questions, logic, layout, analytics, limits}` and the prompt
+  `performance_report`.
+
+The [tool reference](/mcp-server/tools) lists every tool of the latest version.

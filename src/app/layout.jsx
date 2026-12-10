@@ -2,6 +2,7 @@
 import { Footer, Layout, Navbar } from 'nextra-theme-docs'
 import { Banner, Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
+import { withoutHiddenCategories } from '@lib/launch'
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -181,7 +182,7 @@ export default async function RootLayout({ children }) {
           banner={null}
           navbar={navbar}
           footer={footer}
-          pageMap={await getPageMap()}
+          pageMap={withoutHiddenCategories(await getPageMap())}
           search={null}
           docsRepositoryBase="https://github.com/cinema8/help-center/blob/main"
 					editLink={null}

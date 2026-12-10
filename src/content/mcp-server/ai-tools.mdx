@@ -1,0 +1,78 @@
+---
+title: "AI tools through the Cinema8 MCP Server"
+description: "How an AI assistant connected to Cinema8 generates images, speech, video clips and avatar videos, cleans up media and switches Ask AI on, priced first and within a daily AI budget."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "AI tools through the Cinema8 MCP Server"
+og:description: "AI generation with your AI assistant: priced first, within your budget."
+---
+
+# AI tools
+
+Cinema8's AI generation spends AI tokens, so it is never on the default connection. Connect with
+`https://mcp.cinema8.com/mcp?toolsets=ai` and tick **Spend AI tokens** on the consent page to let an assistant generate;
+without it, the assistant can still list the AI tools and estimate prices.
+
+**Every generation is priced first and asks you in the chat.** One yes starts exactly one job; a repeated yes never
+starts a second.
+
+## Try a prompt [#try-a-prompt]
+
+- “What would a 30-second English voice-over of this script cost? Use a calm female voice.”
+- “Generate three header images for the *Spring offer* video, in our brand colours.”
+- “Clean up the speech in *Interview raw.mp4*.”
+- “Switch on Ask AI for the onboarding videos; tell me the price first.”
+
+## How it works [#how-it-works]
+
+1. The assistant lists what your account can generate (models, voices, clean-up operations) and the prices in AI tokens.
+2. It estimates the cost of what you asked for, without starting anything.
+3. It shows you the price and waits for your yes. Speech is charged by the real length of the new speech: the price says
+   about how much and the most it is expected to cost. A failed generation costs nothing.
+4. It follows the job and saves the result to your library, in the folder **AI generations** unless you name another.
+   If the save fails (for example the library is full), it can save the result again; a generation's files are kept 7
+   days.
+
+**What it can make**: images (1 to 4 from a text prompt, optionally guided by library images), short video clips (up to
+10 seconds) or an animated library image, a talking-presenter video from a portrait and a voice, speech from text, and
+clean-up of a library item into a new one (speech clean-up, vocal removal, face blur, image upscale, smart reframe,
+background). **Dubbing is not available yet.**
+
+**Ask AI** lets viewers chat with a video and get answers that cite its moments. Switching it on is priced and asks you
+first: each video's analysis is charged, then every question a viewer asks is billed to the account. Switching it off is
+free and keeps the analysis. The assistant can report what viewers asked; the questions' texts need the **View viewer
+data** permission.
+
+## Budget [#budget]
+
+You choose the connection's daily AI budget on the consent page: 100, 200, 500, 1,000 or 2,000 AI tokens a day (200
+unless you choose). The day ends at midnight UTC. Change it later under **My account → Connected agents** without
+connecting again; a new budget applies to the next generation. A generation that would go over the budget is refused
+and the assistant tells you; it never splits or shortens a job. AI tokens themselves are bought by a person in the
+studio.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Find and price | What can be generated; what it would cost | [`list_ai_tools`](/mcp-server/tools/ai#list_ai_tools), [`estimate_ai_cost`](/mcp-server/tools/ai#estimate_ai_cost) |
+| Generate | Images, video clips, avatar videos, speech | [`generate_image`](/mcp-server/tools/ai#generate_image), [`generate_video`](/mcp-server/tools/ai#generate_video), [`generate_avatar_video`](/mcp-server/tools/ai#generate_avatar_video), [`generate_speech`](/mcp-server/tools/ai#generate_speech) |
+| Clean up | A library item into a new one | [`enhance_media`](/mcp-server/tools/ai#enhance_media) |
+| Save | A result again, or a copy in another folder | [`save_ai_result`](/mcp-server/tools/ai#save_ai_result) |
+| Ask AI | Switch on or off; what viewers asked | [`set_ask_ai`](/mcp-server/tools/ai#set_ask_ai), [`get_ask_ai_insights`](/mcp-server/tools/ai#get_ask_ai_insights) |
+| Follow | A running generation | [`get_job`](/mcp-server/tools/core#get_job) |
+
+`dub_video` is listed but answers that dubbing is not available until Cinema8 switches it on.
+
+## Things to know [#things-to-know]
+
+- At most 10 generations started an hour per connection and 30 per account, within the connection's daily budget and
+  the account's AI tokens.
+- A generated video counts toward your library's limits like any other video.
+
+## Related [#related]
+
+- [AI Studio](https://cinema8.com/ai-studio) and [plans](https://cinema8.com/pricing) on cinema8.com
+- [Permissions and approvals](/mcp-server/permissions#connected-agents): the AI budget in Connected agents

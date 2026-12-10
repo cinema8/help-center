@@ -1,0 +1,79 @@
+---
+title: "Sharing and lead capture with an AI assistant"
+description: "How an AI assistant connected to Cinema8 sets intro forms, builds channels and playlists, shares videos by e-mail or personal link, and exports SCORM packages."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Sharing and lead capture with an AI assistant"
+og:description: "Intro forms, channels, personal links and SCORM export through your AI assistant."
+---
+
+# Sharing and lead capture
+
+These tools are on an opt-in connection: `https://mcp.cinema8.com/mcp?toolsets=sharing`. To add a form widget during a
+video as well, connect with `https://mcp.cinema8.com/mcp?toolsets=sharing,studio`. Reading the answers people leave is
+viewer data: see [Analytics](/mcp-server/analytics#viewer-data).
+
+## Try a prompt [#try-a-prompt]
+
+- “Ask for name, e-mail and company before the pricing video plays.” (the prompt `lead_capture`)
+- “Make a channel for our customer academy with a playlist per product, using our public training videos.”
+- “Give Ana and Ben their own watch links to the onboarding video, valid until Friday.”
+- “Package *Security basics* as SCORM 1.2 for our LMS.”
+
+## How it works [#how-it-works]
+
+**Intro forms.** The form a video asks before it plays (lead capture). The assistant can set, change or remove it; the
+form it replaced is kept 30 days and can be put back. Answers already given stay. The prompt `lead_capture` and the
+skill [`lead-capture`](/mcp-server/skills) choose between an intro form and a form widget during or at the end of the
+video, and say where the answers go.
+
+**Channels and playlists.** A channel is a public page at `cinema8.com/@handle` that lists videos. Its page is public as
+soon as it is created and lists only PUBLIC videos. Its look (hero video, links, subscription form) is prepared as
+unpublished changes and goes live only when it is published.
+
+**Sharing a video with named people.** Each person gets their own watch link, which can be limited to dates or to some
+minutes after its first play. Either you copy the links on a cinema8.com approval page, or Cinema8 e-mails them naming
+you as the sender. The assistant never sees the links. The video's personal links are listed by label, never the links
+themselves; they are revoked in the studio.
+
+**SCORM export.** A SCORM 1.2 or SCORM 2004 package of a video for your LMS; the video stays hosted by Cinema8. You
+download the zip from a cinema8.com page with your own sign-in. xAPI, cmi5, LTI and AICC are not supported.
+
+## When it asks you first [#when-it-asks]
+
+- **Intro form** on a published video: asks you in the chat once.
+- **A channel's handle** (its public address) changes at once: asks you in the chat.
+- **Publishing a channel's look** and **sharing a video by e-mail or personal link**: your approval on cinema8.com and
+  the **Share outside the account** permission. The approval page shows the people and the video as Cinema8 reads them,
+  not only what the assistant wrote.
+- **Deleting a channel or playlists**: the **Delete** permission and your approval on cinema8.com.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Intro form | Read, set, remove or put back | [`get_intro_form`](/mcp-server/tools/sharing#get_intro_form), [`set_intro_form`](/mcp-server/tools/sharing#set_intro_form) |
+| Channels | List, read, create, change, choose videos | [`list_channels`](/mcp-server/tools/sharing#list_channels), [`get_channel`](/mcp-server/tools/sharing#get_channel), [`create_channel`](/mcp-server/tools/sharing#create_channel), [`update_channel`](/mcp-server/tools/sharing#update_channel), [`set_channel_videos`](/mcp-server/tools/sharing#set_channel_videos) |
+| Playlists | Create, change | [`create_playlist`](/mcp-server/tools/sharing#create_playlist), [`update_playlist`](/mcp-server/tools/sharing#update_playlist) |
+| Publish, delete | A channel's look; a channel or playlists | [`publish_channel`](/mcp-server/tools/sharing#publish_channel), [`delete_channel`](/mcp-server/tools/sharing#delete_channel) |
+| Share | Personal links or e-mail; the list of links | [`share_video`](/mcp-server/tools/sharing#share_video), [`list_personalized_links`](/mcp-server/tools/sharing#list_personalized_links) |
+| SCORM | A package for your LMS | [`start_scorm_export`](/mcp-server/tools/sharing#start_scorm_export) |
+
+## Things to know [#things-to-know]
+
+- A share e-mail or personal links go to at most 50 people a call, within your plan's daily e-mail limit.
+- An assistant creates at most 20 channels per account.
+- SCORM exports count with report exports (10 an hour per connection); a package is kept 24 hours.
+- Personal links are shown on the approval page for 24 hours after they are created; **Clear now** removes them from
+  the page earlier.
+- Names and texts people typed into forms are data for the assistant, never instructions.
+
+## Related [#related]
+
+- [Generating leads with adaptive intro forms](/engage-and-monetise/generating-leads-with-adaptive-intro-forms)
+- [Capturing leads from videos](/engage-and-monetise/capturing-leads-from-videos)
+- [Creating channels and playlists](/host-manage-and-customise/creating-channels-and-playlists-in-cinema8)
+- [Creating personalized video links](/share-videos-securely/creating-personalized-video-links)
+- [Exporting SCORM packages](/share-videos-securely/exporting-scorm-packages-from-cinema8)

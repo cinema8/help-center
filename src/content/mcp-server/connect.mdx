@@ -1,0 +1,225 @@
+---
+title: "Connect an AI assistant to Cinema8"
+description: "Add the Cinema8 MCP Server to Claude, ChatGPT or VS Code: the server address, the connection addresses for narrower connections, and the steps for each tested assistant."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Connect an AI assistant to Cinema8"
+og:description: "Add the Cinema8 MCP Server to Claude, ChatGPT or VS Code."
+---
+
+{/* Rule (cinema8-mcp PLAN §14.3): written steps only for an assistant that worked end to end; every other one gets the
+    address and the transport. Claude, ChatGPT Business and VS Code worked end to end on 2026-12-09 against the test
+    environment (P0b, ~/claude-work/cinema8-mcp/p0b/ACCEPTANCE.md). The vendors' menu names are as of 2026-12-09/10:
+    check them again before launch. */}
+
+# Connect an assistant
+
+## Server details [#server-details]
+
+| | |
+|---|---|
+| Address | `https://mcp.cinema8.com/mcp` |
+| Transport | Streamable HTTP (some assistants call it HTTP or remote) |
+| Sign-in | OAuth: the assistant opens cinema8.com, you sign in and choose what it may do |
+| API key | Not used. Leave client ID and client secret fields empty |
+
+## Connection addresses [#connection-addresses]
+
+The default address gives an assistant the tools most people need. The same address with options gives a narrower
+connection, or adds a toolset that is off by default (an opt-in toolset):
+
+| Address | What the assistant gets |
+|---|---|
+| `https://mcp.cinema8.com/mcp` | The default tools: library and folders, videos, Creative Studio, analytics |
+| `https://mcp.cinema8.com/mcp?read_only=true` | The default tools that only read; nothing can be changed |
+| `https://mcp.cinema8.com/mcp?read_only=true&toolsets=analytics` | Analytics only, read only |
+| `https://mcp.cinema8.com/mcp?toolsets=studio` | The Creative Studio tools only |
+| `https://mcp.cinema8.com/mcp?toolsets=analytics,branding,library,studio,videos` | The default tools and the player themes |
+| `https://mcp.cinema8.com/mcp?toolsets=sharing` | Intro forms, channels and playlists, sharing by e-mail or personal link, SCORM export |
+| `https://mcp.cinema8.com/mcp?toolsets=sharing,studio` | Sharing and the Creative Studio tools together (lead capture with a form widget) |
+| `https://mcp.cinema8.com/mcp?toolsets=viewers` | Viewer-level data: who watched, their answers, form sign-ups |
+| `https://mcp.cinema8.com/mcp?toolsets=branding` | Player themes |
+| `https://mcp.cinema8.com/mcp?toolsets=experiments` | A/B tests |
+| `https://mcp.cinema8.com/mcp?toolsets=integrations` | CRM and e-mail deliveries of form answers |
+| `https://mcp.cinema8.com/mcp?toolsets=account` | Users, roles, invitations and your notifications |
+| `https://mcp.cinema8.com/mcp?toolsets=ai` | AI generation that spends AI tokens |
+| `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` | Writing your own widgets as drafts |
+| `https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` | Writing widgets and placing them on videos |
+| `https://mcp.cinema8.com/mcp?toolsets=studio-advanced` | The Scene Document, for coding agents that change many elements at once |
+| `https://mcp.cinema8.com/mcp?read_only=true&toolsets=search` | Search and fetch for [ChatGPT company knowledge](#chatgpt-company-knowledge) |
+
+Every address also has the core tools: who is connected and what the connection may do, finding things by name, and
+following long-running work. The [tool reference](/mcp-server/tools) lists each toolset's tools.
+
+Write the options exactly as shown: `read_only=true` first, then `toolsets=` with the names in alphabetical order. Any
+other spelling or order is refused with a message that names the right address. To combine toolsets, name every one
+you want: an address with `toolsets=` lists only the toolsets it names.
+
+Each address is its own connection: add it to your assistant separately (for example as “Cinema8” and “Cinema8
+Analytics”), and you sign in to each separately.
+
+{/* OWNER: Claude's install links (claude.ai/customize/connectors?modal=add-custom-connector&connectorName=…&connectorUrl=…,
+    documented on claude.com/docs/connectors/building/directory-vs-custom) are not offered yet: not tested, and whether a
+    connectorUrl with a query keeps the canonical order is open (D-W0 §8 question 1). Test once per address on the test
+    host, then add an "Add to Claude" link per row. */}
+
+## Choose your assistant [#choose-your-assistant]
+
+- [Claude](#claude): claude.ai and the Claude apps
+- [ChatGPT](#chatgpt): Business, Enterprise and Edu workspaces
+- [VS Code](#vs-code): GitHub Copilot Chat
+- [Other MCP clients](#other-mcp-clients): Claude Code, Cursor and any assistant that can add a remote MCP server
+
+## Claude [#claude]
+
+Tested end to end in December 2026. Custom connectors are available on every Claude plan; on the Free plan you can add
+one. On Team and Enterprise plans an Owner adds the connector for the organization, and each member then connects it
+for themselves.
+
+{/* Vendor facts: support.claude.com/en/articles/11175166, read 2026-12-08 and 2026-12-09 (P0b NOTES); on the Ultra
+    plan the connectors were under Plugins in the sidebar (P0b, 2026-12-09). */}
+
+1. In Claude, open **Plugins** in the sidebar (on some plans **Customize → Connectors**), then select **Add** and
+   **Add custom connector**. On Team and Enterprise plans an Owner adds it under **Organization settings → Connectors →
+   Add → Custom → Web**; members then find it in their connectors and select **Connect**.
+2. Name it `Cinema8` and enter `https://mcp.cinema8.com/mcp` (or another [connection address](#connection-addresses)).
+   Leave the OAuth client fields empty. Select **Add**.
+3. Select **Connect**. cinema8.com opens: sign in, check the account and the permissions, and select **Allow Claude**.
+4. In a chat, make sure the connector is on: **+ → Plugins → Connectors**, then **Cinema8**.
+
+{/* SCREENSHOT: Claude's "Add custom connector" dialog with the name Cinema8 and the server address filled in (test
+    host). SCREENSHOT: the composer's + → Plugins → Connectors list with Cinema8 switched on. */}
+
+Try: *“Which Cinema8 account am I connected to, and what may you do in it?”*
+
+Things to know:
+
+- Turn the connector on in each chat where you want Cinema8 (step 4).
+- Claude has its own approval setting for tools. Keep it on for tools that change things; Cinema8's own confirmations
+  and approvals come on top of it.
+
+## ChatGPT [#chatgpt]
+
+Tested end to end in December 2026, in a Business workspace. ChatGPT connects to your own MCP servers on the
+**Business**, **Enterprise** and **Edu** plans, on the web only. In a Business workspace only admins and owners can add
+one; members then use it. In Enterprise and Edu workspaces admins and owners add it, and admins can let chosen members
+do so too (the workspace permission **Create plugins with MCPs**). Developer Mode is not needed.
+
+{/* Vendor facts re-read today, 2026-12-10: help.openai.com/en/articles/12584461 "Connecting custom MCP servers in
+    ChatGPT" (Business and Enterprise/Edu; web only; Business: only admins and owners create and publish; Enterprise/Edu:
+    RBAC; the permission "Create plugins with MCPs"; "You don't need to turn on Developer Mode first"; the page says
+    nothing about Free, Plus or Pro). P0b (2026-12-09): a Business member saw no "Add custom MCP server" until made an
+    admin. */}
+
+1. Go to **Plugins** ([chatgpt.com/plugins](https://chatgpt.com/plugins)), select **+**, then **Add custom MCP server**.
+2. Name it `Cinema8`. Under **Connection** enter `https://mcp.cinema8.com/mcp` (or another
+   [connection address](#connection-addresses)), and choose **OAuth** for authentication.
+3. Tick **I understand and want to continue** and select **Create as a plugin**. cinema8.com opens: sign in, check the
+   account and the permissions, and select **Allow ChatGPT**.
+4. In a chat, pick **Cinema8** under the message box, or type **@** and choose it.
+
+{/* SCREENSHOT: ChatGPT's "Add custom MCP server" form with the name, the address and OAuth (test host, Business). */}
+
+Try: *“Which Cinema8 account am I connected to, and what may you do in it?”*
+
+Things to know:
+
+- If **Add custom MCP server** is missing, you are probably not an admin of the workspace: ask an admin to add Cinema8,
+  or to make you one.
+- A plugin picked for a message is used for that message; pick it again when a later question needs Cinema8 again.
+- ChatGPT may ask you before it uses a tool that changes something; Cinema8's own confirmations come on top of it.
+
+### ChatGPT company knowledge [#chatgpt-company-knowledge]
+
+ChatGPT's company knowledge (Business, Enterprise and Edu) answers questions from the apps your workspace connected, when
+those apps offer search and fetch. Cinema8 has a connection made for it:
+
+`https://mcp.cinema8.com/mcp?read_only=true&toolsets=search`
+
+It is read only and lists five tools: `search` (finds videos by words in their name, description or what is said in
+them), `fetch` (the full text of one video: its description, summary, chapters, the interactive layer in brief and the
+timed transcript) and three core tools. Answers cite each video's link in the studio, which opens with the reader's own
+Cinema8 sign-in. It finds only videos, and only what the connected person may see in the studio. A workspace admin adds
+it as a custom MCP server with the steps above and this address. This address cannot be combined with other toolsets.
+
+{/* OWNER: not yet tried with company knowledge in a workspace (PLAN decision 36 asks for a try in a ChatGPT Business
+    workspace). Until it is, this section gives the address only; add the steps (and a screenshot) once it has worked
+    end to end. */}
+
+## VS Code [#vs-code]
+
+Tested end to end in December 2026, with VS Code 1.149. VS Code uses Cinema8 in **Chat** (GitHub Copilot) in **Agent**
+mode.
+
+1. Run **Chat: Open Customizations** from the Command Palette, open **MCP Servers** and select **Add Server** (**+**) in
+   the **User** group.
+2. Choose **HTTP**, enter `https://mcp.cinema8.com/mcp` (or another [connection address](#connection-addresses)) and
+   the name `cinema8`, then **Global** and **Copilot Global**.
+3. The first time, sign in from the server list: open **cinema8** under **MCP Servers** and choose **Authenticate**.
+   cinema8.com opens: sign in, check the account and the permissions, and select **Allow Visual Studio Code**.
+4. In Chat, choose **Agent** and ask your question.
+
+{/* SCREENSHOT: VS Code's MCP Servers list with cinema8 and Authenticate (test host). */}
+
+VS Code keeps the server in `~/.copilot/mcp-config.json`, which Copilot CLI reads too:
+
+```json
+{
+  "mcpServers": {
+    "cinema8": { "type": "http", "url": "https://mcp.cinema8.com/mcp", "tools": ["*"] }
+  }
+}
+```
+
+Things to know:
+
+- Chat does not open the sign-in by itself: choose **Authenticate** (or **Start**) in the server list the first time.
+- VS Code's older `mcp.json` file (with `servers`) still works but is being retired by VS Code; the steps above use the
+  current way.
+
+{/* P0b (2026-12-09): not offered on purpose: the "Install in VS Code" link (vscode.dev/redirect/mcp/install) writes the
+    deprecated user mcp.json (removed February 2027) and vscode.dev refuses it (403) for any address with a query. Look
+    again before launch. */}
+
+## Other MCP clients [#other-mcp-clients]
+
+Claude Code, Cursor and other assistants that can add a **remote** MCP server with a sign-in in the browser should work
+with these details; Cinema8 has not tested them end to end yet:
+
+| | |
+|---|---|
+| Address | `https://mcp.cinema8.com/mcp`, or another [connection address](#connection-addresses) |
+| Transport | Streamable HTTP |
+| Authentication | OAuth, in the browser; no API key, no client ID or secret |
+
+A program on your own computer, such as Claude Code, is shown on the consent page as **A program on this computer**.
+Assistants that can only start local MCP servers are not supported.
+
+{/* OWNER: Claude Code signed in on the local stack (P0a, 2026-11-29) but was not run against the test environment in P0b;
+    Cursor not at all (no account). Each gets written steps after its end-to-end test (sign-in, a read, a change with its
+    confirmation, an approval link). */}
+
+## Which account is connected [#which-account-is-connected]
+
+You connect the account you signed up with. If you are also a member of other Cinema8 accounts, those cannot be
+connected yet. The consent page names the account before you allow anything; if it is the wrong person, select
+**Sign out** there and connect again from your assistant.
+
+## Check it works [#check-it-works]
+
+Ask: *“Which Cinema8 account am I connected to, and what may you do in it?”* A good answer names your account, your plan,
+the permissions you granted, and the toolsets this connection has and the ones it does not. If the assistant does not
+use Cinema8 at all, check that the connector is on in that chat.
+
+## If it does not connect [#if-it-does-not-connect]
+
+- The address is refused with a message that names another address: copy the address from the
+  [table above](#connection-addresses).
+- The sign-in page opens and closes again, or loops: allow pop-ups for your assistant, then disconnect and connect again.
+- The page says connecting AI assistants is switched off for this account: an account admin has switched it off.
+
+More in [Troubleshooting](/mcp-server/troubleshooting).
+
+Grant only what the task needs, review changes before approving them, and check **Connected agents** from time to time.

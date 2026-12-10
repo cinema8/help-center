@@ -1,0 +1,95 @@
+---
+title: "Using the Cinema8 MCP Server"
+description: "How to ask an AI assistant connected to Cinema8 for what you need: names instead of ids, periods and time zones, long-running work, uploads, other connectors, limits and feedback."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Using the Cinema8 MCP Server"
+og:description: "What to ask an AI assistant connected to Cinema8, and what to expect."
+---
+
+# Using the MCP server
+
+## What to ask for [#what-to-ask-for]
+
+Ask in your own words; the assistant picks the tools. Some things to try:
+
+- “Which of my videos are still drafts?” · “Find the video where we talk about SSO pricing.”
+- “What is said in the onboarding video, and where does each part start?” · “What is on screen at 1:20?”
+- “Which interactions does this video have, in order?” · “Give me the embed code, 800 pixels wide.”
+- “How did our videos do in the last 30 days compared with the month before?” · “Where do viewers drop off in the
+  pricing video?”
+- “Add a question at 2:10 asking which plan includes SSO, and jump back to 1:40 on a wrong answer.”
+
+The pages under *What you can do* have recipes for each area, starting with
+[Creative Studio](/mcp-server/creative-studio).
+
+## Name things, not ids [#names-not-ids]
+
+Name videos, media and folders by their title; the assistant looks up the id. Lists come in pages: ask for more if you
+need them.
+
+## Periods and time zones [#periods-and-time-zones]
+
+Analytics count calendar days in a time zone. Tell the assistant yours (“in Istanbul time”); otherwise it counts in UTC,
+and every answer says which zone it used. One question covers at most 180 days.
+
+## Long-running work [#long-running-work]
+
+Some work takes minutes: a media file processing, an upload or import, the analysis of a video (transcript, summary,
+chapters), a subtitle translation, a report export, a SCORM package, an AI generation. The tool that starts it gives
+the assistant a job to follow; the assistant checks it and tells you when it is done. Downloads (exports, SCORM
+packages) open on a cinema8.com page with your own sign-in.
+
+## Uploading files [#uploading-files]
+
+An assistant never handles a file's contents in the chat. To add a file from your computer it gives you a one-time
+cinema8.com link: open it signed in and drop the file there. Coding assistants that run commands on your computer can
+upload a video or audio file directly instead. To copy a file from a public web address, give the
+address: the assistant imports it, and adds YouTube and Vimeo links by reference. See
+[Media and publishing](/mcp-server/media-and-publishing).
+
+## Using other connectors in the same chat [#other-connectors]
+
+When one chat also uses other connectors (a drive, a CRM, a calendar), the assistant can move information between them:
+it can read a document and build a quiz from it, or put your analytics into a spreadsheet. Text from one service can
+also try to steer what the assistant does in another. Read what it proposes before you agree to changes, especially in a
+chat that mixes services. See [Safety and your data](/mcp-server/safety-and-data#your-part).
+
+## Limits and costs [#limits-and-costs]
+
+Reading and changing cost nothing. Only the [AI tools](/mcp-server/ai-tools) spend AI tokens, after showing you the
+price. A connection may make about 120 reads and 30 changes a minute (an account 600 and 120), and an account runs two
+analytics reports at a time (a third waits a few seconds). The full list is in [Limits](/mcp-server/limits#numbers).
+
+## What depends on how you connected [#what-depends-on-how-you-connected]
+
+The tools an assistant has depend on the address you connected with and the permissions you granted. Ask *“What may you
+do in my Cinema8 account?”*: the answer names the permissions, the toolsets this connection has, and the address of a
+connection for each one it does not have. A connection with only the analytics permission answers analytics questions
+and finds videos by name inside them, but cannot read transcripts or the interactive layer.
+
+## Prompts and skills [#prompts-and-skills]
+
+Some assistants show Cinema8's prompts as commands (in Claude Code, after typing `/`), such as `quiz_from_video` or
+`performance_report`: they start a task with a few questions. Skills teach an assistant how to do a task well. Neither
+is needed; asking in your own words works. See [Skills](/mcp-server/skills) and
+[Prompts, resources and skills](/mcp-server/tools/prompts-and-resources).
+
+## Sending feedback to Cinema8 [#send-feedback]
+
+If a tool failed, did the wrong thing, or something you need is missing, you can ask the assistant to tell Cinema8
+(“Tell Cinema8 this refusal is wrong”). It sends a short note with the `send_feedback` tool, only when you ask for it or
+agree to it.
+
+- **What is sent**: the note, which the assistant writes from what you said; the tool it is about, if any; your account
+  and the connection it came from. Cinema8 links it to that connection's tool calls of the hour before (which tool, when,
+  the outcome, the ids of the items involved), never to what the tools read or wrote.
+- **What is never kept**: e-mail addresses and phone numbers are removed from the note before it is stored. A note that
+  looks like it holds a password, a key or a sign-in link is refused and not stored.
+- **Who reads it**: the Cinema8 team reads every note. Nobody answers in the conversation; for a reply, contact
+  [Cinema8 support](https://cinema8.com/contact-us).
+- **Limits**: 5 notes an hour per connection, 20 a day per account. Read-only connections cannot send notes.
+
+{/* Facts: cinema8-mcp p7/CONTRACTS-P7b.md §1.2, §3.2 (send_feedback, F-W1/F-W2), kept 12 months (§1.4). */}

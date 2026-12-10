@@ -1,0 +1,77 @@
+---
+title: "Skills for the Cinema8 MCP Server"
+description: "Cinema8's eight skills teach an AI assistant how to build quizzes, chapters, product tours, lead capture, branching scenarios and widgets, and how to read Cinema8 analytics."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Skills for the Cinema8 MCP Server"
+og:description: "Skills that teach an AI assistant to work well with Cinema8."
+---
+
+{/* Facts: cinema8-mcp PLAN §6.14.5, decisions 22–25; the skills' metadata in cinema8-mcp skills/<name>/SKILL.md (P7b,
+    agent C's worktree, 2026-12-10). Check the connection column against skills/index.json after the merge. The ZIPs are
+    copied into public/downloads/mcp-skills/ from cinema8-mcp's `npm run skills:build -- --out dist/` by the lead. */}
+
+# Skills
+
+A skill is a set of instructions an assistant loads when a task fits it, such as building a quiz or reading analytics.
+You ask as usual; with a skill the assistant knows Cinema8's tools and good practice for that task, and asks you fewer
+questions. Skills are optional: everything works without them.
+
+## Available skills [#available-skills]
+
+| Skill | What it does | Connection it needs | Download |
+|---|---|---|---|
+| `quiz-from-video` | A short quiz from what the video says: questions at the end of its sections, feedback that names the right answer, a jump back to rewatch, a check at the end | the default address | [ZIP](/downloads/mcp-skills/quiz-from-video.zip) |
+| `chapters-and-subtitles` | A chapter menu, subtitles and subtitle translations, from the video's own analysis or your text | the default address | [ZIP](/downloads/mcp-skills/chapters-and-subtitles.zip) |
+| `product-tour` | A clickable product video: a hotspot or info card on each product or feature while it is shown, and a call to action at the end | the default address | [ZIP](/downloads/mcp-skills/product-tour.zip) |
+| `branching-scenario` | Choice points that continue in other videos or moments, with a map first and no dead ends | the default address | [ZIP](/downloads/mcp-skills/branching-scenario.zip) |
+| `lead-capture` | An intro form before the video plays, or a form widget during or at the end, and where the answers go | `https://mcp.cinema8.com/mcp?toolsets=sharing,studio` | [ZIP](/downloads/mcp-skills/lead-capture.zip) |
+| `reading-cinema8-analytics` | Answers about views, watch time, engagement, drop-off, answers and audiences, performance reports, custom reports and exports | the default address, or `https://mcp.cinema8.com/mcp?read_only=true&toolsets=analytics` | [ZIP](/downloads/mcp-skills/reading-cinema8-analytics.zip) |
+| `interactive-video-design` | Whether and how to make a video interactive: which goal calls for a question, hotspot, branch, chapters or form; how often; phones and accessibility; how to measure it. It plans and reviews; the other skills build | the default address | [ZIP](/downloads/mcp-skills/interactive-video-design.zip) |
+| `widget-authoring` | Writes a new widget as a draft that is checked and previewed; a person publishes it in the widget editor | `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` (with `studio` to place it too) | [ZIP](/downloads/mcp-skills/widget-authoring.zip) |
+
+The skills that change things need the **Create and edit** permission. Each skill names the connection it needs. See
+[Connection addresses](/mcp-server/connect#connection-addresses).
+
+## You may already have them [#skills-over-mcp]
+
+Some assistants can receive skills from the MCP server itself, so there is nothing to install: they get the skills that
+fit the connection (a skill that changes things is never offered on a read-only connection) and their updates. Cinema8
+offers this where it has been switched on for the server.
+
+On Claude Team and Enterprise plans, skills from MCP servers arrive only after an Owner switches on **Skills over MCP**
+for the organization.
+
+{/* OWNER: skills over MCP (SEP-2640) is behind cinema8-mcp's skills.serve switch, off in production until the duplicate
+    check in Claude Code and VS Code (decision 23). Name the assistants that received them in a test here, with the date,
+    once that check is done; until then this section says "where it has been switched on". */}
+
+## Install a skill [#install-a-skill]
+
+Download the ZIP of the skill from the table above. Each ZIP holds one folder with a `SKILL.md` file (and, for
+`widget-authoring`, its reference files).
+
+- **Claude** (claude.ai and the apps): upload the ZIP as a skill in Claude's settings. Skills need code execution to be
+  on, and on Team and Enterprise plans an Owner must allow skills.
+- **Claude Code**: unzip it into `~/.claude/skills/` (for you) or `.claude/skills/` in a project, so that the file is
+  `~/.claude/skills/<skill>/SKILL.md`.
+- **VS Code, Cursor and other assistants that read `SKILL.md` skills**: unzip it into the skills folder your assistant
+  documents.
+
+{/* OWNER: not yet tried with Cinema8's ZIPs in each assistant (the menu names are the vendors' and change); try the
+    claude.ai upload and Claude Code's folder before launch and name the exact menus then. A plugin that installs the
+    skills and the connection together waits for the public mirror and its licence (decision 22): add it here when it
+    exists. */}
+
+## Keeping skills up to date [#updating-skills]
+
+A downloaded copy does not update itself. When the [changelog](/mcp-server/changelog) names a new skill version,
+download the ZIP again and replace the old copy. Skills received from the MCP server update themselves.
+
+## If a skill mentions a tool you do not have [#missing-tool]
+
+Your copy may be older than the server's tools, or the connection's address lacks the toolset the skill needs. Download
+the skill again, or connect with the address the skill names. To see what a connection has, ask *“What may you do in my
+Cinema8 account?”*

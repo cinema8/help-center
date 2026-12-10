@@ -1,0 +1,76 @@
+---
+title: "Troubleshooting the Cinema8 MCP Server"
+description: "What to do when an AI assistant cannot connect to Cinema8, a tool is missing or a change is refused, and what each error code of the Cinema8 MCP Server means."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Troubleshooting the Cinema8 MCP Server"
+og:description: "Symptoms, causes and fixes, and every error code."
+---
+
+# Troubleshooting
+
+## Quick check [#quick-check]
+
+Ask your assistant: *“Which Cinema8 account am I connected to, and what may you do in it?”* A good answer names your
+account, your plan, the permissions you granted and the toolsets of this connection. If the assistant does not use
+Cinema8 at all, check that the connector is on in that chat.
+
+## Symptoms [#symptoms]
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| The address is refused with a message that names another address | The options are spelled or ordered differently from the canonical form | Copy the address from [Connection addresses](/mcp-server/connect#connection-addresses) |
+| The sign-in page opens and closes again, or loops | A blocked pop-up, or an old sign-in kept by the assistant | Allow pop-ups for your assistant; disconnect the connector and connect it again |
+| The consent page says the request has expired | More than ten minutes passed since the assistant started the connection | Start the connection again from your assistant |
+| The consent page says connecting AI assistants is switched off | An account admin switched assistants off for the account | Ask the account admin ([For account admins](/mcp-server/permissions#for-account-admins)) |
+| The consent page warns that Cinema8 does not know the application | The assistant is not one Cinema8 recognises | Continue only if you started the connection yourself and expect to return to the address it names |
+| The assistant names the wrong Cinema8 account | You are signed in on cinema8.com as someone else, or you expected another account you are a member of | See [Which account is connected](/mcp-server/connect#which-account-is-connected) |
+| A tool you expect is missing | The connection's address lacks that toolset, or it is read only, or the assistant kept the old tool list | Ask *“What may you do in my Cinema8 account?”*: the answer names the address that has it. After adding a connection, start a new chat |
+| `read_only_connection` | The address has `read_only=true` | Connect with an address without it |
+| `missing_scope`: a permission was not granted | The box was not ticked on the consent page, or the account does not allow it | Connect again and tick it, or ask an account admin |
+| `permission_denied` | Your Cinema8 role does not allow it | Ask an account admin for the role |
+| The approval page says the request expired | More than ten minutes passed | Ask the assistant to request the approval again |
+| The assistant stopped working for everyone in the account | An admin switched assistants off, or disconnected them | Ask the account admin |
+| ChatGPT has no **Add custom MCP server** | You are not an admin of the Business workspace | Ask an admin to add Cinema8, or to make you one ([ChatGPT](/mcp-server/connect#chatgpt)) |
+| VS Code lists Cinema8 but never signs in | VS Code waits for you to start the sign-in | Choose **Authenticate** for cinema8 in the MCP Servers list ([VS Code](/mcp-server/connect#vs-code)) |
+| Viewer data tools answer `unsupported` | Viewer data is not switched on for your account | Aggregate analytics still work; an account admin can ask Cinema8 about it |
+| Dubbing is refused | Dubbing is not available yet | Use the other [AI tools](/mcp-server/ai-tools) |
+| A feedback note is refused | It looks like it holds a password, a key or a sign-in link | Remove it and send the note again ([Sending feedback](/mcp-server/using#send-feedback)) |
+| Your assistant cannot add a remote server | It supports only local MCP servers | Not supported; use one of the [supported assistants](/mcp-server#supported-assistants) |
+
+## Error codes [#error-codes]
+
+When a tool cannot do what was asked, it says why with one of these codes. Assistants read them and usually explain or
+recover on their own.
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `invalid_argument` | A value is wrong | The assistant fixes it and tries again |
+| `not_found` | The item does not exist in this account, or you may not see it | Check the name; it may be in another account |
+| `permission_denied` | Your Cinema8 role does not allow it | Ask an account admin for the role |
+| `missing_scope` | The connection was not granted that permission | Connect again and tick the permission |
+| `read_only_connection` | The connection is read only | Connect with an address without `read_only=true` |
+| `plan_required` | The feature is not in your plan | See [the plans](https://cinema8.com/pricing) |
+| `quota_exceeded` | A limit is full (videos, storage, published videos, AI tokens) | Free some up or upgrade; AI tokens are bought in the studio |
+| `confirmation_required` | The action needs your yes in the chat | Read the summary and answer |
+| `approval_required` | The action needs your approval on cinema8.com | Open the link the assistant gives |
+| `approval_pending` | The approval has not been given yet | Approve or decline it on cinema8.com |
+| `approval_denied` | The approval was declined, expired or does not fit this change | Ask again if you still want it |
+| `conflict` | The item changed while the assistant was working on it | The assistant reads it again |
+| `not_ready` | The media is still processing, or a result is not finished | Wait a few minutes |
+| `rate_limited` | Too many calls in a minute or an hour, or the connection's daily AI budget is used up | The assistant waits and tries again; a person can raise the AI budget in Connected agents |
+| `unsupported` | The server cannot do this (yet), or it is switched off for the account | Do it in the studio |
+| `upstream_error` | Cinema8 failed to answer | Try again; if it persists, contact support with the request id |
+
+## Still stuck? [#still-stuck]
+
+Contact [Cinema8 support](https://cinema8.com/contact-us) with:
+
+- the request id from the error, if the assistant shows one;
+- which assistant you use, and the connection address;
+- when it happened (the time and your time zone).
+
+If you want the Cinema8 team to see what went wrong, you can ask the assistant to send them a note; it does so only
+when you ask. See [Sending feedback](/mcp-server/using#send-feedback).

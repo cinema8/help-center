@@ -1,0 +1,100 @@
+---
+title: "Limits of the Cinema8 MCP Server"
+description: "What the Cinema8 MCP Server does not do yet, and its limits in numbers: calls per minute, uploads, exports, invitations, AI generations and how long things are kept."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Limits of the Cinema8 MCP Server"
+og:description: "What the Cinema8 MCP Server does not do yet, and its numbers."
+---
+
+# Limits
+
+## Known limitations [#known-limitations]
+
+**Account and plans**
+
+- Only the account you signed up with can be connected; other accounts you are a member of cannot yet.
+- Plans, billing and payments are changed by a person in the studio (**Billing & Plan → Plan**), never through an
+  assistant. AI tokens are bought there too.
+
+**Creative Studio**
+
+- Older element types (chapters as elements, animated text, drawings, lower thirds and a few others) can be read,
+  retimed, moved and renamed, not otherwise edited. Elements a widget manages cannot be changed.
+- Frames and the analysis (transcript, summary, chapters) exist only for media hosted by Cinema8, not for YouTube, Vimeo
+  or other platforms. An analysis covers up to 15 minutes of video on the Free plan and 3 hours on paid plans.
+
+**Widgets**
+
+- Products in product widgets are chosen in the studio. Pro widgets need a plan with them; a few older widgets the new
+  player does not draw cannot be placed.
+- Widgets written by an assistant are drafts until a person publishes them in the widget editor.
+
+**Media and sharing**
+
+- Images are uploaded through the cinema8.com upload page or imported, not uploaded directly. YouTube and Vimeo links
+  are added by reference, not downloaded.
+- Player themes: the analytics tag, web fonts and custom CSS are set in the studio.
+- Personal links are revoked in the studio; the assistant never sees a link or a video's password.
+- SCORM 1.2 and SCORM 2004 export only; xAPI, cmi5, LTI and AICC are not supported.
+
+**Users**
+
+- The account owner's and your own roles and status are not changed through an assistant. Roles are created and edited
+  in the studio. Notifications are marked as read in the studio.
+
+**Analytics and viewer data**
+
+- Analytics cover what the studio's analytics pages show and custom reports, for at most 180 days per question.
+- Viewer-level data is available only where it is switched on for your account, and never includes IP addresses or
+  locations.
+
+**AI**
+
+- Dubbing is not available yet. Ask AI and AI generation spend AI tokens.
+
+**Search and fetch** (ChatGPT company knowledge)
+
+- Videos only; not media files or images.
+
+## Not available [#not-available]
+
+- Live events: there are no live-streaming tools yet.
+
+## Numbers [#numbers]
+
+| What | Limit |
+|---|---|
+| Reads | 120 a minute per connection, 600 per account |
+| Changes | 30 a minute per connection, 120 per account |
+| Analytics reports | 2 at a time per account (a third waits a few seconds) |
+| Viewer data | 30 calls a minute per connection |
+| Analytics period | 180 days per question |
+| Custom report | 1,000 rows (an export for more) |
+| Exports (reports, viewer lists, SCORM packages) | 10 an hour per connection; up to 100,000 rows; a SCORM package is kept 24 hours |
+| Uploads, imports and translations | 20 an hour per connection, 60 per account (a translation counts once per language) |
+| Upload link | opened within 30 minutes; a started upload may take up to 12 hours |
+| Import | public addresses only, at most three redirects; video or audio up to 5 GB and your free storage, images up to 20 MB |
+| Subtitle translation | up to 10 languages at a time; paid plans; at most 50 new tracks a day per account |
+| Personal links and share e-mails | 50 people a call, within your plan's daily e-mail limit |
+| Channels | 20 per account created by assistants |
+| Invitations | 10 addresses each, 50 a day per account; they expire after 14 days |
+| AI generations | 10 started an hour per connection, 30 per account; within the connection's daily AI budget |
+| AI budget choices | 100, 200, 500, 1,000 or 2,000 AI tokens a day (200 unless you choose); the day ends at midnight UTC |
+| Widget publish requests | 5 an hour per connection, 10 a day per account; a request nobody answers expires after 14 days |
+| Widget previews | 20 an hour per connection |
+| Feedback notes | 5 an hour per connection, 20 a day per account |
+| A yes in the chat | valid 10 minutes; on a published video it covers that video for 30 minutes |
+| Approval on cinema8.com | expires after 10 minutes |
+| Consent page | a connection request is valid 10 minutes |
+| Revisions of a video | the last 20 |
+| Replaced subtitles, chapters, intro forms, themes, widget drafts | kept 30 days |
+| A deleted subtitle track | kept 30 days |
+| AI generation files | kept 7 days for saving again |
+| Failed CRM deliveries | kept 30 days for sending again |
+| Approval pages that name people | emptied 7 days after the decision |
+| Audit records and feedback notes | kept 12 months |
+
+The rate limits are starting values; Cinema8 may tune them.

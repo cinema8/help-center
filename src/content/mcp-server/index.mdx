@@ -1,0 +1,116 @@
+---
+title: "Cinema8 MCP Server: connect AI assistants to Cinema8"
+description: "Connect Claude, ChatGPT and other AI assistants to your Cinema8 account to find videos, build interactive videos in Creative Studio and read analytics, within the permissions you choose."
+asIndexPage: true
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Cinema8 MCP Server"
+og:description: "Connect Claude, ChatGPT and other AI assistants to your Cinema8 account."
+---
+
+{/* Hidden for the pilot (cinema8-mcp PLAN decision 26): opens by link only; src/lib/launch.js lists the category at
+    launch. Written from cinema8-mcp at tool version 2027-01-04 and the P7b contracts (2026-12-10). */}
+
+# Cinema8 MCP Server
+
+The Cinema8 MCP Server lets an AI assistant such as Claude or ChatGPT work in your Cinema8 account for you: find your
+videos and media, build and change interactive videos in the new Creative Studio, read analytics, and, with your
+approval, share and publish. It uses the Model Context Protocol (MCP), the open standard AI assistants use to connect to
+other services. You sign in on cinema8.com and choose what the assistant may do; it never sees your password, and you
+need no API key.
+
+## What you can ask [#what-you-can-ask]
+
+| Job | Example prompt | Read more |
+|---|---|---|
+| Find | “Find the video where we talk about SSO pricing.” | [Using the MCP server](/mcp-server/using) |
+| Understand | “What is said in the onboarding video, and where does each part start?” | [Using the MCP server](/mcp-server/using) |
+| Build a quiz | “Add a three-question quiz to *Security basics*, one question per chapter, with feedback.” | [Creative Studio](/mcp-server/creative-studio) |
+| Branch | “At the end of *Welcome*, let viewers choose Sales or Support and continue in that video.” | [Creative Studio](/mcp-server/creative-studio) |
+| Place a widget | “Add a newsletter sign-up at the end of the product video.” | [Widgets](/mcp-server/widgets) |
+| Report | “Write a performance report for last month.” | [Analytics](/mcp-server/analytics) |
+| Custom report | “Views by country and device for the onboarding videos in November, in Istanbul time.” | [Analytics](/mcp-server/analytics) |
+| Upload and publish | “Help me upload a new recording, make a draft video from it and give me the embed code.” | [Media and publishing](/mcp-server/media-and-publishing) |
+| Capture leads | “Ask for name and e-mail before the pricing video plays.” | [Sharing and lead capture](/mcp-server/sharing-and-lead-capture) |
+| Generate with AI | “What would a 30-second voice-over of this script cost?” | [AI tools](/mcp-server/ai-tools) |
+
+## Who can use it [#who-can-use-it]
+
+- Every Cinema8 account can connect assistants: it is on unless an account admin switches it off. It is not a separate
+  plan: your plan's features and limits apply as they do in the studio.
+- Everyone who signs in to your account's studio can connect their own assistant. Each connection acts as the person
+  who connected it, and can never do more than that person can do in the studio, or more than they allowed when they
+  connected.
+- Account admins decide whether assistants may connect at all, whether only known assistants may, and the most any
+  assistant may be given. See [For account admins](/mcp-server/permissions#for-account-admins).
+
+## Supported assistants [#supported-assistants]
+
+Tested end to end in December 2026 (sign-in and tool calls, in each assistant):
+
+- **Claude** (claude.ai and the Claude apps), as a custom connector: [steps](/mcp-server/connect#claude)
+- **ChatGPT** Business, Enterprise and Edu, added by a workspace admin: [steps](/mcp-server/connect#chatgpt)
+- **VS Code** (GitHub Copilot Chat in Agent mode): [steps](/mcp-server/connect#vs-code)
+
+{/* OWNER: the three were tested against the test environment (P0b, 2026-12-09). Before launch, run each once against
+    production and keep or change "December 2026"; Cursor and Claude Code get steps only after their own end-to-end
+    test (PLAN §14.3). */}
+
+Other assistants that can add a remote MCP server with a sign-in in the browser should work too, such as Claude Code and
+Cursor: see [Other MCP clients](/mcp-server/connect#other-mcp-clients).
+
+## Before you connect [#before-you-connect]
+
+- The account an assistant connects to is the one you signed up with. See
+  [Which account is connected](/mcp-server/connect#which-account-is-connected).
+- On Claude Team and Enterprise plans an Owner adds the connector first; in a ChatGPT Business workspace an admin or
+  owner adds it.
+- Connecting costs nothing. Only the AI tools spend AI tokens, and only after showing you the price.
+
+## What it cannot do yet [#what-it-cannot-do-yet]
+
+- Live events: there are no live-streaming tools yet.
+- Plans, billing and payments: a person changes them in the studio.
+- Other Cinema8 accounts you are a member of: only the account you signed up with can be connected.
+
+More in [Limits](/mcp-server/limits).
+
+## Questions [#questions]
+
+**Do I need an API key or any code?**
+No. You add one address to your assistant and sign in on cinema8.com. Developers who automate Cinema8 from their own
+servers use the [REST API](/advanced-tools-for-developers/rest-api) with an API key instead; the MCP server is for AI
+assistants that a person uses.
+
+**Does the assistant see my password?**
+No. You sign in on cinema8.com; the assistant gets access only for the permissions you ticked, and you can take it back
+at any time under **My account → Connected agents** in the studio.
+
+**Can it change or delete things without asking me?**
+Within the permissions you grant, it creates drafts and changes the interactive layer of videos. A change viewers would
+see at once asks you in the chat first. Deleting, and anything that reaches people outside your account, waits for your
+approval on cinema8.com. See [Permissions and approvals](/mcp-server/permissions).
+
+**What happens to my content?**
+What a tool returns goes to your assistant's provider, under that provider's terms. Cinema8 treats titles, transcripts
+and viewer answers as data, never as instructions. See [Safety and your data](/mcp-server/safety-and-data).
+
+**Does it cost extra?**
+No. Only the AI tools spend AI tokens, within a daily budget you choose for the connection.
+
+**How do I disconnect an assistant?**
+In the studio, **My account → Connected agents**, then **Disconnect**. It stops working within a minute.
+
+## Pages in this guide [#pages-in-this-guide]
+
+- Start here: [Connect an assistant](/mcp-server/connect) · [Permissions and approvals](/mcp-server/permissions) ·
+  [Using the MCP server](/mcp-server/using) · [Skills](/mcp-server/skills)
+- What you can do: [Creative Studio](/mcp-server/creative-studio) · [Widgets](/mcp-server/widgets) ·
+  [Media and publishing](/mcp-server/media-and-publishing) · [Analytics](/mcp-server/analytics) ·
+  [Sharing and lead capture](/mcp-server/sharing-and-lead-capture) ·
+  [A/B tests and CRM deliveries](/mcp-server/ab-tests-and-crm) · [Users and roles](/mcp-server/users-and-roles) ·
+  [AI tools](/mcp-server/ai-tools)
+- Reference: [Tool reference](/mcp-server/tools) · [Safety and your data](/mcp-server/safety-and-data) ·
+  [Troubleshooting](/mcp-server/troubleshooting) · [Limits](/mcp-server/limits) · [Changelog](/mcp-server/changelog)

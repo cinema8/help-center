@@ -1,3 +1,6 @@
+import { MCP_SERVER_LISTED } from './launch.js'
+
+// the home page's category cards; a hidden category's card is left out (launch.js)
 export const folderMeta = [
   {
     slug: 'create-and-edit-videos',
@@ -72,6 +75,16 @@ export const folderMeta = [
     }
   },
   {
+    slug: 'mcp-server',
+    title: 'MCP server for AI assistants',
+    description: 'Connect Claude, ChatGPT and other AI assistants to your Cinema8 account.',
+    listed: MCP_SERVER_LISTED,
+    icon: {
+      src: '/icons/RobotOutlined.svg',
+      alt: 'Robot icon'
+    }
+  },
+  {
     slug: 'advanced-tools-for-developers',
     title: 'Advanced tools for developers',
     description: 'Use APIs, webhooks and our widget environment to customise and scale your workflows.',
@@ -89,4 +102,4 @@ export const folderMeta = [
       alt: 'User account and billing icon'
     }
   }
-];
+].filter((f) => f.listed !== false);

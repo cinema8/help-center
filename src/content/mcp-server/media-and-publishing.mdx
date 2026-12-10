@@ -1,0 +1,82 @@
+---
+title: "Media and publishing with an AI assistant"
+description: "How an AI assistant connected to Cinema8 uploads and imports media, organises folders, makes and copies videos, sets who can watch, gives embed codes, changes player themes and deletes."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Media and publishing with an AI assistant"
+og:description: "Uploads, folders, videos, sharing settings, embed codes and themes with your AI assistant."
+---
+
+# Media and publishing
+
+On the default connection an assistant manages your library and videos: it uploads and imports media, organises folders,
+makes videos from media, copies and renames them, sets who can watch them and gives you embed codes. Player themes are on
+an opt-in connection.
+
+## Try a prompt [#try-a-prompt]
+
+- “Help me upload a new recording, then make a draft video from it.”
+- “Import https://example.com/files/webinar.mp4 into the *Webinars* folder.”
+- “Move every video with *2025* in its name into a folder called *Archive 2025*.”
+- “Make *Pricing explained* public and give me the embed code, 800 pixels wide, starting at 0:30.”
+
+## How it works [#how-it-works]
+
+1. **Uploading** a file from your computer: the assistant gives you a one-time cinema8.com link; open it signed in and
+   drop the file there (up to the size your plan allows). Assistants that run commands on your computer can upload a
+   video or audio file directly instead. The assistant follows the processing and tells you when it is done.
+2. **Importing** from a public web address: the assistant copies the video, audio or image into your library. YouTube and
+   Vimeo links are added by reference, not downloaded.
+3. **Videos** are made from media in your library, one video per media item, as drafts unless you ask for more.
+   The assistant can rename them, change their description, tags and folder, and copy them with their interactive layer,
+   chapters and subtitles.
+4. **Who can watch**: DRAFT (your account only), PRIVATE (a password, allowed domains or sign-in), UNLISTED (anyone with
+   the link) or PUBLIC (also listed). The assistant never sees or repeats a video's password.
+5. **Embed code**: the share link and the code that puts a video on a web page (inline player, iframe, popover thumbnail
+   or link), with size, autoplay and start options, as the studio's embed panel makes it.
+6. **Player themes** (connect with `https://mcp.cinema8.com/mcp?toolsets=branding`): colours, play icon, logo and
+   background images, font. The analytics tag, web fonts and custom CSS of a theme are set in the studio.
+
+## When it asks you first [#when-it-asks]
+
+- **Narrowing** who can watch goes ahead. **Widening** it (for example DRAFT to PUBLIC), and every password change, waits
+  for your approval on cinema8.com and needs the **Share outside the account** permission. The same goes for making new
+  videos UNLISTED or PUBLIC as they are created.
+- **Deleting** videos, media, images, a folder or a subtitle track needs the **Delete** permission and your approval on
+  cinema8.com. Items still in use (by a video, a channel or an A/B test that has not ended) are refused and named.
+- **Themes**: making a theme the account default, or changing one that published videos use, asks you in the chat.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Find | Media, folders, videos | [`list_media`](/mcp-server/tools/library#list_media), [`list_folders`](/mcp-server/tools/library#list_folders), [`list_videos`](/mcp-server/tools/videos#list_videos), [`search_library`](/mcp-server/tools/core#search_library) |
+| Upload | A file from your computer | [`start_media_upload`](/mcp-server/tools/library#start_media_upload), [`finish_media_upload`](/mcp-server/tools/library#finish_media_upload) |
+| Import | From a public address | [`import_media_from_url`](/mcp-server/tools/library#import_media_from_url) |
+| Follow | Processing, uploads, imports | [`get_job`](/mcp-server/tools/core#get_job) |
+| Organise | Rename media, folders, move | [`update_media`](/mcp-server/tools/library#update_media), [`create_folder`](/mcp-server/tools/library#create_folder), [`update_folder`](/mcp-server/tools/library#update_folder), [`move_to_folder`](/mcp-server/tools/library#move_to_folder) |
+| Videos | Make, change, copy, analyse | [`create_video`](/mcp-server/tools/videos#create_video), [`update_video`](/mcp-server/tools/videos#update_video), [`duplicate_video`](/mcp-server/tools/videos#duplicate_video), [`start_video_analysis`](/mcp-server/tools/videos#start_video_analysis) |
+| Share | Who can watch; embed code | [`set_video_sharing`](/mcp-server/tools/videos#set_video_sharing), [`get_embed_code`](/mcp-server/tools/videos#get_embed_code) |
+| Delete | Videos, media, images, a folder, a subtitle track | [`delete_items`](/mcp-server/tools/library#delete_items) |
+| Themes | List, read, create, change, delete | [Player themes tools](/mcp-server/tools/branding) |
+
+## Things to know [#things-to-know]
+
+- Uploads, imports and translations: at most 20 an hour per connection and 60 an hour per account (a translation counts
+  once per language). An upload link must be opened within 30 minutes; a started upload may take up to 12 hours.
+  Reloading the upload page after the upload started ends it: ask for a new link.
+- An import fetches only public web addresses (at most three redirects, never from https to http): a video or audio file
+  up to 5 GB and your free storage, an image up to 20 MB.
+- Images are uploaded through the cinema8.com page or imported, not uploaded directly.
+- There is no restore after a delete. A deleted subtitle track is kept 30 days and can be put back.
+- The analysis (transcript, summary, chapters) takes minutes; up to 15 minutes of video on the Free plan and 3 hours on
+  paid plans.
+
+## Related [#related]
+
+- [Organising video assets in folders](/host-manage-and-customise/organising-video-assets-in-folders)
+- [Securing your videos with privacy settings](/share-videos-securely/securing-your-videos-with-privacy-settings)
+- [Embedding Cinema8 interactive videos](/share-videos-securely/embedding-cinema8-interactive-videos)
+- [Customising your video player](/host-manage-and-customise/customising-your-video-player)

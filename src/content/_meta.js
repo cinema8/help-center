@@ -1,5 +1,6 @@
 import { GitHubIcon } from 'nextra/icons'
 import { LinkArrowIcon } from 'nextra/icons'
+import { MCP_SERVER_LISTED } from '../lib/launch.js'
 
 const ExternalLink = ({ children }) => {
   return (
@@ -36,6 +37,8 @@ export default {
 	 'live-streaming': 'Live streaming',
 	 'analyze-and-optimise': 'Analyze and optimise',
 	 'integrations-and-third-party-platforms': 'Integrations and third-party platforms',
+	 // hidden for the pilot (opens by link only); listed at launch: src/lib/launch.js
+	 'mcp-server': MCP_SERVER_LISTED ? 'MCP server for AI assistants' : { title: 'MCP server for AI assistants', display: 'hidden' },
 	 'advanced-tools-for-developers': 'Advanced tools for developers',
 	 'accounts-and-billing': 'Accounts and billing' 
 }

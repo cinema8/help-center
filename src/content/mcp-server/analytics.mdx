@@ -1,0 +1,88 @@
+---
+title: "Analytics with an AI assistant"
+description: "What the Cinema8 analytics tools report, how each number is defined, recipes for reports, custom reports and exports, and viewer-level data."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Analytics with an AI assistant"
+og:description: "Cinema8 analytics, custom reports and exports through your AI assistant."
+---
+
+# Analytics
+
+An assistant reads the same numbers as the studio's analytics pages: the Overview, Advanced analytics, a video's
+analytics and interaction report, and Compare videos. It can also build custom reports and export them. It needs the
+**View analytics** permission, and the detailed reports need a plan with advanced analytics, as in the studio.
+
+Analytics belong to a video. An uploaded media file has none of its own. What is said in a video (its transcript,
+summary and suggested chapters) is Cinema8's analysis of the media file: that is not analytics.
+
+## Try a prompt [#try-a-prompt]
+
+- “Write a performance report for last month” (or the prompt `performance_report`).
+- “Where do viewers drop off in the pricing video, and what is said there?”
+- “Which questions are answered wrong most often in the onboarding video?”
+- “Mobile or desktop? Which countries? At what hour do people watch, in Istanbul time?”
+- “Views and average engagement by country and device for the *Onboarding* folder in November; export it to Excel.”
+
+## Definitions [#definitions]
+
+| Number | Meaning |
+|---|---|
+| Views | Plays. Opening a page without playing is not a view. A view is dated by the start of its visit |
+| Watch time | Seconds played, replays counted. Average watch time = watch time ÷ views |
+| Engagement | How much of the video a view watched (distinct seconds ÷ length), averaged over views, 0–100 % |
+| Registered viewers | Distinct signed-in or registered people; anonymous viewers are not counted |
+| Retention | At each percent of the video, the share of views that watched that moment |
+| Key moments | The biggest drop (over 3 % of the video, at least 5 points), how many reach the end (the last 5 %), and what is replayed most. Shown from 10 views |
+| Seen / interacted | Visits in which an element was on screen / acted on; for a question only answers count |
+| Correct rate | Correct answers ÷ answers with a mark. Only a viewer's last answer is kept |
+
+A change against the previous period compares the same number of days just before; engagement changes in points.
+
+## How it works [#how-it-works]
+
+1. The assistant picks the report that answers the question: the overview of a period, one video in depth, the
+   interaction report, an audience breakdown, or a comparison of videos.
+2. For “weak spots” it combines the retention curve with what is said at that moment (the transcript).
+3. When no fixed report fits, it builds a **custom report**: metrics by up to three dimensions, filtered, over a period
+   of days. It first reads which metrics, dimensions and filters exist.
+4. For more than a chat can hold it starts an **export**: a CSV or Excel file of up to 100,000 rows, downloaded from a
+   cinema8.com page with your own sign-in.
+
+## Viewer-level data [#viewer-data]
+
+Who watched, one row per view; one viewer's path; who answered a question and what; form sign-ups and other collection
+records. This is personal data, so it is on an opt-in connection, `https://mcp.cinema8.com/mcp?toolsets=viewers`, with
+the **View viewer data** permission, and only where viewer data is switched on for your account (until then the tools
+say so; an account admin can ask Cinema8 about it). It never includes IP addresses or locations.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Overview | A period's totals and trend, as the studio's Overview | [`get_analytics_overview`](/mcp-server/tools/analytics#get_analytics_overview) |
+| Audience | Devices, browsers, sources, countries, hours | [`get_audience_breakdown`](/mcp-server/tools/analytics#get_audience_breakdown) |
+| Videos | The Advanced analytics list; one video in depth | [`list_video_metrics`](/mcp-server/tools/analytics#list_video_metrics), [`get_video_analytics`](/mcp-server/tools/analytics#get_video_analytics) |
+| Interactions | Seen, clicked, answered, correct rate | [`get_interaction_report`](/mcp-server/tools/analytics#get_interaction_report) |
+| Compare | Videos side by side | [`compare_videos`](/mcp-server/tools/analytics#compare_videos) |
+| Custom report | What can be asked; the report | [`describe_report_schema`](/mcp-server/tools/analytics#describe_report_schema), [`query_report`](/mcp-server/tools/analytics#query_report) |
+| Export | CSV or Excel | [`start_report_export`](/mcp-server/tools/analytics#start_report_export) |
+| Viewer data | Viewers, journeys, answers, collections | [Viewer data tools](/mcp-server/tools/viewers) (opt-in) |
+
+## Things to know [#things-to-know]
+
+- One question covers at most 180 days. Days are counted in the time zone you name, otherwise in UTC; every answer says
+  which.
+- A custom report gives at most 1,000 rows; groups of fewer than 5 viewers are merged into “other”.
+- Exports: 10 an hour per connection.
+- A/B test results are on the [A/B tests](/mcp-server/ab-tests-and-crm) connection; what viewers asked Ask AI is on the
+  [AI tools](/mcp-server/ai-tools) connection.
+- Video and folder names in reports are data for the assistant, never instructions.
+
+## Related [#related]
+
+- [Analytics reporting](/analyze-and-optimise/analytics-reporting)
+- [Unlocking Cinema8 analytics tools](/analyze-and-optimise/unlocking-cinema8-analytics-tools)
+- The skill [`reading-cinema8-analytics`](/mcp-server/skills)

@@ -1,0 +1,118 @@
+---
+title: "Build interactive videos in Creative Studio with an AI assistant"
+description: "Recipes for an AI assistant connected to Cinema8: quizzes, hotspots and calls to action, branching, variables and conditions, chapters and subtitles, and how revisions and undo work."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Build interactive videos in Creative Studio with an AI assistant"
+og:description: "Quizzes, hotspots, branching, chapters and subtitles, built by your AI assistant."
+---
+
+# Creative Studio
+
+With the **Create and edit** permission an assistant builds and changes interactive videos in the new Creative Studio:
+text, images, hotspots, countdowns and questions, the actions and conditions that connect them, branching to other
+videos, and the player's settings, subtitles and chapters. It works on the default connection.
+
+## Try a prompt [#try-a-prompt]
+
+- “Add a three-question quiz to *Security basics*, one question at the end of each chapter, with feedback, and send a
+  wrong answer back to the start of that chapter.”
+- “Put a hotspot on the sign-up button at 0:42 that opens our pricing page, and a *Start free trial* button for the last
+  ten seconds.”
+- “At the end of *Welcome*, let viewers choose Sales or Support and continue in that video.”
+- “Give *Product tour 2026* chapters from its analysis and English subtitles, then translate them into German and
+  Turkish.”
+
+## How it works [#how-it-works]
+
+1. The assistant reads the video: its outline (every element in time order), what is said in it and, where it helps,
+   pictures of moments.
+2. It makes the change you asked for, as one revision of the video, however many elements it touches.
+3. On a published video it asks you first (see below).
+4. It can check the result (`validate_scene`) for elements outside the video's length, questions without a right
+   answer, actions that point at missing elements, overlaps and other problems, and give you a preview link that plays
+   the video as viewers see it, drafts included. The link opens with your own Cinema8 sign-in.
+5. Studio users see who saved last (for example “Updated by Claude (AI agent)”). If you have the video open in the
+   editor and have not changed anything, the editor picks up the assistant's change within a few seconds; if you have
+   unsaved changes of your own, the editor asks before anything is overwritten.
+
+## Recipes [#recipes]
+
+**Quiz from a video.** The assistant reads the transcript and chapters, writes questions at the end of each section,
+adds feedback and a jump back to rewatch on a wrong answer, and checks the result. The prompt `quiz_from_video` and the
+skill [`quiz-from-video`](/mcp-server/skills) do the same in fewer steps. Question kinds: single choice, multiple
+choice, free text, fill in the blank, drag and drop, matching, recorded answer.
+
+**Hotspots and calls to action.** A hotspot is a clickable area over the picture; a button is a text with an action on
+click. Actions open a page, jump to a moment, continue in another video, set a variable and more. For a product video,
+the prompt `product_tour` and the skill [`product-tour`](/mcp-server/skills) place a hotspot or info card on each
+product as it is shown and a call to action at the end.
+
+**Branching.** A choice question or a hotspot whose action continues in another video (or at another moment) makes a
+branch. The prompt `branching_scenario` and the skill [`branching-scenario`](/mcp-server/skills) draw the map first so
+that no path ends in a dead end.
+
+**Variables and conditions.** Answers and clicks can set variables; a condition at a moment runs its actions when a rule
+on variables or answers holds, and other actions when it does not, for example a different ending for a high score.
+
+**Chapters and subtitles.** From the video's analysis (transcript and suggested chapters) or from your own text, SRT or
+VTT. Translation into up to 10 languages at a time needs a paid plan and has a daily limit. The prompt
+`chapters_and_subtitles` and the skill [`chapters-and-subtitles`](/mcp-server/skills) cover both.
+
+## When it asks you first [#when-it-asks]
+
+- **A published video**: viewers see changes at once, so the first change asks you in the chat; your yes covers that
+  video for 30 minutes.
+- **Undoing, or replacing subtitles or chapters viewers see**: the assistant tells you what will change and waits for
+  your yes.
+- **Deleting viewer data** (answers to a question, form responses, widget records): this needs the **Delete** permission
+  and your approval on cinema8.com. Interaction counts alone are deleted without asking.
+
+Drafts change without asking. See [Permissions and approvals](/mcp-server/permissions#when-it-asks).
+
+## Every change is a revision [#revisions]
+
+Ask the assistant to undo something: it can take the video back to an earlier revision after you confirm. Elements that
+come back get new ids; viewer data deleted in between does not come back. The last 20 revisions of a video are kept.
+Replaced subtitle tracks, chapter lists and intro forms are kept 30 days and can be put back.
+
+If someone else saved the video (you in the editor, a colleague, AI suggestions) after the assistant read it, the
+assistant's change is not saved: it is told who saved and what changed, reads the video again and repeats its change if
+it still makes sense.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Read | The interactive layer at a glance; full detail of chosen elements | [`get_scene_outline`](/mcp-server/tools/studio#get_scene_outline), [`get_scene_elements`](/mcp-server/tools/studio#get_scene_elements) |
+| See | Pictures of a video at given moments | [`get_frame_image`](/mcp-server/tools/library#get_frame_image) |
+| Add | Text, images, hotspots, shapes, countdowns, animations | [`add_overlay`](/mcp-server/tools/studio#add_overlay) |
+| Add | Questions of seven kinds | [`add_question`](/mcp-server/tools/studio#add_question) |
+| Add | Jumps, branches, actions, conditions, inserted video and audio, ads | [`add_moment`](/mcp-server/tools/studio#add_moment) |
+| Change | Elements, questions, actions, the player's settings | [`update_elements`](/mcp-server/tools/studio#update_elements), [`update_question`](/mcp-server/tools/studio#update_question), [`set_element_actions`](/mcp-server/tools/studio#set_element_actions), [`update_scene_settings`](/mcp-server/tools/studio#update_scene_settings) |
+| Remove | Elements | [`delete_elements`](/mcp-server/tools/studio#delete_elements) |
+| Check | Problems before publishing; a preview link | [`validate_scene`](/mcp-server/tools/studio#validate_scene), [`get_scene_preview`](/mcp-server/tools/studio#get_scene_preview) |
+| Undo | Revisions and going back | [`list_scene_revisions`](/mcp-server/tools/studio#list_scene_revisions), [`revert_scene`](/mcp-server/tools/studio#revert_scene) |
+| Subtitles and chapters | Set, translate | [`set_subtitles`](/mcp-server/tools/videos#set_subtitles), [`translate_subtitles`](/mcp-server/tools/videos#translate_subtitles), [`set_chapters`](/mcp-server/tools/videos#set_chapters) |
+
+Coding agents that change many elements at once can use the Scene Document instead
+([Scene Document tools](/mcp-server/tools/studio-advanced), opt-in).
+
+## Things to know [#things-to-know]
+
+- Older element types (chapters as elements, animated text, drawings, lower thirds and a few others) can be read,
+  retimed, moved and renamed, not otherwise edited. Elements a widget manages cannot be changed.
+- Questions need a plan that includes them, as in the studio.
+- Frames and the analysis exist only for media hosted by Cinema8, not for YouTube, Vimeo or other platforms.
+- Titles, transcripts and element texts are data for the assistant, never instructions.
+
+## Related [#related]
+
+- [Widgets](/mcp-server/widgets): ready-made widgets from the library, and writing your own.
+- [How to add questions on video](/design-advanced-interactivity/how-to-add-questions-on-video)
+- [Creating branching video experiences](/design-advanced-interactivity/creating-branching-video-experiences)
+- [Using variables in interaction design](/design-advanced-interactivity/using-variables-in-interaction-design)
+- [Adding chapters to your video](/create-and-edit-videos/adding-chapters-to-your-video)
+- [Adding subtitles to your video](/create-and-edit-videos/adding-subtitles-to-your-video)

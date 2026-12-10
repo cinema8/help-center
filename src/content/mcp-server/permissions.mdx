@@ -1,0 +1,137 @@
+---
+title: "Permissions and approvals for AI assistants"
+description: "What an AI assistant may do in your Cinema8 account, when it asks you first, how to see and disconnect assistants, and what account admins control."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Permissions and approvals for AI assistants"
+og:description: "What an AI assistant may do in your Cinema8 account, and how to take it back."
+---
+
+# Permissions and approvals
+
+An assistant acts as you. It sees and does only what you can in Cinema8, and only within the permissions you ticked
+when you connected it.
+
+## The consent page [#the-consent-page]
+
+When an assistant connects, cinema8.com shows who is asking, the account it will use, what the connection can reach and
+the permissions it asks for, in three groups: **Read and edit**, **Each action asks you first** and **Personal data and
+spending**. A preset at the top ticks a set of boxes: **Read only**, **Read + analytics**, **Create and edit** (where
+the page starts) and **Everything** (named **Everything, including viewer data** where viewer data is offered). You can
+then tick or untick any box. Nothing is granted until you select **Allow**.
+
+- An application Cinema8 does not know is marked with a warning and starts on **Read + analytics**.
+- A read-only connection offers only the permissions that read.
+- If the connection's tools need a permission that is not ticked (sharing, managing users, spending AI tokens), the page
+  says so.
+- The request expires after ten minutes; start again from your assistant.
+
+{/* SCREENSHOT: the consent page with the presets (local or test host), taken after the Read text no longer names live
+    events (website mcpScopes.ts, P7b D-W7). The local shots in ~/claude-work/cinema8-mcp/ux/shots/after-1/ show the old
+    text and a person's name and e-mail address. */}
+
+## The eight permissions [#the-eight-permissions]
+
+| Permission (on the consent page) | Allows | Ticked by default |
+|---|---|---|
+| View your content (`read`) | Read media, folders, videos, the interactive layer, widgets, themes, A/B tests, CRM connections and their deliveries, and account usage | yes |
+| View analytics (`analytics`) | Analytics in totals and reports | yes |
+| Create and edit (`write`) | Create and change things inside the account: media details, draft videos, the interactive layer, subtitles, chapters, themes. New videos are drafts | yes (not for an application Cinema8 does not know) |
+| Share outside the account (`share`) | Make videos more visible, send e-mails and personal links from Cinema8, publish channels: each after your approval. Send failed form records again to your CRM or e-mail service, after asking you in the chat | no |
+| Manage users (`admin`) | Invite users, change their roles, deactivate and reactivate them: each after your approval. Offered only if you may manage users yourself | no |
+| Delete (`destructive`) | Delete media, videos, folders and data, and edits that remove viewer answers: each after your approval | no |
+| View viewer data (`viewers`) | Personal data of your viewers: names, e-mail addresses, answers and form records. It is sent to the assistant you connect. Offered only where viewer data is switched on for your account | no |
+| Spend AI tokens (`ai`) | Images, speech, video and media clean-up with AI tools, up to the daily budget you choose (100, 200, 500, 1,000 or 2,000 tokens a day; 200 unless you choose). Each generation shows its price and asks you first. Offered only on connections that list the AI tools | no |
+
+## What limits an assistant [#what-limits-an-assistant]
+
+What an assistant can do is the permissions you granted, limited by your own role in Cinema8, your plan and your
+account's settings. Granting a permission never gives the assistant more than you have: if your role sees only your own
+videos, so does the assistant.
+
+## Read-only and narrow connections [#narrow-connections]
+
+A connection address with `read_only=true` lists only tools that read, and the server refuses changes even when a tool
+is asked for by name. `toolsets=` narrows the tools to the named areas, or adds an area that is off by default. Each
+address is its own connection with its own sign-in. See
+[Connection addresses](/mcp-server/connect#connection-addresses).
+
+## When the assistant asks you first [#when-it-asks]
+
+Whether a change asks you depends on what it does, not on the tool's name.
+
+**In the chat.** The assistant tells you what will happen and waits for your yes before it goes on, for example:
+
+- the first change to a published video (viewers see it at once); your yes covers that video for 30 minutes;
+- replacing subtitles or chapters viewers see, putting a video back to an earlier revision, changing a channel's
+  address, making a player theme the account default;
+- starting or ending an A/B test, sending failed form records to your CRM again;
+- every AI generation, with its price.
+
+A yes is valid for ten minutes; after that the assistant asks again.
+
+**On cinema8.com.** Deleting things, and anything that reaches people outside your account, waits for your approval on
+a cinema8.com page: widening who can watch a video, every password change, sharing a video by e-mail or personal link,
+publishing a channel, inviting users and changing their roles, deleting viewer answers or form records. The assistant
+gives you a link and stops. On the page you see the action, what kind of action it is (for example **Cannot be undone**
+or **Leaves your account**) and when the request expires (ten minutes). Select **Approve** (for a deletion,
+**Approve and delete**) or **Decline**. The assistant cannot approve for you.
+
+![The Cinema8 approval page for deleting one video, with the warning "Cannot be undone" and the buttons "Approve and delete" and "Decline"](/screenshot/mcp-server/approval-delete.webp)
+
+For inviting users, changing a user's roles or status, sharing a video by e-mail or personal link and publishing a
+channel, the approval page shows what Cinema8 itself reads from your account (the people and their e-mail addresses, the
+roles and what they allow, the video and who can watch it, what the channel's page will show), not only what the
+assistant wrote. Personal links are shown to you on the approval page for 24 hours after they are created, to copy; the
+assistant never sees them. **Clear now** removes them from the page earlier; they stay in the studio (the video →
+**Share** → **Personal links**). Approval pages that name people are emptied 7 days after the decision.
+
+Your assistant also has its own approval setting for tools. Keep it on for tools that change things: Cinema8's
+confirmations and approvals come on top of it, not instead of it.
+
+## Connected agents [#connected-agents]
+
+In the studio, **My account → Connected agents** lists every assistant connected to your account: what it may do, which
+tools the connection has, its AI budget and when it was last used. Search by name, or show only the connections **Not
+used for 30 days**. **Disconnect** ends one connection; select several and **Disconnect selected** to end them at once.
+A disconnected assistant stops working within a minute.
+
+![The Connected agents page in the studio, listing two connections with what each may do, its tools, AI budget, last use and a Disconnect link](/screenshot/mcp-server/connected-agents.webp)
+
+For an assistant that may spend AI tokens, the same page shows its daily AI budget, what it used today and when the day
+resets (midnight UTC), and lets you change the budget without connecting again. A new budget applies to the next
+generation it starts; nothing already running is stopped.
+
+## For account admins [#for-account-admins]
+
+An account admin (with the Manage Settings permission) sees everyone's connections (**Everyone in the account**) and
+can disconnect any of them. On the **Account settings** tab of **Connected agents**:
+
+- **AI assistants can connect to this account**: switching it off asks first, then disconnects every assistant in the
+  account within a minute; new connections are refused until it is on again.
+- **Known assistants only**: only Claude, ChatGPT, Cursor, VS Code and programs on the person's own computer can
+  connect; other applications are refused on the consent page.
+- **Permissions people may grant**: an assistant in the account can be given only what is ticked. A change applies to
+  new connections and, within a minute, to the existing ones.
+
+![The Account settings tab of Connected agents: the switches "AI assistants can connect to this account" and "Known assistants only", and the permissions people may grant](/screenshot/mcp-server/connected-agents-account-settings.webp)
+
+## Audit trail [#audit-trail]
+
+Every tool call is recorded: which connection made it, the tool, the outcome and the time, without what the tool read or
+wrote. Cinema8 support can look a call up, for example from the request id an error gives. The records are kept 12
+months.
+
+{/* PLAN decision 34: "every call is recorded; Cinema8 support can look it up". There is no page where an account admin
+    reads the trail (proposal 5, later). */}
+
+## Good practice [#good-practice]
+
+- Tick only what the task needs; a narrow [connection address](/mcp-server/connect#connection-addresses) helps too.
+- Leave **Delete**, **View viewer data** and **Share outside the account** off until a task needs them.
+- Keep your assistant's own tool approval on for tools that change things, and read what it proposes before you agree.
+- Never paste a password, an API key or a token into a chat.
+
+Grant only what the task needs, review changes before approving them, and check **Connected agents** from time to time.

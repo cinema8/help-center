@@ -1,0 +1,65 @@
+---
+title: "A/B tests and CRM deliveries with an AI assistant"
+description: "How an AI assistant connected to Cinema8 creates, starts and ends A/B tests and reads their results, and checks and retries the form answers sent to your CRM or e-mail service."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "A/B tests and CRM deliveries with an AI assistant"
+og:description: "A/B tests and CRM deliveries through your AI assistant."
+---
+
+# A/B tests and CRM deliveries
+
+Two opt-in connections: `https://mcp.cinema8.com/mcp?toolsets=experiments` for A/B tests and
+`https://mcp.cinema8.com/mcp?toolsets=integrations` for the CRM and e-mail services that receive form answers. Both on
+one connection: `https://mcp.cinema8.com/mcp?toolsets=experiments,integrations`.
+
+## Try a prompt [#try-a-prompt]
+
+- “Set up an A/B test between *Pricing v1* and *Pricing v2*, half and half, as a draft.”
+- “How is the pricing A/B test doing? Is there a winner yet?”
+- “Did any form answers fail to reach HubSpot this week? Send the failed ones again.”
+
+## A/B tests [#ab-tests]
+
+1. The assistant creates a **draft** test between two videos of your account (A is the control) and the split between
+   them. A draft affects nobody, and the assistant can change it.
+2. **Starting** it asks you first: once started, the videos and the split are fixed, and the test link begins sending
+   viewers to the two videos.
+3. The **results** count only views opened through the test link, with the verdict the studio shows: which video keeps
+   viewers watching longer and how sure that is, or how many more views are needed. Results need the **View analytics**
+   permission.
+4. **Ending** it asks you first: the results become final and the test link stops working for new viewers.
+5. **Deleting**: a draft that never started asks you in the chat; a test that has started loses its link and results, so
+   it needs the **Delete** permission and your approval on cinema8.com. The videos and their views stay.
+
+## CRM and e-mail deliveries [#crm-deliveries]
+
+The services connected to your account (Mailchimp, HubSpot, Constant Contact, Campaign Monitor), the collections that send
+form answers to each, and how many records were sent, skipped or failed. The assistant never sees the viewers' e-mail
+addresses or the services' answers. Failed records are kept 30 days; sending them again asks you first and needs the
+**Share outside the account** permission, because it sends viewers' personal data to your connected service. Services
+themselves are connected in the studio.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Read | Tests, one test, results | [`list_ab_tests`](/mcp-server/tools/experiments#list_ab_tests), [`get_ab_test`](/mcp-server/tools/experiments#get_ab_test), [`get_ab_test_results`](/mcp-server/tools/experiments#get_ab_test_results) |
+| Draft | Create, change | [`create_ab_test`](/mcp-server/tools/experiments#create_ab_test), [`update_ab_test`](/mcp-server/tools/experiments#update_ab_test) |
+| Run | Start, end | [`start_ab_test`](/mcp-server/tools/experiments#start_ab_test), [`end_ab_test`](/mcp-server/tools/experiments#end_ab_test) |
+| Delete | A test | [`delete_ab_test`](/mcp-server/tools/experiments#delete_ab_test) |
+| CRM | Connections and deliveries; send failed records again | [`list_integrations`](/mcp-server/tools/integrations#list_integrations), [`retry_integration_delivery`](/mcp-server/tools/integrations#retry_integration_delivery) |
+
+## Things to know [#things-to-know]
+
+- A video used by an A/B test that has not ended (drafts included) cannot be deleted.
+- To compare two videos over all their views, not only the test link's, use Compare videos on the
+  [Analytics](/mcp-server/analytics) connection.
+- Cinema8 sends form answers to these four services. For anything else, use webhooks.
+
+## Related [#related]
+
+- [Optimizing video strategy with A/B testing](/analyze-and-optimise/optimizing-video-strategy-with-a-b-testing)
+- [Capturing leads from videos](/engage-and-monetise/capturing-leads-from-videos)

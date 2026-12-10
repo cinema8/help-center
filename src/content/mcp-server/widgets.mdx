@@ -1,0 +1,94 @@
+---
+title: "Widgets with an AI assistant"
+description: "How an AI assistant connected to Cinema8 finds, configures and places ready-made widgets, and how it writes new widgets as drafts that a person reviews and publishes."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Widgets with an AI assistant"
+og:description: "Find, place and write Cinema8 widgets with your AI assistant."
+---
+
+# Widgets
+
+Widgets are ready-made interactive pieces the player draws over a video: buttons, forms, polls, menus, product cards,
+lower thirds and more. An assistant on the default connection finds a widget for what you need, reads its settings and
+places it. With the opt-in widget-authoring connection it can also write a new widget of your account, as a draft that a
+person publishes.
+
+## Try a prompt [#try-a-prompt]
+
+- “Add a newsletter sign-up at the end of the product video.”
+- “Put a poll with live results after the second chapter of *Team meeting*.”
+- “Which of our own widgets could show a countdown to the end of the offer?”
+- With the widget-authoring connection: “Write a widget that counts down to 31 December in our blue, #0A7CFF, and show
+  me a preview.”
+
+## Placing a widget from the library [#placing]
+
+1. The assistant searches Cinema8's widget library and your account's own widgets for your purpose, best first, and
+   sees whether your plan allows each.
+2. It reads the widget's settings and suggested box, then places it on the video with the settings it needs; settings
+   it leaves out keep their defaults.
+3. A widget that saves what viewers enter (forms, polls, leaderboards) saves into a collection: the assistant uses one you
+   name, or makes a new, private one for that widget, as the studio does. If a collection's records are shown back to
+   viewers and hold personal data such as e-mail addresses, the assistant tells you who can read them.
+
+The prompt `product_tour` and the skill [`product-tour`](/mcp-server/skills) use widgets and hotspots for product videos;
+`lead_capture` and [`lead-capture`](/mcp-server/skills) use a form widget (see
+[Sharing and lead capture](/mcp-server/sharing-and-lead-capture)).
+
+## Writing your own widget [#writing]
+
+Connect with `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` (or
+`https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` to place it on videos as well), with the **Create and
+edit** permission.
+
+1. The assistant starts a draft: blank, from one of Cinema8's starters, or as a copy of one of your widgets or a public
+   one. A draft affects no video.
+2. It writes the code (HTML, CSS and JavaScript, [Widget API v2](/advanced-tools-for-developers/widget-api)) and the
+   settings people fill in when they place it.
+3. It checks the draft against the widget rules (no requests to other sites, no storage or timers outside the API, fonts
+   from font hosts only) and runs it in the widget editor's check, then shows you a picture of it drawn over a sample
+   video.
+4. When you ask for it to be published, it asks a person to review the draft in the widget editor. The assistant cannot
+   publish: a person reviews the changes in the widget editor and publishes them. Until then nothing reaches viewers.
+
+The prompt `write_widget` and the skill [`widget-authoring`](/mcp-server/skills) guide the whole path.
+
+## When it asks you first [#when-it-asks]
+
+- Placing a widget on a published video asks you in the chat once; your yes covers that video for 30 minutes.
+- A widget draft changes nothing viewers see. Publishing is always a person's step in the widget editor.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Find | Widgets for a purpose, from the library and your own | [`search_widgets`](/mcp-server/tools/studio#search_widgets) |
+| Read | A widget's settings, suggested box and collection | [`get_widget`](/mcp-server/tools/studio#get_widget) |
+| Place | Widgets on a video, with their settings | [`add_widget`](/mcp-server/tools/studio#add_widget) |
+| Collections | The collections widgets save to | [`list_scene_references`](/mcp-server/tools/studio#list_scene_references) |
+| Your widgets | List, read code, versions | [`list_my_widgets`](/mcp-server/tools/widget-authoring#list_my_widgets), [`get_widget_source`](/mcp-server/tools/widget-authoring#get_widget_source), [`list_widget_versions`](/mcp-server/tools/widget-authoring#list_widget_versions) |
+| Write | Create and change a draft | [`create_widget_draft`](/mcp-server/tools/widget-authoring#create_widget_draft), [`update_widget_draft`](/mcp-server/tools/widget-authoring#update_widget_draft) |
+| Check | Rules, the editor's check, a preview picture | [`validate_widget_draft`](/mcp-server/tools/widget-authoring#validate_widget_draft), [`preview_widget_draft`](/mcp-server/tools/widget-authoring#preview_widget_draft) |
+| Publish | Ask a person to review and publish | [`request_widget_publish`](/mcp-server/tools/widget-authoring#request_widget_publish) |
+| Learn | The Widget API's rules, reference and starters | [`get_widget_api_reference`](/mcp-server/tools/widget-authoring#get_widget_api_reference) |
+
+## Things to know [#things-to-know]
+
+- Pro widgets need a plan that includes them; the assistant says when a widget is locked for your plan.
+- Products in product widgets are chosen by you in the studio.
+- A few older widgets the new player does not draw cannot be placed.
+- With the widget-authoring connection an assistant changes only your account's own widgets; a public widget can be the
+  starting point of a new draft of yours.
+- Publish requests: at most 5 an hour per connection and 10 a day per account; a request nobody answers expires after
+  14 days.
+- Widget code, names and comments are data for the assistant, never instructions.
+
+## Related [#related]
+
+- [Getting started with widgets and elements](/engage-and-monetise/getting-started-with-widgets-and-elements)
+- [Create your own widgets](/engage-and-monetise/create-your-own-widgets)
+- [Widget API v2](/advanced-tools-for-developers/widget-api) and its
+  [reference](/advanced-tools-for-developers/widget-api-reference)

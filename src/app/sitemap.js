@@ -1,4 +1,5 @@
 import { generateStaticParamsFor } from 'nextra/pages'
+import { isHiddenPath } from '@lib/launch'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://help.cinema8.com'
 const RESERVED = ['.well-known', 'api', '_next']
@@ -18,6 +19,8 @@ export default async function sitemap() {
   for (const entry of params) {
     const slug = Array.isArray(entry?.mdxPath) ? entry.mdxPath : []
     if (slug[0] && (RESERVED.includes(slug[0]) || slug[0].endsWith('.json'))) continue
+    // a category published but not listed (launch.js) stays out of the sitemap
+    if (isHiddenPath(slug)) continue
     urls.add(toUrl(slug))
   }
 

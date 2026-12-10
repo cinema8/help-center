@@ -2,6 +2,7 @@
 import { generateStaticParamsFor, importPage } from 'nextra/pages'
 import { useMDXComponents as getMDXComponents } from '../../../mdx-components'
 import { notFound } from 'next/navigation'
+import { isHiddenPath } from '@lib/launch'
 
 export const generateStaticParams = generateStaticParamsFor('mdxPath')
 
@@ -26,9 +27,16 @@ export async function generateMetadata(props) {
     const pathname = isIndex ? '/' : `/${slug.join('/')}`
     const url = new URL(pathname, base).toString()
 
+    // every page has a Markdown twin at the same path + .md (app/md, middleware.js); a hidden category's pages are noindex
+    const markdown = new URL(isIndex ? '/index.md' : `${pathname}.md`, base).toString()
     return {
       ...metadata,
-      alternates: { ...(metadata?.alternates || {}), canonical: url },
+      ...(isHiddenPath(slug) ? { robots: { index: false, follow: false } } : {}),
+      alternates: {
+        ...(metadata?.alternates || {}),
+        canonical: url,
+        types: { ...(metadata?.alternates?.types || {}), 'text/markdown': markdown },
+      },
       openGraph: {
         ...(metadata?.openGraph ?? {}),
         url,

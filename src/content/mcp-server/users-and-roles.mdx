@@ -1,0 +1,57 @@
+---
+title: "Users and roles with an AI assistant"
+description: "How an AI assistant connected to Cinema8 lists users and roles, invites people and changes roles with your approval, and what it never changes."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Users and roles with an AI assistant"
+og:description: "Users, roles and invitations through your AI assistant."
+---
+
+# Users and roles
+
+An opt-in connection, `https://mcp.cinema8.com/mcp?toolsets=account`, gives an assistant your account's users, roles and
+invitations, and your own notifications. Inviting people and changing their roles or status needs the **Manage users**
+permission, which is offered only if you may manage users yourself and your plan includes user management.
+
+## Try a prompt [#try-a-prompt]
+
+- “Who in our account can publish videos?”
+- “Invite ana@example.com and ben@example.com as editors.”
+- “Deactivate the account of a colleague who left; keep their videos.”
+- “What are my unread notifications?”
+
+## How it works [#how-it-works]
+
+1. The assistant reads the users and the roles: what each role allows (videos, library, reports, users, settings), who
+   holds it, and whether you may give it. You can give only roles within your own permissions.
+2. **Inviting** people: Cinema8 sends its own invitation e-mail; the assistant never sees the invitation link.
+3. **Changing a user**: their roles, or deactivating and reactivating them. Deactivating signs them out everywhere and
+   ends their API keys and AI connections; their content stays.
+
+## When it asks you first [#when-it-asks]
+
+Every invitation and every change to a user waits for your approval on cinema8.com. The approval page shows the people,
+the roles and what those roles allow as Cinema8 reads them from your account, not only what the assistant wrote.
+
+## Tools involved [#tools-involved]
+
+| Action | What it does | Tool |
+|---|---|---|
+| Read | Users, one user, roles | [`list_users`](/mcp-server/tools/account#list_users), [`get_user`](/mcp-server/tools/account#get_user), [`list_roles`](/mcp-server/tools/account#list_roles) |
+| Invite | People by e-mail with roles | [`invite_user`](/mcp-server/tools/account#invite_user) |
+| Change | Roles, deactivate, reactivate | [`update_user`](/mcp-server/tools/account#update_user) |
+| Notifications | Your own, newest first | [`list_notifications`](/mcp-server/tools/account#list_notifications) |
+
+## Things to know [#things-to-know]
+
+- The account owner's roles and status, and your own, are not changed through an assistant.
+- Roles are created and edited in the studio.
+- At most 10 addresses per invitation and 50 invitations a day per account; invitations expire after 14 days.
+- Notifications are marked as read in the studio.
+
+## Related [#related]
+
+- [How to create and edit users in Cinema8](/accounts-and-billing/how-to-create-and-edit-users-in-cinema8)
+- [Configuring user permissions](/accounts-and-billing/configuring-user-permissions-in-cinema8)

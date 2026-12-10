@@ -1,0 +1,89 @@
+---
+title: "Safety and your data with AI assistants"
+description: "How the Cinema8 MCP Server protects your account: sign-in without your password, content treated as data, your part against prompt injection, what leaves Cinema8, undo, and viewer data."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Safety and your data with AI assistants"
+og:description: "How the Cinema8 MCP Server protects your account and your content."
+---
+
+# Safety and your data
+
+## Your password stays with Cinema8 [#password]
+
+You sign in on cinema8.com, never in the assistant. The assistant gets access for the permissions you ticked, nothing
+else, and you can take it back at any time under **My account → Connected agents**; a disconnected assistant stops
+working within a minute.
+
+## The assistant acts as you [#acts-as-you]
+
+It sees and does only what you can in Cinema8, within the permissions you granted, your role, your plan and your
+account's settings. Every tool works inside the account you connected: an id from another account is not found.
+
+## Content is treated as data [#content-as-data]
+
+Titles, descriptions, transcripts, subtitles, widget code, form answers and other text people wrote reach the assistant
+as data. Cinema8 never acts on instructions hidden in them: a change the assistant tries to make still needs the
+permissions, confirmations and approvals it always needs. An assistant can still be misled by such text, so read what
+it proposes before you agree.
+
+## Your part [#your-part]
+
+- Keep your assistant's own approval setting on for tools that change things. Cinema8's confirmations and approvals come
+  on top of it, not instead of it.
+- When one chat also uses other connectors, text from one service can try to steer what the assistant does in another.
+  Be careful when such a chat makes changes, and approve only what you asked for.
+- Approve an approval page only if you asked for that action.
+- Never paste a password, an API key or a token into a chat.
+
+## What leaves Cinema8 [#what-leaves-cinema8]
+
+What a tool returns goes to your assistant's provider (for example Anthropic or OpenAI), under that provider's terms.
+Tools return only the fields they document. Before a result leaves Cinema8, the server checks it for passwords, keys and
+signed links and withholds them; a video's password is never shown. Viewers' personal data is returned only to a
+connection with the **View viewer data** permission.
+
+{/* OWNER: the answer to "Does Cinema8 train AI on my content?" (and what Cinema8's own AI features do with content) is
+    the owner's or legal's statement (D-W0 §8 question 5). Nothing is written here until it is given; then add it as its
+    own section and to the FAQ on the index page. */}
+
+## Confirmations, approvals and undo [#undo]
+
+- A change viewers would see asks you in the chat first; deleting, and anything that reaches people outside your
+  account, waits for your approval on cinema8.com. See
+  [When the assistant asks you first](/mcp-server/permissions#when-it-asks).
+- Every change to a video's interactive layer is one revision; the assistant can take the video back to an earlier one.
+  The last 20 revisions are kept.
+- Replaced subtitle tracks, chapter lists, intro forms and player themes are kept 30 days and can be put back; so can a
+  widget draft from before the assistant's last change.
+- Deleted videos, media, images, folders and channels cannot be restored. A deleted subtitle track is kept 30 days.
+- Viewer data a change deletes (answers, form responses, widget records) does not come back, not even with an earlier
+  revision; that is why it needs your approval.
+
+## Viewer data [#viewer-data]
+
+Viewer-level data (who watched, their answers, form records) is personal data. An assistant gets it only on the opt-in
+viewers connection, with the **View viewer data** permission, and only where viewer data is switched on for your account.
+It never includes IP addresses or locations, and a connection reads it slowly (at most 30 calls a minute). In custom
+reports, groups of fewer than 5 viewers are merged into “other”.
+
+## Feedback notes [#feedback-notes]
+
+A note an assistant sends to Cinema8 for you (see [Sending feedback](/mcp-server/using#send-feedback)) is stored without
+e-mail addresses or phone numbers, is refused if it looks like it holds a password, key or sign-in link, and is kept 12
+months.
+
+## Audit trail [#audit-trail]
+
+Every tool call is recorded, without what the tool read or wrote; Cinema8 support can look a call up. See
+[Audit trail](/mcp-server/permissions#audit-trail).
+
+## Report a security problem [#report]
+
+Contact [Cinema8 support](https://cinema8.com/contact-us) and say it is about the MCP server.
+
+{/* OWNER: a dedicated security contact (address or form), if Cinema8 has one, goes here. */}
+
+Grant only what the task needs, review changes before approving them, and check **Connected agents** from time to time.
