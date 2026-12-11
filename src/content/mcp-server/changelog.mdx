@@ -22,6 +22,10 @@ not make a new version; removing or renaming a tool, or changing what an input m
 
 **Added, before launch (same version: additive)**
 
+- `toolsets=all`: every toolset on one connection (`https://mcp.cinema8.com/mcp?toolsets=all`), AI generation
+  included; only `search` stays a connection of its own. `https://mcp.cinema8.com/mcp/claude` is the connection Claude's
+  connector directory uses: the same tools, without AI generation.
+
 - Views in the chat (MCP Apps), for assistants that show them: charts on `get_analytics_overview`,
   `get_video_analytics`, `compare_videos` and `get_audience_breakdown`; an upload panel on `start_media_upload`; a
   storyboard on `get_scene_preview`. Every tool's answer stays the same. `compare_videos`' answer also gives each video's
@@ -42,10 +46,9 @@ not make a new version; removing or renaming a tool, or changing what an input m
 - Analytics: `describe_report_schema`, `query_report` (custom reports) and `start_report_export` (CSV or Excel).
 - Opt-in toolset `viewers`: `list_viewers`, `get_viewer_journey`, `list_viewer_answers`, `list_collections`,
   `list_collection_records` (viewer-level data, where switched on for the account).
-- Opt-in toolset `ai`, on an address of its own (`https://mcp.cinema8.com/ai`): `list_ai_tools`, `estimate_ai_cost`,
-  `generate_image`, `generate_video`, `generate_avatar_video`, `generate_speech`, `dub_video` (not available yet),
-  `enhance_media`, `save_ai_result`, `set_ask_ai`, `get_ask_ai_insights`. Every generation is priced and asks first,
-  within the connection's daily AI budget.
+- Opt-in toolset `ai`: `list_ai_tools`, `estimate_ai_cost`, `generate_image`, `generate_video`, `generate_avatar_video`,
+  `generate_speech`, `dub_video` (not available yet), `enhance_media`, `save_ai_result`, `set_ask_ai`,
+  `get_ask_ai_insights`. Every generation is priced and asks first, within the connection's daily AI budget.
 - Opt-in toolsets `experiments` (`list_ab_tests`, `get_ab_test`, `get_ab_test_results`, `create_ab_test`,
   `update_ab_test`, `start_ab_test`, `end_ab_test`, `delete_ab_test`) and `integrations` (`list_integrations`,
   `retry_integration_delivery`).

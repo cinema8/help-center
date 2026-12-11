@@ -34,6 +34,7 @@ connection, or adds a toolset that is off by default (an opt-in toolset):
 |---|---|
 | `https://mcp.cinema8.com/mcp` | The default tools: library and folders, videos, Creative Studio, analytics |
 | `https://mcp.cinema8.com/mcp?read_only=true` | The default tools that only read; nothing can be changed |
+| `https://mcp.cinema8.com/mcp?toolsets=all` | Every tool on one connection, AI generation included (all but search) |
 | `https://mcp.cinema8.com/mcp?read_only=true&toolsets=analytics` | Analytics only, read only |
 | `https://mcp.cinema8.com/mcp?toolsets=studio` | The Creative Studio tools only |
 | `https://mcp.cinema8.com/mcp?toolsets=analytics,branding,library,studio,videos` | The default tools and the player themes |
@@ -44,7 +45,7 @@ connection, or adds a toolset that is off by default (an opt-in toolset):
 | `https://mcp.cinema8.com/mcp?toolsets=experiments` | A/B tests |
 | `https://mcp.cinema8.com/mcp?toolsets=integrations` | CRM and e-mail deliveries of form answers |
 | `https://mcp.cinema8.com/mcp?toolsets=account` | Users, roles, invitations and your notifications |
-| `https://mcp.cinema8.com/ai` | AI generation that spends AI tokens (an address of its own: see below) |
+| `https://mcp.cinema8.com/mcp?toolsets=ai` | AI generation that spends AI tokens |
 | `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` | Writing your own widgets as drafts |
 | `https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` | Writing widgets and placing them on videos |
 | `https://mcp.cinema8.com/mcp?toolsets=studio-advanced` | The Scene Document, for coding agents that change many elements at once |
@@ -55,11 +56,9 @@ following long-running work. The [tool reference](/mcp-server/tools) lists each 
 
 Write the options exactly as shown: `read_only=true` first, then `toolsets=` with the names in alphabetical order. Any
 other spelling or order is refused with a message that names the right address. To combine toolsets, name every one
-you want: an address with `toolsets=` lists only the toolsets it names.
-
-AI generation has an address of its own, `https://mcp.cinema8.com/ai`: the default address never lists the AI tools.
-It lists the core and AI tools; add other toolsets to it the same way, for example
-`https://mcp.cinema8.com/ai?toolsets=studio,videos`.
+you want: an address with `toolsets=` lists only the toolsets it names. For everything on one connection, use
+`toolsets=all` (it also takes the toolsets Cinema8 adds later). An assistant with very many tools can be slower to pick
+the right one, so a narrower address is better when you know what you need.
 
 Each address is its own connection: add it to your assistant separately (for example as “Cinema8” and “Cinema8
 Analytics”), and you sign in to each separately.
@@ -100,6 +99,10 @@ Try: *“Which Cinema8 account am I connected to, and what may you do in it?”*
 
 Things to know:
 
+- **AI generation in Claude:** add it as a custom connector, as above, with `https://mcp.cinema8.com/mcp?toolsets=ai` or
+  `https://mcp.cinema8.com/mcp?toolsets=all`. When Cinema8 is listed in Claude's connector directory, the listed
+  connector has every default tool but AI generation (images, video, voice, dubbing), which Anthropic's directory does
+  not list.
 - Turn the connector on in each chat where you want Cinema8 (step 4).
 - Claude has its own approval setting for tools. Keep it on for tools that change things; Cinema8's own confirmations
   and approvals come on top of it.
