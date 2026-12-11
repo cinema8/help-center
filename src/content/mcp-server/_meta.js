@@ -1,7 +1,7 @@
 // The MCP server category (cinema8-mcp PLAN §14.1, the D-W0 benchmark's page list). Hidden for the pilot: the root
 // _meta.js and src/lib/launch.js decide whether it is listed; the order here is the one it is listed in at launch.
 const meta = {
-  '###start': { type: 'separator', title: 'Start here' },
+  '###start': { type: 'separator', title: 'Getting started' },
   connect: 'Connect an assistant',
   permissions: 'Permissions and approvals',
   using: 'Using the MCP server',
