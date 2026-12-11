@@ -4,7 +4,7 @@
 //
 // The MCP server category stays hidden for the pilot. At launch set MCP_SERVER_LISTED to true: that one line lists it
 // everywhere (root _meta.js, folderMeta.js, sitemap.js, llms.txt, page.jsx).
-export const MCP_SERVER_LISTED = false
+export const MCP_SERVER_LISTED = true
 
 export const HIDDEN_CATEGORIES = MCP_SERVER_LISTED ? [] : ['mcp-server']
 
