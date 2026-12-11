@@ -25,12 +25,14 @@ Every tool of the Cinema8 MCP Server at tool version `2027-01-04`, by toolset. W
 | [Sharing and lead capture](/mcp-server/tools/sharing) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=sharing` | 14 | intro forms, channels and playlists, sharing a video by e-mail or personal link, SCORM export |
 | [A/B tests](/mcp-server/tools/experiments) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=experiments` | 8 | A/B tests between videos |
 | [CRM deliveries](/mcp-server/tools/integrations) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=integrations` | 2 | the CRM and e-mail services that receive form answers: their state, failed deliveries and retries |
-| [AI tools](/mcp-server/tools/ai) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=ai` | 11 | AI generation (images, voice, dubbing, avatars) that spends AI tokens |
+| [AI tools](/mcp-server/tools/ai) | opt-in | `https://mcp.cinema8.com/ai` | 11 | AI generation (images, voice, dubbing, avatars) that spends AI tokens |
 | [Users and roles](/mcp-server/tools/account) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=account` | 6 | the account's users, roles and invitations; your notifications |
 | [Widget authoring](/mcp-server/tools/widget-authoring) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` | 9 | write your own widgets (Widget API v2) as drafts that a person reviews and publishes in the widget editor |
 | [Search and fetch](/mcp-server/tools/search) | opt-in | `https://mcp.cinema8.com/mcp?read_only=true&toolsets=search` | 2 | search and fetch, for ChatGPT company knowledge: read only |
 
 The default address lists 58 tools. An opt-in address lists the core tools and that toolset only. To combine toolsets, name every one you want, in alphabetical order: for example `https://mcp.cinema8.com/mcp?toolsets=analytics,branding,library,studio,videos` lists the default tools and the player themes. `read_only=true` comes first and keeps only the tools that read. Any other spelling or order is refused with a message that names the right address.
+
+AI generation has an address of its own, `https://mcp.cinema8.com/ai`: it lists the core and AI tools, and other toolsets are added to it the same way (for example `https://mcp.cinema8.com/ai?toolsets=studio,videos`). The default address never lists the AI tools.
 
 ## How to read a tool entry
 

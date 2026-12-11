@@ -44,7 +44,7 @@ connection, or adds a toolset that is off by default (an opt-in toolset):
 | `https://mcp.cinema8.com/mcp?toolsets=experiments` | A/B tests |
 | `https://mcp.cinema8.com/mcp?toolsets=integrations` | CRM and e-mail deliveries of form answers |
 | `https://mcp.cinema8.com/mcp?toolsets=account` | Users, roles, invitations and your notifications |
-| `https://mcp.cinema8.com/mcp?toolsets=ai` | AI generation that spends AI tokens |
+| `https://mcp.cinema8.com/ai` | AI generation that spends AI tokens (an address of its own: see below) |
 | `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` | Writing your own widgets as drafts |
 | `https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` | Writing widgets and placing them on videos |
 | `https://mcp.cinema8.com/mcp?toolsets=studio-advanced` | The Scene Document, for coding agents that change many elements at once |
@@ -56,6 +56,10 @@ following long-running work. The [tool reference](/mcp-server/tools) lists each 
 Write the options exactly as shown: `read_only=true` first, then `toolsets=` with the names in alphabetical order. Any
 other spelling or order is refused with a message that names the right address. To combine toolsets, name every one
 you want: an address with `toolsets=` lists only the toolsets it names.
+
+AI generation has an address of its own, `https://mcp.cinema8.com/ai`: the default address never lists the AI tools.
+It lists the core and AI tools; add other toolsets to it the same way, for example
+`https://mcp.cinema8.com/ai?toolsets=studio,videos`.
 
 Each address is its own connection: add it to your assistant separately (for example as “Cinema8” and “Cinema8
 Analytics”), and you sign in to each separately.
