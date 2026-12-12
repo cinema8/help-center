@@ -21,14 +21,14 @@ On every connection, whatever its address.
 |---|---|---|---|
 | [`get_account`](#get_account) | Who is connected and what this connection may do. | Reads | No |
 | [`search_library`](#search_library) | Finds interactive videos, uploaded media and images by words in their name or description or spoken in a video (transcript, subtitles), or videos by tag; for the first spoken matches it gives the moments. | Reads | No |
-| [`get_job`](#get_job) | The state of long-running work another tool reported (a media item processing, an analysis, an upload, an import, a translation, a report export, an AI generation). | Reads | No |
+| [`get_job`](#get_job) | The state of long-running work another tool reported (a media item processing, an analysis, an upload, an import, a translation, a report export). | Reads | No |
 | [`send_feedback`](#send_feedback) | Sends the user's note about this connection to the Cinema8 team (a tool that failed or did the wrong thing, something missing), linked to that tool's recent calls. | Changes | No |
 
 ## Account and connection [#get_account]
 
 `get_account`
 
-Who is connected and what this connection may do: the user and organisation, their role, the plan, limits and usage, AI token balance, the permissions (scopes) granted, its toolsets and where the others are (sharing, users, live, AI), whether it is read-only. Call it when unsure whether something is allowed, or when asked about plan, storage, usage or AI tokens. Reads only.
+Who is connected and what this connection may do: the user and organisation, their role, the plan, limits and usage, AI token balance, the permissions (scopes) granted, its toolsets and the addresses of the others, whether it is read-only. Call it when unsure whether something is allowed, or when asked about plan, storage, usage or AI tokens. Reads only.
 
 | | |
 |---|---|
@@ -97,7 +97,7 @@ Finds interactive videos, uploaded media and images by words in their name or de
 
 `get_job`
 
-The state of long-running work another tool reported (a media item processing, an analysis, an upload, an import, a translation, a report export, an AI generation): running, done or failed, with progress. Call again after next_poll_seconds while it runs. Never starts, restarts or speeds up anything.
+The state of long-running work another tool reported (a media item processing, an analysis, an upload, an import, a translation, a report export): running, done or failed, with progress. Call again after next_poll_seconds while it runs. Never starts, restarts or speeds up anything.
 
 | | |
 |---|---|
