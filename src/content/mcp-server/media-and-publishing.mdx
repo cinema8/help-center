@@ -11,9 +11,13 @@ og:description: "Uploads, folders, videos, sharing settings, embed codes and the
 
 # Media and publishing
 
-On the default connection an assistant manages your library and videos: it uploads and imports media, organises folders,
-makes videos from media, copies and renames them, sets who can watch them and gives you embed codes. Player themes are on
-an opt-in connection.
+An assistant manages your library and videos: it uploads and imports media, organises folders, makes videos from media,
+copies and renames them, sets who can watch them and gives you embed codes. It can also change player themes.
+
+- **Connection:** the default address. Player themes need the all-tools address, or
+  `https://mcp.cinema8.com/mcp?toolsets=branding` for themes only. See
+  [Choose the assistant's tools](/mcp-server/connection-addresses).
+- **Permissions:** Create and edit; Share outside the account to widen who can watch; Delete to delete.
 
 ## Try a prompt [#try-a-prompt]
 
@@ -24,11 +28,11 @@ an opt-in connection.
 
 ## How it works [#how-it-works]
 
-1. **Uploading** a file from your computer: the assistant gives you a one-time cinema8.com link; open it signed in and
-   drop the file there (up to the size your plan allows). Assistants that run commands on your computer can upload a
-   video or audio file directly instead. The assistant follows the processing and tells you when it is done.
+1. **Uploading** a file from your computer: the assistant gives you a one-time cinema8.com link or an upload panel, you
+   pick the file, and the assistant follows the processing and tells you when it is done. See
+   [Uploading files](#uploading-files).
 2. **Importing** from a public web address: the assistant copies the video, audio or image into your library. YouTube and
-   Vimeo links are added by reference, not downloaded.
+   Vimeo links are linked, not copied: the video stays on YouTube or Vimeo.
 3. **Videos** are made from media in your library, one video per media item, as drafts unless you ask for more.
    The assistant can rename them, change their description, tags and folder, and copy them with their interactive layer,
    chapters and subtitles.
@@ -36,8 +40,23 @@ an opt-in connection.
    the link) or PUBLIC (also listed). The assistant never sees or repeats a video's password.
 5. **Embed code**: the share link and the code that puts a video on a web page (inline player, iframe, popover thumbnail
    or link), with size, autoplay and start options, as the studio's embed panel makes it.
-6. **Player themes** (connect with `https://mcp.cinema8.com/mcp?toolsets=branding`): colours, play icon, logo and
-   background images, font. The analytics tag, web fonts and custom CSS of a theme are set in the studio.
+6. **Player themes**: colours, play icon, logo and background images, font. The analytics tag, web fonts and custom
+   CSS of a theme are set in the studio.
+
+## Uploading files [#uploading-files]
+
+A file never passes through the chat. There are three ways to add one from your computer:
+
+- **A one-time link.** The assistant gives you a cinema8.com link: open it signed in and drop the file there. Open the
+  link within 30 minutes; a started upload may take up to 12 hours. Reloading the page after the upload started ends
+  it: ask for a new link.
+- **An upload panel in the chat**, in assistants that show views. See
+  [Uploading from the chat](/mcp-server/views#upload-panel).
+- **Directly**, for a video or audio file, in coding assistants that run commands on your computer.
+
+Every way takes a video or audio file of up to 5 GB, and a video also has to fit in the storage you have left on your
+plan. An image is up to 20 MB, and goes through the link or an import, not a direct upload. Upload larger files in the
+Cinema8 studio.
 
 ## When it asks you first [#when-it-asks]
 
@@ -65,11 +84,9 @@ an opt-in connection.
 ## Things to know [#things-to-know]
 
 - Uploads, imports and translations: at most 20 an hour per connection and 60 an hour per account (a translation counts
-  once per language). An upload link must be opened within 30 minutes; a started upload may take up to 12 hours.
-  Reloading the upload page after the upload started ends it: ask for a new link.
+  once per language).
 - An import fetches only public web addresses (at most three redirects, never from https to http): a video or audio file
-  up to 5 GB and your free storage, an image up to 20 MB.
-- Images are uploaded through the cinema8.com page or imported, not uploaded directly.
+  up to 5 GB and the storage you have left on your plan, an image up to 20 MB.
 - There is no restore after a delete. A deleted subtitle track is kept 30 days and can be put back.
 - The analysis (transcript, summary, chapters) takes minutes; up to 15 minutes of video on the Free plan and 3 hours on
   paid plans.

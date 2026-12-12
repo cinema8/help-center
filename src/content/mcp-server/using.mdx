@@ -1,15 +1,15 @@
 ---
-title: "Using the Cinema8 MCP Server"
-description: "How to ask an AI assistant connected to Cinema8 for what you need: names instead of ids, periods and time zones, long-running work, uploads, other connectors, limits and feedback."
+title: "Asking your AI assistant to work in Cinema8"
+description: "How to ask an AI assistant connected to Cinema8 for what you need: example prompts, names instead of ids, periods and time zones, long-running work, uploads, other connectors, costs and feedback."
 
 og:type: website
 og:locale: en_US
 og:site_name: Cinema8 Help Center
-og:title: "Using the Cinema8 MCP Server"
+og:title: "Asking your AI assistant to work in Cinema8"
 og:description: "What to ask an AI assistant connected to Cinema8, and what to expect."
 ---
 
-# Using the MCP server
+# Asking your assistant
 
 ## What to ask for [#what-to-ask-for]
 
@@ -45,14 +45,9 @@ packages) open on a cinema8.com page with your own sign-in.
 ## Uploading files [#uploading-files]
 
 An assistant never handles a file's contents in the chat. To add a file from your computer it gives you a one-time
-cinema8.com link: open it signed in and drop the file there. Coding assistants that run commands on your computer can
-upload a video or audio file directly instead. In assistants that show views in the chat, an upload panel
-replaces the link: see [Uploading from the chat](/mcp-server/views#upload-panel). To copy a file from a public web address, give the
-address: the assistant imports it, and adds YouTube and Vimeo links by reference. See
-[Media and publishing](/mcp-server/media-and-publishing).
-
-Every way an assistant uploads takes a video or audio file of up to 5 GB, and a video also has to fit in your plan's
-free storage; an image is up to 20 MB. Upload larger files in the Cinema8 studio.
+cinema8.com link, or an upload panel in assistants that show [views in the chat](/mcp-server/views#upload-panel). To
+copy a file from a public web address, give the assistant the address. Sizes and details are in
+[Uploading files](/mcp-server/media-and-publishing#uploading-files).
 
 ## Using other connectors in the same chat [#other-connectors]
 
@@ -63,22 +58,25 @@ chat that mixes services. See [Safety and your data](/mcp-server/safety-and-data
 
 ## Limits and costs [#limits-and-costs]
 
-Reading and changing cost nothing. Only the [AI tools](/mcp-server/ai-tools) spend AI tokens, after showing you the
-price. A connection may make about 120 reads and 30 changes a minute (an account 600 and 120), and an account runs two
-analytics reports at a time (a third waits a few seconds). The full list is in [Limits](/mcp-server/limits#numbers).
+Reading and changing cost nothing. Only the [AI tools](/mcp-server/ai-tools) spend AI tokens, and every generation shows
+its price first. A connection may make about 120 reads and 30 changes a minute; the other numbers are in
+[Limits](/mcp-server/limits#numbers).
 
-## What depends on how you connected [#what-depends-on-how-you-connected]
+## Find out what a connection can do [#what-depends-on-how-you-connected]
 
-The tools an assistant has depend on the address you connected with and the permissions you granted. Ask *“What may you
-do in my Cinema8 account?”*: the answer names the permissions, the toolsets this connection has, and the address of a
-connection for each one it does not have. A connection with only the analytics permission answers analytics questions
-and finds videos by name inside them, but cannot read transcripts or the interactive layer.
+The tools an assistant has depend on the address you connected with, and what it may do with them on the permissions
+you granted. Ask *“What may you do in my Cinema8 account?”*: the answer names the permissions, the toolsets this
+connection has, and the address that has each toolset it does not have. For example, a connection with only the
+analytics permission answers analytics questions and finds videos by name, but cannot read transcripts or the
+interactive layer. To change either, see
+[Choose the assistant's tools](/mcp-server/connection-addresses#change-later).
 
 ## Prompts and skills [#prompts-and-skills]
 
 Some assistants show Cinema8's prompts as commands (in Claude Code, after typing `/`), such as `quiz_from_video` or
-`performance_report`: they start a task with a few questions. Skills teach an assistant how to do a task well. Neither
-is needed; asking in your own words works. See [Skills](/mcp-server/skills) and
+`performance_report`: they start a task with a few questions. Skills teach an assistant how to do a task well; most skills
+have a prompt that starts the same task (the skill `quiz-from-video`, the prompt `quiz_from_video`). Neither is needed;
+asking in your own words works. See [Skills](/mcp-server/skills) and
 [Prompts, resources and skills](/mcp-server/tools/prompts-and-resources).
 
 ## Sending feedback to Cinema8 [#send-feedback]

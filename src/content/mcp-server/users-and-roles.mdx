@@ -11,9 +11,14 @@ og:description: "Users, roles and invitations through your AI assistant."
 
 # Users and roles
 
-An opt-in connection, `https://mcp.cinema8.com/mcp?toolsets=account`, gives an assistant your account's users, roles and
-invitations, and your own notifications. Inviting people and changing their roles or status needs the **Manage users**
-permission, which is offered only if you may manage users yourself and your plan includes user management.
+An assistant lists your account's users, roles and invitations and your own notifications, and invites people or
+changes their roles with your approval. These tools are not in the default address.
+
+- **Connection:** the all-tools address, or `https://mcp.cinema8.com/mcp?toolsets=account` for these tools only. See
+  [Choose the assistant's tools](/mcp-server/connection-addresses).
+- **Permissions:** View your content to read; Manage users to invite people and change their roles or status. Manage
+  users is offered only if you may manage users yourself and your plan includes user management, and no preset ticks
+  it: tick it by hand.
 
 ## Try a prompt [#try-a-prompt]
 
@@ -28,7 +33,7 @@ permission, which is offered only if you may manage users yourself and your plan
    holds it, and whether you may give it. You can give only roles within your own permissions.
 2. **Inviting** people: Cinema8 sends its own invitation e-mail; the assistant never sees the invitation link.
 3. **Changing a user**: their roles, or deactivating and reactivating them. Deactivating signs them out everywhere and
-   ends their API keys and AI connections; their content stays.
+   ends their API keys and their assistants' connections; their content stays.
 
 ## When it asks you first [#when-it-asks]
 

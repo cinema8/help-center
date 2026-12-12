@@ -12,17 +12,21 @@ og:description: "Find, place and write Cinema8 widgets with your AI assistant."
 # Widgets
 
 Widgets are ready-made interactive pieces the player draws over a video: buttons, forms, polls, menus, product cards,
-lower thirds and more. An assistant on the default connection finds a widget for what you need, reads its settings and
-places it. With the opt-in widget-authoring connection it can also write a new widget of your account, as a draft that a
-person publishes.
+lower thirds and more. An assistant finds a widget for what you need, reads its settings and places it. It can also
+write a new widget of your account, as a draft that a person publishes.
+
+- **Connection:** the default address to find and place widgets. To write your own: the all-tools address, or
+  `https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` for writing and placing only. See
+  [Choose the assistant's tools](/mcp-server/connection-addresses).
+- **Permissions:** Create and edit.
 
 ## Try a prompt [#try-a-prompt]
 
 - “Add a newsletter sign-up at the end of the product video.”
 - “Put a poll with live results after the second chapter of *Team meeting*.”
 - “Which of our own widgets could show a countdown to the end of the offer?”
-- With the widget-authoring connection: “Write a widget that counts down to 31 December in our blue, #0A7CFF, and show
-  me a preview.”
+- With the widget authoring tools: “Write a widget that counts down to 31 December in our blue, #0A7CFF, and show me a
+  preview.”
 
 ## Placing a widget from the library [#placing]
 
@@ -40,9 +44,9 @@ The prompt `product_tour` and the skill [`product-tour`](/mcp-server/skills) use
 
 ## Writing your own widget [#writing]
 
-Connect with `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` (or
-`https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` to place it on videos as well), with the **Create and
-edit** permission.
+The widget authoring tools are not in the default address. Connect with the all-tools address, with
+`https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` (writing widgets and placing them on videos) or with
+`https://mcp.cinema8.com/mcp?toolsets=widget-authoring` (writing only), and tick the **Create and edit** permission.
 
 1. The assistant starts a draft: blank, from one of Cinema8's starters, or as a copy of one of your widgets or a public
    one. A draft affects no video.
@@ -80,7 +84,7 @@ The prompt `write_widget` and the skill [`widget-authoring`](/mcp-server/skills)
 - Pro widgets need a plan that includes them; the assistant says when a widget is locked for your plan.
 - Products in product widgets are chosen by you in the studio.
 - A few older widgets the new player does not draw cannot be placed.
-- With the widget-authoring connection an assistant changes only your account's own widgets; a public widget can be the
+- With the widget authoring tools an assistant changes only your account's own widgets; a public widget can be the
   starting point of a new draft of yours.
 - Publish requests: at most 5 an hour per connection and 10 a day per account; a request nobody answers expires after
   14 days.

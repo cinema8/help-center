@@ -11,19 +11,29 @@ og:description: "What an AI assistant may do in your Cinema8 account, and how to
 
 # Permissions and approvals
 
-An assistant acts as you. It sees and does only what you can in Cinema8, and only within the permissions you ticked
-when you connected it.
+An assistant acts as you. It sees and does only what you can in Cinema8, within the permissions you ticked when you
+connected it, your own role, your plan and your account's settings. Granting a permission never gives the assistant
+more than you have: if your role sees only your own videos, so does the assistant.
 
 ## The consent page [#the-consent-page]
 
-When an assistant connects, cinema8.com shows who is asking, the account it will use, what the connection can reach and
-the permissions it asks for, in three groups: **Read and edit**, **Each action asks you first** and **Personal data and
-spending**. A preset at the top ticks a set of boxes: **Read only**, **Read + analytics**, **Create and edit** (where
-the page starts) and **Everything** (named **Everything, including viewer data** where viewer data is offered). You can
-then tick or untick any box. Nothing is granted until you select **Allow**.
+When an assistant connects, cinema8.com shows the consent page: who is asking, the account it will use, the tools the
+connection has and the permissions it asks for. Nothing is granted until you select **Allow**.
 
-- An application Cinema8 does not know is marked with a warning and starts on **Read + analytics**.
-- A read-only connection offers only the permissions that read.
+A preset at the top ticks a set of boxes. You can then tick or untick any box.
+
+| Preset | Ticks |
+|---|---|
+| **Read only** | View your content |
+| **Read + analytics** | View your content, View analytics |
+| **Create and edit** (where the page starts) | View your content, View analytics, Create and edit |
+| **Everything** | Those three, Share outside the account and Delete. Also View viewer data where viewer data is switched on for your account (the preset is then named **Everything, including viewer data**), and Spend AI tokens when the connection has the AI tools |
+
+- **Read only** does not include analytics. If you only want reports, choose **Read + analytics**.
+- **Manage users** is in no preset: tick it by hand.
+- On a read-only connection, and for an application Cinema8 does not know (it is marked with a warning), the page
+  starts on **Read + analytics**. A read-only connection offers only the permissions that read.
+- A preset that would tick the same boxes as an earlier one on this connection is not shown.
 - If the connection's tools need a permission that is not ticked (sharing, managing users, spending AI tokens), the page
   says so.
 - The request expires after ten minutes; start again from your assistant.
@@ -34,50 +44,49 @@ then tick or untick any box. Nothing is granted until you select **Allow**.
 
 ## The eight permissions [#the-eight-permissions]
 
-| Permission (on the consent page) | Allows | Ticked by default |
-|---|---|---|
-| View your content (`read`) | Read media, folders, videos, the interactive layer, widgets, themes, A/B tests, CRM connections and their deliveries, and account usage | yes |
-| View analytics (`analytics`) | Analytics in totals and reports | yes |
-| Create and edit (`write`) | Create and change things inside the account: media details, draft videos, the interactive layer, subtitles, chapters, themes. New videos are drafts | yes (not for an application Cinema8 does not know) |
-| Share outside the account (`share`) | Make videos more visible, send e-mails and personal links from Cinema8, publish channels: each after your approval. Send failed form records again to your CRM or e-mail service, after asking you in the chat | no |
-| Manage users (`admin`) | Invite users, change their roles, deactivate and reactivate them: each after your approval. Offered only if you may manage users yourself | no |
-| Delete (`destructive`) | Delete media, videos, folders and data, and edits that remove viewer answers: each after your approval | no |
-| View viewer data (`viewers`) | Personal data of your viewers: names, e-mail addresses, answers and form records. It is sent to the assistant you connect. Offered only where viewer data is switched on for your account | no |
-| Spend AI tokens (`ai`) | Images, speech, video and media clean-up with AI tools, up to the daily budget you choose (100, 200, 500, 1,000 or 2,000 tokens a day; 200 unless you choose). Each generation shows its price and asks you first. Offered only on connections that list the AI tools | no |
+The consent page shows them in three groups. The last column is the name an error message uses for the permission.
 
-## What limits an assistant [#what-limits-an-assistant]
+| Permission | Allows | Ticked at the start | Name in errors |
+|---|---|---|---|
+| **Read and edit** | | | |
+| View your content | Read media, folders, videos, the interactive layer, widgets, themes, A/B tests, CRM connections and their deliveries, and account usage | yes | `read` |
+| View analytics | Analytics in totals and reports | yes | `analytics` |
+| Create and edit | Create and change things inside the account: media details, draft videos, the interactive layer, subtitles, chapters, themes. New videos are drafts | yes; no for an application Cinema8 does not know | `write` |
+| **Each action asks you first** | | | |
+| Share outside the account | Make videos more visible, send e-mails and personal links from Cinema8, publish channels: each after your approval. Send failed form records again to your CRM or e-mail service, after asking you in the chat | no | `share` |
+| Manage users | Invite users, change their roles, deactivate and reactivate them: each after your approval. Offered only if you may manage users yourself | no | `admin` |
+| Delete | Delete media, videos, folders and data, and edits that remove viewer answers: each after your approval | no | `destructive` |
+| **Personal data and spending** | | | |
+| View viewer data | Personal data of your viewers: names, e-mail addresses, answers and form records. It is sent to the assistant you connect. Offered only where viewer data is switched on for your account | no | `viewers` |
+| Spend AI tokens | Images, speech, video and media clean-up with AI tools, up to the daily budget you choose (100, 200, 500, 1,000 or 2,000 tokens a day; 200 unless you choose). Each generation shows its price and asks you first. Offered only on connections that have the AI tools | no | `ai` |
 
-What an assistant can do is the permissions you granted, limited by your own role in Cinema8, your plan and your
-account's settings. Granting a permission never gives the assistant more than you have: if your role sees only your own
-videos, so does the assistant.
+## Read-only and narrower connections [#narrow-connections]
 
-## Read-only and narrow connections [#narrow-connections]
-
-A connection address with `read_only=true` lists only tools that read, and the server refuses changes even when a tool
-is asked for by name. `toolsets=` narrows the tools to the named areas, or adds an area that is off by default. Each
-address is its own connection with its own sign-in. See
-[Connection addresses](/mcp-server/connect#connection-addresses).
+The address you connect with decides which tools the assistant has. An address with `toolsets=` has only the toolsets
+it names. An address with `read_only=true` has only the tools that read, and the server refuses changes even when a
+tool is asked for by name. See [Choose the assistant's tools](/mcp-server/connection-addresses).
 
 ## When the assistant asks you first [#when-it-asks]
 
 Whether a change asks you depends on what it does, not on the tool's name.
 
-**In the chat.** The assistant tells you what will happen and waits for your yes before it goes on, for example:
+| It just does it | It asks you in the chat | It waits for your approval on cinema8.com |
+|---|---|---|
+| Reading anything | The first change to a published video (viewers see it at once) | Deleting things |
+| Changes to drafts | Replacing subtitles or chapters viewers see | Widening who can watch a video, and every password change |
+| Narrowing who can watch a video | Putting a video back to an earlier revision | Sharing a video by e-mail or personal link |
+| | Changing a channel's address; making a player theme the account default | Publishing a channel |
+| | Starting or ending an A/B test; sending failed form records to your CRM again | Inviting users and changing their roles |
+| | Every AI generation, with its price | Deleting viewer answers or form records |
 
-- the first change to a published video (viewers see it at once); your yes covers that video for 30 minutes;
-- replacing subtitles or chapters viewers see, putting a video back to an earlier revision, changing a channel's
-  address, making a player theme the account default;
-- starting or ending an A/B test, sending failed form records to your CRM again;
-- every AI generation, with its price.
-
-A yes is valid for ten minutes; after that the assistant asks again.
+**In the chat.** The assistant tells you what will happen and waits for your yes before it goes on. It must act on
+your yes within ten minutes; after that it asks again. One exception: on a published video, your first yes covers
+further changes to that video for 30 minutes.
 
 **On cinema8.com.** Deleting things, and anything that reaches people outside your account, waits for your approval on
-a cinema8.com page: widening who can watch a video, every password change, sharing a video by e-mail or personal link,
-publishing a channel, inviting users and changing their roles, deleting viewer answers or form records. The assistant
-gives you a link and stops. On the page you see the action, what kind of action it is (for example **Cannot be undone**
-or **Leaves your account**) and when the request expires (ten minutes). Select **Approve** (for a deletion,
-**Approve and delete**) or **Decline**. The assistant cannot approve for you.
+a cinema8.com page. The assistant gives you a link and stops. On the page you see the action, what kind of action it is
+(for example **Cannot be undone** or **Leaves your account**) and when the request expires (ten minutes). Select
+**Approve** (for a deletion, **Approve and delete**) or **Decline**. The assistant cannot approve for you.
 
 ![The Cinema8 approval page for deleting one video, with the warning "Cannot be undone" and the buttons "Approve and delete" and "Decline"](/screenshot/mcp-server/approval-delete.webp)
 
@@ -129,9 +138,8 @@ months.
 
 ## Good practice [#good-practice]
 
-- Tick only what the task needs; a narrow [connection address](/mcp-server/connect#connection-addresses) helps too.
+- Tick only what the task needs; a narrow [connection address](/mcp-server/connection-addresses) helps too.
 - Leave **Delete**, **View viewer data** and **Share outside the account** off until a task needs them.
 - Keep your assistant's own tool approval on for tools that change things, and read what it proposes before you agree.
 - Never paste a password, an API key or a token into a chat.
-
-Grant only what the task needs, review changes before approving them, and check **Connected agents** from time to time.
+- Check **Connected agents** from time to time, and disconnect what you no longer use.

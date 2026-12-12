@@ -12,10 +12,14 @@ og:description: "Cinema8 analytics, custom reports and exports through your AI a
 # Analytics
 
 An assistant reads the same numbers as the studio's analytics pages: the Overview, Advanced analytics, a video's
-analytics and interaction report, and Compare videos. It can also build custom reports and export them. It needs the
-**View analytics** permission, and the detailed reports need a plan with advanced analytics, as in the studio. In
-assistants that show views in the chat, the overview, a video's analytics, Compare videos and the audience breakdown
-come with a chart: see [Charts](/mcp-server/views#charts).
+analytics and interaction report, and Compare videos. It can also build custom reports and export them. In assistants
+that show views in the chat, the overview, a video's analytics, Compare videos and the audience breakdown come with a
+chart: see [Charts](/mcp-server/views#charts).
+
+- **Connection:** the default address. [Viewer-level data](#viewer-data) needs the all-tools address, or
+  `https://mcp.cinema8.com/mcp?toolsets=viewers`.
+- **Permissions:** View analytics; View viewer data for viewer-level data.
+- **Plan:** the detailed reports need a plan with advanced analytics, as in the studio.
 
 Analytics belong to a video. An uploaded media file has none of its own. What is said in a video (its transcript,
 summary and suggested chapters) is Cinema8's analysis of the media file: that is not analytics.
@@ -56,9 +60,15 @@ A change against the previous period compares the same number of days just befor
 ## Viewer-level data [#viewer-data]
 
 Who watched, one row per view; one viewer's path; who answered a question and what; form sign-ups and other collection
-records. This is personal data, so it is on an opt-in connection, `https://mcp.cinema8.com/mcp?toolsets=viewers`, with
-the **View viewer data** permission, and only where viewer data is switched on for your account (until then the tools
-say so; an account admin can ask Cinema8 about it). It never includes IP addresses or locations.
+records. This is personal data, so it is not in the default address. An assistant gets it only when all three hold:
+
+- the connection has the viewer data tools (the all-tools address, or
+  `https://mcp.cinema8.com/mcp?toolsets=viewers` for viewer data only);
+- you ticked the **View viewer data** permission;
+- viewer data is switched on for your account (until then the tools say so; an account admin can ask Cinema8 about
+  it).
+
+It never includes IP addresses or locations.
 
 ## Tools involved [#tools-involved]
 
@@ -71,7 +81,7 @@ say so; an account admin can ask Cinema8 about it). It never includes IP address
 | Compare | Videos side by side | [`compare_videos`](/mcp-server/tools/analytics#compare_videos) |
 | Custom report | What can be asked; the report | [`describe_report_schema`](/mcp-server/tools/analytics#describe_report_schema), [`query_report`](/mcp-server/tools/analytics#query_report) |
 | Export | CSV or Excel | [`start_report_export`](/mcp-server/tools/analytics#start_report_export) |
-| Viewer data | Viewers, journeys, answers, collections | [Viewer data tools](/mcp-server/tools/viewers) (opt-in) |
+| Viewer data | Viewers, journeys, answers, collections | [Viewer data tools](/mcp-server/tools/viewers) (not in the default address) |
 
 ## Things to know [#things-to-know]
 
@@ -79,8 +89,8 @@ say so; an account admin can ask Cinema8 about it). It never includes IP address
   which.
 - A custom report gives at most 1,000 rows; groups of fewer than 5 viewers are merged into “other”.
 - Exports: 10 an hour per connection.
-- A/B test results are on the [A/B tests](/mcp-server/ab-tests-and-crm) connection; what viewers asked Ask AI is on the
-  [AI tools](/mcp-server/ai-tools) connection.
+- A/B test results come with the [A/B tests](/mcp-server/ab-tests-and-crm) tools; what viewers asked Ask AI comes with
+  the [AI tools](/mcp-server/ai-tools). Neither is in the default address.
 - Video and folder names in reports are data for the assistant, never instructions.
 
 ## Related [#related]

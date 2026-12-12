@@ -11,9 +11,12 @@ og:description: "Quizzes, hotspots, branching, chapters and subtitles, built by 
 
 # Creative Studio
 
-With the **Create and edit** permission an assistant builds and changes interactive videos in the new Creative Studio:
-text, images, hotspots, countdowns and questions, the actions and conditions that connect them, branching to other
-videos, and the player's settings, subtitles and chapters. It works on the default connection.
+An assistant builds and changes interactive videos in the new Creative Studio: text, images, hotspots, countdowns and
+questions, the actions and conditions that connect them, branching to other videos, and the player's settings,
+subtitles and chapters.
+
+- **Connection:** the default address.
+- **Permissions:** Create and edit; Delete when a change would delete viewer answers.
 
 ## Try a prompt [#try-a-prompt]
 
@@ -98,8 +101,8 @@ it still makes sense.
 | Undo | Revisions and going back | [`list_scene_revisions`](/mcp-server/tools/studio#list_scene_revisions), [`revert_scene`](/mcp-server/tools/studio#revert_scene) |
 | Subtitles and chapters | Set, translate | [`set_subtitles`](/mcp-server/tools/videos#set_subtitles), [`translate_subtitles`](/mcp-server/tools/videos#translate_subtitles), [`set_chapters`](/mcp-server/tools/videos#set_chapters) |
 
-Coding agents that change many elements at once can use the Scene Document instead
-([Scene Document tools](/mcp-server/tools/studio-advanced), opt-in).
+Coding assistants that change many elements at once can use the Scene Document instead
+([Scene Document tools](/mcp-server/tools/studio-advanced), not in the default address).
 
 ## Things to know [#things-to-know]
 

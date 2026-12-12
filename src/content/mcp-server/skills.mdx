@@ -10,7 +10,7 @@ og:description: "Skills that teach an AI assistant to work well with Cinema8."
 ---
 
 {/* Facts: cinema8-mcp PLAN §6.14.5, decisions 22–25; the skills' metadata in cinema8-mcp skills/<name>/SKILL.md (P7b,
-    agent C's worktree, 2026-12-10). Check the connection column against skills/index.json after the merge. The ZIPs,
+    agent C's worktree, 2026-12-10). Check the connections named under the table against skills/index.json after the merge. The ZIPs,
     SKILL.md files and the discovery index are served by the MCP service itself from the skills of its release
     (cinema8-mcp src/server/agent-skills.ts, P7d, 2026-12-11): nothing is copied here, so a new skill version reaches
     these links with the service's deploy. */}
@@ -23,29 +23,37 @@ questions. Skills are optional: everything works without them.
 
 ## Available skills [#available-skills]
 
-| Skill | What it does | Connection it needs | Download |
-|---|---|---|---|
-| `quiz-from-video` | A short quiz from what the video says: questions at the end of its sections, feedback that names the right answer, a jump back to rewatch, a check at the end | the default address | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/quiz-from-video.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/quiz-from-video/SKILL.md) |
-| `chapters-and-subtitles` | A chapter menu, subtitles and subtitle translations, from the video's own analysis or your text | the default address | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/chapters-and-subtitles.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/chapters-and-subtitles/SKILL.md) |
-| `product-tour` | A clickable product video: a hotspot or info card on each product or feature while it is shown, and a call to action at the end | the default address | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/product-tour.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/product-tour/SKILL.md) |
-| `branching-scenario` | Choice points that continue in other videos or moments, with a map first and no dead ends | the default address | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/branching-scenario.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/branching-scenario/SKILL.md) |
-| `lead-capture` | An intro form before the video plays, or a form widget during or at the end, and where the answers go | `https://mcp.cinema8.com/mcp?toolsets=sharing,studio` | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/lead-capture.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/lead-capture/SKILL.md) |
-| `reading-cinema8-analytics` | Answers about views, watch time, engagement, drop-off, answers and audiences, performance reports, custom reports and exports | the default address, or `https://mcp.cinema8.com/mcp?read_only=true&toolsets=analytics` | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/reading-cinema8-analytics.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/reading-cinema8-analytics/SKILL.md) |
-| `interactive-video-design` | Whether and how to make a video interactive: which goal calls for a question, hotspot, branch, chapters or form; how often; phones and accessibility; how to measure it. It plans and reviews; the other skills build | the default address | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/interactive-video-design.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/interactive-video-design/SKILL.md) |
-| `widget-authoring` | Writes a new widget as a draft that is checked and previewed; a person publishes it in the widget editor | `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` (with `studio` to place it too) | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/widget-authoring.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/widget-authoring/SKILL.md) |
+| Skill | What it does | Download |
+|---|---|---|
+| `quiz-from-video` | A short quiz from what the video says: questions at the end of its sections, feedback that names the right answer, a jump back to rewatch, a check at the end | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/quiz-from-video.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/quiz-from-video/SKILL.md) |
+| `chapters-and-subtitles` | A chapter menu, subtitles and subtitle translations, from the video's own analysis or your text | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/chapters-and-subtitles.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/chapters-and-subtitles/SKILL.md) |
+| `product-tour` | A clickable product video: a hotspot or info card on each product or feature while it is shown, and a call to action at the end | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/product-tour.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/product-tour/SKILL.md) |
+| `branching-scenario` | Choice points that continue in other videos or moments, with a map first and no dead ends | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/branching-scenario.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/branching-scenario/SKILL.md) |
+| `lead-capture` | An intro form before the video plays, or a form widget during or at the end, and where the answers go | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/lead-capture.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/lead-capture/SKILL.md) |
+| `reading-cinema8-analytics` | Answers about views, watch time, engagement, drop-off, answers and audiences, performance reports, custom reports and exports | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/reading-cinema8-analytics.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/reading-cinema8-analytics/SKILL.md) |
+| `interactive-video-design` | Whether and how to make a video interactive: which goal calls for a question, hotspot, branch, chapters or form; how often; phones and accessibility; how to measure it. It plans and reviews; the other skills build | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/interactive-video-design.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/interactive-video-design/SKILL.md) |
+| `widget-authoring` | Writes a new widget as a draft that is checked and previewed; a person publishes it in the widget editor | [ZIP](https://mcp.cinema8.com/.well-known/agent-skills/widget-authoring.zip) · [SKILL.md](https://mcp.cinema8.com/.well-known/agent-skills/widget-authoring/SKILL.md) |
 
-The skills that change things need the **Create and edit** permission. Each skill names the connection it needs. See
-[Connection addresses](/mcp-server/connect#connection-addresses).
+Six of the eight work with the default address. Two need tools that are not in it:
+
+- `lead-capture`: the all-tools address, or `https://mcp.cinema8.com/mcp?toolsets=sharing,studio`.
+- `widget-authoring`: the all-tools address, or `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` (with `studio`
+  to place the widget too).
+
+`reading-cinema8-analytics` also works on `https://mcp.cinema8.com/mcp?read_only=true&toolsets=analytics`. The skills
+that change things need the **Create and edit** permission. See
+[Choose the assistant's tools](/mcp-server/connection-addresses).
 
 The skills are under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0): you may copy and adapt
 them. The licence covers the skills' files only, not the Cinema8 name or logo; the MCP server itself is used under your
 Cinema8 account's terms.
 
-## You may already have them [#skills-over-mcp]
+## Skills that arrive by themselves [#skills-over-mcp]
 
-Some assistants can receive skills from the MCP server itself, so there is nothing to install: they get the skills that
-fit the connection (a skill that changes things is never offered on a read-only connection) and their updates. Cinema8
-offers this where it has been switched on for the server.
+Some assistants can receive skills from the MCP server itself: they get the skills that fit the connection (a skill
+that changes things is never offered on a read-only connection) and their updates. It works only where Cinema8 has
+switched it on for the server and your assistant supports it, so check: ask your assistant *“Which Cinema8 skills do
+you have?”* If it names them, there is nothing to install. If not, install the ones you want as described below.
 
 On Claude Team and Enterprise plans, skills from MCP servers arrive only after an Owner switches on **Skills over MCP**
 for the organization.
@@ -78,7 +86,7 @@ A downloaded copy does not update itself. When the [changelog](/mcp-server/chang
 download the ZIP again and replace the old copy: the links above always give the current version. Skills received from
 the MCP server update themselves.
 
-## For tools that install skills from a website [#skills-discovery]
+## For developers: the skills list for installers [#skills-discovery]
 
 The same skills are listed at `https://mcp.cinema8.com/.well-known/agent-skills/index.json`, in the Agent Skills
 discovery format: each skill's name, description, address and a SHA-256 digest of its file. A tool that installs skills
@@ -87,5 +95,6 @@ from a site's address reads this list, checks each file against its digest and c
 ## If a skill mentions a tool you do not have [#missing-tool]
 
 Your copy may be older than the server's tools, or the connection's address lacks the toolset the skill needs. Download
-the skill again, or connect with the address the skill names. To see what a connection has, ask *“What may you do in my
+the skill again, or connect with an address that has the toolset: see
+[Change it later](/mcp-server/connection-addresses#change-later). To see what a connection has, ask *“What may you do in my
 Cinema8 account?”*

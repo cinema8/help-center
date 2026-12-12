@@ -11,9 +11,15 @@ og:description: "A/B tests and CRM deliveries through your AI assistant."
 
 # A/B tests and CRM deliveries
 
-Two opt-in connections: `https://mcp.cinema8.com/mcp?toolsets=experiments` for A/B tests and
-`https://mcp.cinema8.com/mcp?toolsets=integrations` for the CRM and e-mail services that receive form answers. Both on
-one connection: `https://mcp.cinema8.com/mcp?toolsets=experiments,integrations`.
+An assistant creates, starts and ends A/B tests and reads their results, and checks the form answers sent to your CRM
+or e-mail service. These tools are not in the default address.
+
+- **Connection:** the all-tools address. For these tools only: `https://mcp.cinema8.com/mcp?toolsets=experiments`
+  (A/B tests), `https://mcp.cinema8.com/mcp?toolsets=integrations` (CRM deliveries) or
+  `https://mcp.cinema8.com/mcp?toolsets=experiments,integrations` (both). See
+  [Choose the assistant's tools](/mcp-server/connection-addresses).
+- **Permissions:** Create and edit for A/B tests, View analytics for their results, Delete to delete a test that has
+  started; Share outside the account to send failed records again.
 
 ## Try a prompt [#try-a-prompt]
 
@@ -55,8 +61,8 @@ themselves are connected in the studio.
 ## Things to know [#things-to-know]
 
 - A video used by an A/B test that has not ended (drafts included) cannot be deleted.
-- To compare two videos over all their views, not only the test link's, use Compare videos on the
-  [Analytics](/mcp-server/analytics) connection.
+- To compare two videos over all their views, not only the test link's, use Compare videos: see
+  [Analytics](/mcp-server/analytics).
 - Cinema8 sends form answers to these four services. For anything else, use webhooks.
 
 ## Related [#related]

@@ -19,6 +19,8 @@ export function toMarkdown(source, title) {
   md = md.replace(/^import\s.+$/gm, '')
   md = md.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
   md = mcpServerLinks(md)
+  // interactive components with no text of their own (the address builder: its page has the same addresses in tables)
+  md = md.replace(/^<McpAddressBuilder\s*\/>[ \t]*$/gm, '')
   md = md.replace(/^(#{1,6} .*?)[ \t]*\[#[\w-]+\][ \t]*$/gm, '$1')
   md = md.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim()
   if (!/^# /m.test(md) && title) md = `# ${title}\n\n${md}`
