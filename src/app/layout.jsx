@@ -183,6 +183,9 @@ export default async function RootLayout({ children }) {
           navbar={navbar}
           footer={footer}
           pageMap={withoutHiddenCategories(await getPageMap())}
+          // only the category of the open page is expanded (Nextra's default, level 2, opened every category: one long
+          // list of ~185 pages); autoCollapse closes a category again when the reader moves to another one
+          sidebar={{ defaultMenuCollapseLevel: 1, autoCollapse: true, toggleButton: true }}
           search={null}
           docsRepositoryBase="https://github.com/cinema8/help-center/blob/main"
 					editLink={null}

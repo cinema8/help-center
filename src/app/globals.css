@@ -19,3 +19,25 @@ html {
   mask-size: cover;
   mask-type: luminance
 }
+/* Sidebar (2026-12-12): wider than Nextra's 16rem, so page titles wrap less (in one category, 16 of 29 titles wrapped
+   at 16rem, 5 at 22rem); 22rem on wide screens, 18rem below 1536px so a laptop keeps room for the article. `x:w-64` is
+   the expanded state; the collapsed one (x:w-20) is left alone. */
+@media (min-width: 768px) {
+  .nextra-sidebar.x\:w-64 {
+    width: 18rem;
+  }
+}
+@media (min-width: 1536px) {
+  .nextra-sidebar.x\:w-64 {
+    width: 22rem;
+  }
+}
+/* The page may use more of a wide screen than Nextra's 90rem (the article keeps its own reading width). */
+/* html:root outranks Nextra's own :root rule, which comes later in the bundle */
+html:root {
+  --nextra-content-width: 100rem;
+}
+.nextra-sidebar li > a,
+.nextra-sidebar li > button {
+  line-height: 1.35;
+}
