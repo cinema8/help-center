@@ -63,11 +63,6 @@ the right one, so a narrower address is better when you know what you need.
 Each address is its own connection: add it to your assistant separately (for example as “Cinema8” and “Cinema8
 Analytics”), and you sign in to each separately.
 
-{/* OWNER: Claude's install links (claude.ai/customize/connectors?modal=add-custom-connector&connectorName=…&connectorUrl=…,
-    documented on claude.com/docs/connectors/building/directory-vs-custom) are not offered yet: not tested, and whether a
-    connectorUrl with a query keeps the canonical order is open (D-W0 §8 question 1). Test once per address on the test
-    host, then add an "Add to Claude" link per row. */}
-
 ## Choose your assistant [#choose-your-assistant]
 
 - [Claude](#claude): claude.ai and the Claude apps
@@ -83,6 +78,21 @@ for themselves.
 
 {/* Vendor facts: support.claude.com/en/articles/11175166, read 2026-12-08 and 2026-12-09 (P0b NOTES); on the Ultra
     plan the connectors were under Plugins in the sidebar (P0b, 2026-12-09). */}
+
+{/* Claude's install links (claude.com/docs/connectors/building/directory-vs-custom, read 2026-12-12): they open the
+    "Add custom connector" dialog with the name and the percent-encoded address filled in, signed out first asks to sign
+    in, nothing is added until the user confirms; Owners use the same parameters on /admin-settings/connectors. A query
+    in connectorUrl is not mentioned there; tried on the test host on 2026-12-12: the dialog showed
+    https://mcp.cinema8.site/mcp?toolsets=all and ?read_only=true&toolsets=analytics,branding unchanged. */}
+
+The quickest way: [add Cinema8 to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Cinema8&connectorUrl=https%3A%2F%2Fmcp.cinema8.com%2Fmcp)
+or, with every tool and AI generation, [add Cinema8 with all tools](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Cinema8%20all%20tools&connectorUrl=https%3A%2F%2Fmcp.cinema8.com%2Fmcp%3Ftoolsets%3Dall).
+The link opens Claude's **Add custom connector** dialog with the name and address filled in: check them, select
+**Add**, and continue at step 3. On Team and Enterprise plans an Owner uses the organization's links instead:
+[add Cinema8 for the organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Cinema8&connectorUrl=https%3A%2F%2Fmcp.cinema8.com%2Fmcp)
+or [with all tools](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Cinema8%20all%20tools&connectorUrl=https%3A%2F%2Fmcp.cinema8.com%2Fmcp%3Ftoolsets%3Dall).
+
+To add it by hand:
 
 1. In Claude, open **Plugins** in the sidebar (on some plans **Customize → Connectors**), then select **Add** and
    **Add custom connector**. On Team and Enterprise plans an Owner adds it under **Organization settings → Connectors →
@@ -100,7 +110,7 @@ Try: *“Which Cinema8 account am I connected to, and what may you do in it?”*
 Things to know:
 
 - **AI generation in Claude:** add it as a custom connector, as above, with `https://mcp.cinema8.com/mcp?toolsets=ai` or
-  `https://mcp.cinema8.com/mcp?toolsets=all`. When Cinema8 is listed in Claude's connector directory, the listed
+  `https://mcp.cinema8.com/mcp?toolsets=all` (the “all tools” link above). When Cinema8 is listed in Claude's connector directory, the listed
   connector has every default tool but AI generation (images, video, voice, dubbing), which Anthropic's directory does
   not list.
 - Turn the connector on in each chat where you want Cinema8 (step 4).
