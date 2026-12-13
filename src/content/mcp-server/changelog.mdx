@@ -22,6 +22,10 @@ not make a new version; removing or renaming a tool, or changing what an input m
 
 **Added, before launch (same version: additive)**
 
+- Viewer data tools: `get_viewer_history` (what one or more people watched, answered and clicked across your account,
+  and when they watch) and `get_viewer_completion` (who completed which videos, as a table). See
+  [Reports on people](/mcp-server/analytics#people).
+
 - `toolsets=all`: every toolset on one connection (`https://mcp.cinema8.com/mcp?toolsets=all`), AI generation
   included; only `search` stays a connection of its own. `https://mcp.cinema8.com/mcp/claude` is the address Claude's
   connector directory will use once Cinema8 is listed there: the default tools, and never AI generation (with

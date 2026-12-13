@@ -20,7 +20,7 @@ Every tool of the Cinema8 MCP Server at tool version `2027-01-04`, by toolset. W
 | [Creative Studio](/mcp-server/tools/studio) | default | `https://mcp.cinema8.com/mcp` | 20 | building and changing interactive videos in the new Creative Studio; widgets from the library |
 | [Analytics](/mcp-server/tools/analytics) | default | `https://mcp.cinema8.com/mcp` | 9 | views, watch time, engagement, retention, interactions, custom reports and exports |
 | [Scene Document (advanced)](/mcp-server/tools/studio-advanced) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=studio-advanced` | 2 | the raw Scene Document, for batch edits by coding agents |
-| [Viewer data](/mcp-server/tools/viewers) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=viewers` | 5 | who watched: viewers, their journeys and answers, form sign-ups |
+| [Viewer data](/mcp-server/tools/viewers) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=viewers` | 7 | who watched: viewers, their journeys and answers, form sign-ups; a person's viewing history, who completed which videos |
 | [Player themes](/mcp-server/tools/branding) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=branding` | 5 | player themes: colours, logo, fonts |
 | [Sharing and lead capture](/mcp-server/tools/sharing) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=sharing` | 14 | intro forms, channels and playlists, sharing a video by e-mail or personal link, SCORM export |
 | [A/B tests](/mcp-server/tools/experiments) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=experiments` | 8 | A/B tests between videos |
@@ -30,7 +30,7 @@ Every tool of the Cinema8 MCP Server at tool version `2027-01-04`, by toolset. W
 | [Widget authoring](/mcp-server/tools/widget-authoring) | opt-in | `https://mcp.cinema8.com/mcp?toolsets=widget-authoring` | 9 | write your own widgets (Widget API v2) as drafts that a person reviews and publishes in the widget editor |
 | [Search and fetch](/mcp-server/tools/search) | opt-in | `https://mcp.cinema8.com/mcp?read_only=true&toolsets=search` | 2 | search and fetch, for ChatGPT company knowledge: read only |
 
-The default address lists 58 tools. An address with `toolsets=` lists only the toolsets it names, and the core tools; `toolsets=all` lists every toolset (120 tools), except `search`, which is a connection of its own. Which address to use, an address builder and how to change a connection later: [Choose the assistant's tools](/mcp-server/connection-addresses).
+The default address lists 58 tools. An address with `toolsets=` lists only the toolsets it names, and the core tools; `toolsets=all` lists every toolset (122 tools), except `search`, which is a connection of its own. Which address to use, an address builder and how to change a connection later: [Choose the assistant's tools](/mcp-server/connection-addresses).
 
 Once Cinema8 is listed in Claude's connector directory, the listed connector has the default tools; AI generation is never on it, because Anthropic's directory does not list generative media. For AI generation in Claude, add `https://mcp.cinema8.com/mcp?toolsets=ai` or `https://mcp.cinema8.com/mcp?toolsets=all` as a custom connector.
 

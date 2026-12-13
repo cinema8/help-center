@@ -7,9 +7,9 @@ description: "The Viewer data tools of the Cinema8 MCP Server: what each does, t
 
 # Viewer data tools
 
-Who watched: viewers, their journeys and answers, form sign-ups.
+Who watched: viewers, their journeys and answers, form sign-ups; a person's viewing history, who completed which videos.
 
-Opt-in: on a connection with the address `https://mcp.cinema8.com/mcp?toolsets=viewers`, which lists 9 tools (these and the core tools).
+Opt-in: on a connection with the address `https://mcp.cinema8.com/mcp?toolsets=viewers`, which lists 11 tools (these and the core tools).
 
 Viewer-level data reaches an assistant only when it is switched on for your account; until then these tools answer `unsupported` and aggregate analytics still work. An account admin can ask Cinema8 about it. The connection also needs the View viewer data permission.
 
@@ -18,7 +18,7 @@ Guide: [Analytics](/mcp-server/analytics).
 | | |
 |---|---|
 | Permissions | `viewers` (View viewer data) |
-| Tools | 5 (5 that only read) |
+| Tools | 7 (7 that only read) |
 | Tool version | `2027-01-04` |
 
 | Tool | What it does | Kind | Asks you |
@@ -28,6 +28,8 @@ Guide: [Analytics](/mcp-server/analytics).
 | [`list_viewer_answers`](#list_viewer_answers) | Who answered one question and what (correct or not), or who clicked one element. | Reads | No |
 | [`list_collections`](#list_collections) | The account's data collections (form sign-ups, votes, comments widgets save). | Reads | No |
 | [`list_collection_records`](#list_collection_records) | Records of one collection, newest first, or one video's intro-form answers. | Reads | No |
+| [`get_viewer_history`](#get_viewer_history) | What one or more people (by e-mail, username, reference or viewer key) watched across the account. | Reads | No |
+| [`get_viewer_completion`](#get_viewer_completion) | Whether each of up to 50 people (e-mail, username, reference or viewer key) completed each of up to 50 videos. | Reads | No |
 
 ## Who watched a video [#list_viewers]
 
@@ -227,6 +229,87 @@ Records of one collection, newest first, or one video's intro-form answers. Pers
 | `total` | number | On the first page only. |
 | `next_cursor` | string |  |
 | `as_of` | string | The server's date and time (UTC) when this answered: use it for "last week", "yesterday"… |
+| `untrusted` | boolean |  |
+| `definitions` | object |  |
+| `notes` | array |  |
+
+## People's viewing history [#get_viewer_history]
+
+`get_viewer_history`
+
+What one or more people (by e-mail, username, reference or viewer key) watched across the account: per video views, completion and last watched, newest first; optionally their answers (right or wrong, a score), clicks and forms, and the weekdays and hours they watch. Says when a person is not found (anonymous viewers cannot be). For a people × videos completion table use get_viewer_completion.
+
+| | |
+|---|---|
+| Kind | Reads: changes nothing |
+| Permission | `viewers` (View viewer data) |
+| Asks you | No |
+| On read-only connections | Listed |
+| Since | `2027-01-04` |
+
+**Inputs**
+
+| Name | Type | Meaning |
+|---|---|---|
+| `viewers` | array | E-mails, usernames or references (exact, any case), or viewer keys from list_viewers; at most 50. |
+| `from` | string, optional | YYYY-MM-DD; left out: the last 30 days. At most 366 days. |
+| `to` | string, optional |  |
+| `timezone` | string, optional | IANA zone for the dates and the habits (the viewer's own zone is not recorded). (default `"UTC"`) |
+| `video_ids` | array, optional | Only these videos. |
+| `include` | array, optional | videos (with completion), answers (with a score), interactions (clicks, forms), habits (weekday and hour). (default `["videos"]`) |
+| `limit` | integer, optional | Rows per person per section, newest first (5: the last 5 videos). (default `20`) |
+| `sort` | string, optional |  (one of `input`, `watch_time`, `last_seen`; default `"input"`) |
+| `completed_at` | integer, optional | Completion percent that counts as completed. (default `90`) |
+
+**Result**
+
+| Field | Type | Meaning |
+|---|---|---|
+| `range` | object |  |
+| `completed_at` | number |  |
+| `people` | array |  |
+| `limited_to` | number, optional | Rows per person per section, lowered so the sections fit. |
+| `truncated` | boolean |  |
+| `export_id` | string | start_report_export takes it: one row per person and video as a file. |
+| `untrusted` | boolean |  |
+| `definitions` | object |  |
+| `notes` | array |  |
+
+## Who completed which videos [#get_viewer_completion]
+
+`get_viewer_completion`
+
+Whether each of up to 50 people (e-mail, username, reference or viewer key) completed each of up to 50 videos: a table of completion percent per person and video (not started, started, completed) with totals, for training and compliance follow-up. For what one person did in detail use get_viewer_history.
+
+| | |
+|---|---|
+| Kind | Reads: changes nothing |
+| Permission | `viewers` (View viewer data) |
+| Asks you | No |
+| On read-only connections | Listed |
+| Since | `2027-01-04` |
+
+**Inputs**
+
+| Name | Type | Meaning |
+|---|---|---|
+| `viewers` | array | E-mails, usernames or references (exact, any case), or viewer keys from list_viewers; at most 50. |
+| `video_ids` | array | The videos (list_videos; a folder: list_videos with folder_id). |
+| `from` | string, optional | YYYY-MM-DD; left out: the last 365 days. At most 366 days. |
+| `to` | string, optional |  |
+| `timezone` | string, optional |  (default `"UTC"`) |
+| `completed_at` | integer, optional | Completion percent that counts as completed. (default `90`) |
+
+**Result**
+
+| Field | Type | Meaning |
+|---|---|---|
+| `range` | object |  |
+| `completed_at` | number |  |
+| `videos` | array |  |
+| `rows` | array |  |
+| `truncated` | boolean |  |
+| `export_id` | string | start_report_export takes it: this table as a file. |
 | `untrusted` | boolean |  |
 | `definitions` | object |  |
 | `notes` | array |  |

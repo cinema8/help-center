@@ -60,7 +60,8 @@ A change against the previous period compares the same number of days just befor
 ## Viewer-level data [#viewer-data]
 
 Who watched, one row per view; one viewer's path; who answered a question and what; form sign-ups and other collection
-records. This is personal data, so it is not in the default address. An assistant gets it only when all three hold:
+records; and [reports on people](#people) across your account. This is personal data, so it is not in the default
+address. An assistant gets it only when all three hold:
 
 - the connection has the viewer data tools (the all-tools address, or
   `https://mcp.cinema8.com/mcp?toolsets=viewers` for viewer data only);
@@ -69,6 +70,29 @@ records. This is personal data, so it is not in the default address. An assistan
   it).
 
 It never includes IP addresses or locations.
+
+## Reports on people [#people]
+
+The studio's reports are per video. Through the assistant you can also ask about people, by e-mail address, username or
+reference, across all your videos:
+
+- “What are the last 5 trainings user1@example.com watched?”, “Show me their viewing in the last month.”
+- “Of these 20 people, who watched the most, and who watched nothing?” (up to 50 people at a time)
+- “Have these people completed these videos?” A table of people and videos: not started, started (how much), completed.
+  A video counts as completed when at least 90 % of it was watched, over all of the person's views (you can ask for
+  another threshold, from 50 % to 100 %).
+- “On which days and at what times does she watch?” In the time zone you name: Cinema8 does not record a viewer's own
+  time zone, so say which one you mean.
+- “What did he answer, and was it right?” Each answer with the question and the video, and a score.
+- “What did she click, and did she fill in the form?” Clicks, forms in the video and the intro form.
+
+**Who can be found.** A person can be found when they signed in to watch, filled in an intro form, came from a SCORM
+package or your own site with a reference, or used a personal link. Viewers who watched anonymously cannot be tied to
+an e-mail; the assistant says when it finds nobody, and when someone was found but did not watch in the period. A
+viewer who signed in is counted under that account, whatever an intro form says.
+
+Periods are up to 12 months. For a long list, the assistant can make the same table as a CSV or Excel
+[export](#how-it-works).
 
 ## Tools involved [#tools-involved]
 
@@ -82,11 +106,12 @@ It never includes IP addresses or locations.
 | Custom report | What can be asked; the report | [`describe_report_schema`](/mcp-server/tools/analytics#describe_report_schema), [`query_report`](/mcp-server/tools/analytics#query_report) |
 | Export | CSV or Excel | [`start_report_export`](/mcp-server/tools/analytics#start_report_export) |
 | Viewer data | Viewers, journeys, answers, collections | [Viewer data tools](/mcp-server/tools/viewers) (not in the default address) |
+| People | One or more people's history; who completed which videos | [`get_viewer_history`](/mcp-server/tools/viewers#get_viewer_history), [`get_viewer_completion`](/mcp-server/tools/viewers#get_viewer_completion) (viewer data tools) |
 
 ## Things to know [#things-to-know]
 
-- One question covers at most 180 days. Days are counted in the time zone you name, otherwise in UTC; every answer says
-  which.
+- One question covers at most 180 days (reports on people: 12 months). Days are counted in the time zone you name,
+  otherwise in UTC; every answer says which.
 - A custom report gives at most 1,000 rows; groups of fewer than 5 viewers are merged into “other”.
 - Exports: 10 an hour per connection.
 - A/B test results come with the [A/B tests](/mcp-server/ab-tests-and-crm) tools; what viewers asked Ask AI comes with
