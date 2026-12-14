@@ -22,6 +22,13 @@ not make a new version; removing or renaming a tool, or changing what an input m
 
 **Added, before launch (same version: additive)**
 
+- Choose the tools when you connect: on the default address, the consent page has a **Tools** section where you tick
+  the toolsets you want besides the default ones; **View viewer data** and **Spend AI tokens** bring their tools too. To
+  change them, connect again; the new connection replaces the old one of the same assistant. `get_account` says, for
+  each toolset a connection lacks, the box to tick (`enable`, `label`; its `url` stays). A call to a Cinema8 tool the
+  connection does not have answers `not_on_connection` with how to add it. Addresses that name toolsets work as before.
+  See [Choose the assistant's tools](/mcp-server/connection-addresses).
+
 - Viewer data tools: `get_viewer_history` (what one or more people watched, answered and clicked across your account,
   and when they watch) and `get_viewer_completion` (who completed which videos, as a table). See
   [Reports on people](/mcp-server/analytics#people).

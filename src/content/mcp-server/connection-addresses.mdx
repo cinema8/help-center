@@ -1,18 +1,19 @@
 ---
 title: "Choose the tools an AI assistant has in Cinema8"
-description: "The Cinema8 MCP Server's connection addresses: the default address, the read-only address and the all-tools address, why the default does not have every tool, an address builder, and how to change a connection later."
+description: "Choose the tools an AI assistant has in Cinema8 when you connect it: the default tools, the boxes under More tools, why the default does not have every tool, how to change them later, and the addresses that fix the tools."
 
 og:type: website
 og:locale: en_US
 og:site_name: Cinema8 Help Center
 og:title: "Choose the assistant's tools"
-og:description: "Pick the Cinema8 MCP connection address for what you want your assistant to do."
+og:description: "Tick the Cinema8 tools your AI assistant should have when you connect it."
 ---
 
 import McpAddressBuilder from '@components/mdx/McpAddressBuilder'
 
-{/* The one page that explains connection addresses (toolsets and read_only). Other pages link here instead of
-    restating the rules. Facts: cinema8-mcp src/server/shapes.ts (canonical form), src/tools/toolsets.ts (default and
+{/* The one page that explains which tools a connection has: since P7e (cinema8-mcp DESIGN-P7e, 2026-12-13) they are
+    ticked on the consent page for the default address; an address that names toolsets fixes them. Other pages link here
+    instead of restating the rules. Facts: cinema8-mcp src/server/shapes.ts (canonical form), src/tools/toolsets.ts (default and
     opt-in sets), PLAN §4.3 and §5.4 (why the default is a subset: the context budget, 58 tools / 22,307 tokens after
     P7b; toolsets=all 120 tools / 39,754 tokens, p7d/NOTES.md), web lib/mcpScopes.ts (the consent presets), help review
     2026-12-12 (p7d/help-review/REVIEW-fable.md). The builder reads its numbers from the generated tool reference
@@ -22,66 +23,105 @@ import McpAddressBuilder from '@components/mdx/McpAddressBuilder'
 
 # Choose the assistant's tools
 
-Most people need only one address: `https://mcp.cinema8.com/mcp`. Read on when you want more tools, fewer tools, or a
-connection that cannot change anything.
+Most people need only one address: `https://mcp.cinema8.com/mcp`. You choose the tools when you connect it, on the
+same cinema8.com page where you tick the permissions.
 
-## The address and the permissions [#address-and-permissions]
+## The tools and the permissions [#address-and-permissions]
 
 Two things decide what your assistant can do in Cinema8:
 
-| | Decided by | You choose it | To change it |
-|---|---|---|---|
-| Which tools it **has** | The address you add | In your assistant | Add a connection with another address |
-| What it **may do** with them | The permissions you tick | On cinema8.com, when you connect | Connect again and tick differently |
-
-Both apply, and your own Cinema8 role and plan limit both. For example, a connection that has the AI tools but whose
-**Spend AI tokens** box was left unticked lists them, and they refuse to generate. The consent page on cinema8.com
-tells you when the address needs a permission that is not ticked. See
-[Permissions and approvals](/mcp-server/permissions).
-
-## Which address to use [#which-address]
-
-Cinema8's tools come in groups called toolsets, one for each area of Cinema8. Start with one of these three addresses:
-
-| You want the assistant to | Connection | Address |
+| | You choose it | To change it |
 |---|---|---|
-| Find videos, build interactive videos, upload media, read analytics (most people) | Default | `https://mcp.cinema8.com/mcp` |
-| Look and report only; nothing can be changed | Read only | `https://mcp.cinema8.com/mcp?read_only=true` |
-| Do everything: also sharing and lead capture, A/B tests, player themes, users, viewer data and AI generation | All tools | `https://mcp.cinema8.com/mcp?toolsets=all` |
+| Which tools it **has** | Under **Tools** on the consent page, when you connect | Connect again and tick differently |
+| What it **may do** with them | Under **What … may do** on the same page | Connect again and tick differently |
 
-Not sure? Start with the default address. You can [change it later](#change-later).
+Both apply, and your own Cinema8 role and plan limit both. For example, a connection with **Sharing and lead capture**
+ticked has the sharing tools, but sending a video to someone outside the account also needs **Share outside the
+account**. Each box says which permission its tools need. See [Permissions and approvals](/mcp-server/permissions).
 
-Two things to know before you pick another address:
+## Choose the tools when you connect [#choose-when-connecting]
 
-- **An address with `toolsets=` has only the toolsets it names**, and the core tools. It does not add to the default:
-  `?toolsets=ai` is AI generation and nothing else, and such a connection cannot build or change a video. For the
-  default tools and more, use the all-tools address.
-- **There are two ways to keep an assistant from changing anything.** When you connect, choose a preset that only reads
-  (**Read only**, or **Read + analytics** if you also want reports). Or connect with a read-only address, where the
-  tools that change things are not even listed. Either is enough; the address is the stricter one. If you want reports
-  and nothing else, **Read + analytics** on the default address is the simplest; the strictest is
-  `https://mcp.cinema8.com/mcp?read_only=true&toolsets=analytics`.
+The consent page on cinema8.com shows a **Tools** section:
 
-## Why the default address does not have every tool [#why]
+- **Included:** the media library, videos, Creative Studio and analytics: 58 tools, enough for most work.
+- **More tools:** tick what else you want.
+
+| Box | Tools | What the assistant gets |
+|---|---|---|
+| Sharing and lead capture | 14 | Intro forms, channels and playlists, sharing by e-mail or personal link, SCORM export |
+| Player themes | 5 | Colours, logo and fonts of the player |
+| A/B tests | 8 | A/B tests between two videos |
+| CRM deliveries | 2 | The CRM and e-mail services that receive form answers |
+| Users and roles | 6 | Users, roles and invitations; your notifications |
+| Widget authoring | 9 | Writing your own widgets as drafts |
+| Scene Document | 2 | Batch edits of the interactive layer, for coding assistants |
+
+Two permissions bring tools of their own when you tick them: **View viewer data** adds the 7 viewer tools (who
+watched, their answers and form sign-ups) and **Spend AI tokens** adds the 11 AI tools (images, short video clips,
+avatar videos, speech and media clean-up), with a daily budget.
+
+The **Everything** button at the top ticks every box and permission except **Spend AI tokens**: spending AI tokens is
+always your own tick. Choose the button first, then change single boxes; the buttons reset the boxes.
+
+In Claude's connector directory, once Cinema8 is listed there, the page offers no AI generation and no widget
+authoring. For those in Claude, add `https://mcp.cinema8.com/mcp` as a custom connector instead.
+
+## Why the default does not have every tool [#why]
 
 An assistant reads the description of every tool it has, with every message you send. The more tools it has, the more
-of the conversation they take up, and the more often it picks the wrong one. The default address keeps to the 58 tools
-most people use; everything together is 120.
+of the conversation they take up, and the more often it picks the wrong one. The default keeps to the 58 tools most
+people use; everything together is 122.
 
-The toolsets left out of the default include the ones that spend AI tokens, show your viewers' personal data, reach
-people outside your account or change who works in it. You add them when you need them.
+The boxes that are not ticked at first include the ones that show your viewers' personal data, reach people outside
+your account, change who works in it or spend AI tokens. Tick them when you need them.
 
-The all-tools address also gets the toolsets Cinema8 adds later. Use it when you want everything on one connection and
-accept that the assistant may pick a tool a little less reliably.
+## Change the tools later [#change-later]
 
-## Build an address [#build-an-address]
+1. Ask your assistant *“What may you do in my Cinema8 account?”* The answer names the tools this connection has and,
+   for the ones it does not have, the box to tick.
+2. Connect again:
+   - **Claude:** **Settings → Connectors → Cinema8 → Disconnect**, then **Connect**.
+   - **ChatGPT:** **Settings → Plugins → Cinema8**, open your account's menu and choose **Reconnect**. Then select
+     **Refresh tools**: ChatGPT keeps its list of the app's tools until you refresh it.
+   - **Other assistants:** remove the Cinema8 connection or server and add it again.
+3. On the consent page, tick the tools and permissions you want. The new connection replaces the old one of the same
+   assistant.
+4. Start a new chat.
+
+Other changes:
+
+- **Grant a permission you left unticked:** connect again and tick it.
+- **Take access away:** in the studio, **My account → Connected agents → Disconnect**. The assistant stops working
+  within a minute.
+- **Change the daily AI budget:** in **Connected agents**, without connecting again.
+
+## Addresses that fix the tools [#addresses]
+
+An address can also name its tools. Then the consent page shows them and offers no **More tools**. This is useful for a
+connection that must stay narrow, for a coding assistant, or where you cannot tick boxes:
+
+| You want | Address |
+|---|---|
+| Look and report only; nothing can be changed (the boxes still add tools, but only the ones that read) | `https://mcp.cinema8.com/mcp?read_only=true` |
+| Reports only, nothing else | `https://mcp.cinema8.com/mcp?read_only=true&toolsets=analytics` |
+| Every tool on one connection, without ticking | `https://mcp.cinema8.com/mcp?toolsets=all` |
+
+Two things to know about an address with `toolsets=`:
+
+- **It has only the toolsets it names**, and the core tools. It does not add to the default: `?toolsets=ai` is AI
+  generation and nothing else, and such a connection cannot build or change a video.
+- **There are two ways to keep an assistant from changing anything.** When you connect, choose a preset that only reads
+  (**Read only**, or **Read + analytics** if you also want reports). Or connect with a read-only address, where the
+  tools that change things are not even listed. Either is enough; the address is the stricter one.
+
+### Build an address [#build-an-address]
 
 Tick the toolsets you want: the builder writes the address, counts the tools, and adds it to Claude in one click. For
 other assistants, copy the address and follow the steps in [Connect an assistant](/mcp-server/connect).
 
 <McpAddressBuilder />
 
-## Every toolset and its address [#areas]
+### Every toolset and its address [#areas]
 
 Put the end of the address after `https://mcp.cinema8.com/mcp`.
 
@@ -118,28 +158,6 @@ of every toolset; it marks the toolsets that are not in the default address as o
 One address stands alone: `https://mcp.cinema8.com/mcp?read_only=true&toolsets=search`, for
 [ChatGPT company knowledge](/mcp-server/connect#chatgpt-company-knowledge). It is never part of another address, the
 all-tools address included.
-
-## Change it later [#change-later]
-
-To give an assistant more tools, or fewer:
-
-1. Ask your assistant *“What may you do in my Cinema8 account?”* The answer names the toolsets this connection has
-   and, for each one it does not have, the address that has it.
-2. Add a second connection with the new address, under a name of its own (for example “Cinema8 all tools”). Or remove
-   the connection in your assistant and add it again with the new address. Claude's Free plan allows one custom
-   connector, so there you replace it.
-3. Sign in on cinema8.com and tick the permissions. Each connection has its own.
-4. Start a new chat. In ChatGPT, also open **Settings → Plugins**, choose the Cinema8 plugin and select
-   **Refresh tools**.
-
-You can keep both connections. If the new one covers the old one, you may remove the old one to keep things tidy.
-
-Other changes:
-
-- **Grant a permission you left unticked:** connect again and tick it.
-- **Take access away:** in the studio, **My account → Connected agents → Disconnect**. The assistant stops working
-  within a minute.
-- **Change the daily AI budget:** in **Connected agents**, without connecting again.
 
 ## How an address is written [#how-it-is-written]
 

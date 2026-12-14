@@ -45,8 +45,8 @@ Cinema8 calls it a connection and lists it under **My account → Connected agen
 ## Claude [#claude]
 
 Tested end to end in December 2026. Custom connectors work on every Claude plan. The Free plan allows a single custom
-connector, so choose between the default and the [all-tools address](/mcp-server/connection-addresses#which-address)
-before you add it. On Team and Enterprise plans an Owner adds the connector for the organization once, and each member
+connector; you choose its tools on the consent page when you connect it
+([Choose the assistant's tools](/mcp-server/connection-addresses#choose-when-connecting)). On Team and Enterprise plans an Owner adds the connector for the organization once, and each member
 then connects it for themselves.
 
 {/* Vendor facts: support.claude.com/en/articles/11175166, read 2026-12-08 and 2026-12-09 (P0b NOTES); on the Ultra
@@ -84,9 +84,11 @@ Other ways to do step 1:
 
 Things to know:
 
-- **AI generation in Claude:** add `https://mcp.cinema8.com/mcp?toolsets=ai` or the all-tools address as a custom
-  connector, as above. Cinema8 is not in Claude's connector directory yet; when it is listed, that connector will have
-  the default tools and never AI generation, which Anthropic's directory does not list.
+- **AI generation in Claude:** add `https://mcp.cinema8.com/mcp` as a custom connector, as above, and tick
+  **Spend AI tokens** when you connect. Cinema8 is not in Claude's connector directory yet; when it is listed, that
+  connector will offer the other tools on its consent page but never AI generation, which Anthropic's directory does
+  not list, nor widget authoring.
+- **To change the tools later:** **Settings → Connectors → Cinema8 → Disconnect**, then **Connect**, and tick again.
 - Turn the connector on in each chat where you want Cinema8 (step 3).
 - The Claude desktop and mobile apps use the connectors you add here. Claude Desktop's `claude_desktop_config.json`
   file is for programs that run on your computer, not for Cinema8.

@@ -15,8 +15,9 @@ Widgets are ready-made interactive pieces the player draws over a video: buttons
 lower thirds and more. An assistant finds a widget for what you need, reads its settings and places it. It can also
 write a new widget of your account, as a draft that a person publishes.
 
-- **Connection:** the default address to find and place widgets. To write your own: the all-tools address, or
-  `https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` for writing and placing only. See
+- **Connection:** the default address to find and place widgets. To write your own, tick **Widget authoring** under
+  **More tools** when you connect, or use `https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` for writing
+  and placing only. See
   [Choose the assistant's tools](/mcp-server/connection-addresses).
 - **Permissions:** Create and edit.
 
@@ -44,9 +45,11 @@ The prompt `product_tour` and the skill [`product-tour`](/mcp-server/skills) use
 
 ## Writing your own widget [#writing]
 
-The widget authoring tools are not in the default address. Connect with the all-tools address, with
-`https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring` (writing widgets and placing them on videos) or with
-`https://mcp.cinema8.com/mcp?toolsets=widget-authoring` (writing only), and tick the **Create and edit** permission.
+The widget authoring tools are not included by default. When you connect, tick **Widget authoring** under **More
+tools** and the **Create and edit** permission. (Or connect with
+`https://mcp.cinema8.com/mcp?toolsets=studio,widget-authoring`, writing widgets and placing them on videos, or with
+`https://mcp.cinema8.com/mcp?toolsets=widget-authoring`, writing only.) Widget authoring is not offered on Claude's
+directory connector.
 
 1. The assistant starts a draft: blank, from one of Cinema8's starters, or as a copy of one of your widgets or a public
    one. A draft affects no video.

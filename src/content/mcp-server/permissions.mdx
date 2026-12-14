@@ -17,17 +17,20 @@ more than you have: if your role sees only your own videos, so does the assistan
 
 ## The consent page [#the-consent-page]
 
-When an assistant connects, cinema8.com shows the consent page: who is asking, the account it will use, the tools the
-connection has and the permissions it asks for. Nothing is granted until you select **Allow**.
+When an assistant connects, cinema8.com shows the consent page: who is asking, the account it will use, the
+permissions it asks for and, on the default address, the tools you can add under **Tools**
+([Choose the assistant's tools](/mcp-server/connection-addresses#choose-when-connecting)). Nothing is granted until you
+select **Allow**.
 
-A preset at the top ticks a set of boxes. You can then tick or untick any box.
+A preset at the top ticks a set of boxes. You can then tick or untick any box; choose the preset first, because it
+resets the boxes.
 
 | Preset | Ticks |
 |---|---|
 | **Read only** | View your content |
 | **Read + analytics** | View your content, View analytics |
 | **Create and edit** (where the page starts) | View your content, View analytics, Create and edit |
-| **Everything** | Those three, Share outside the account and Delete. Also View viewer data where viewer data is switched on for your account (the preset is then named **Everything, including viewer data**), and Spend AI tokens when the connection has the AI tools |
+| **Everything** | Those three, Share outside the account and Delete. Also View viewer data where viewer data is switched on for your account (the preset is then named **Everything, including viewer data**). On the default address, every box under **More tools**, but not Spend AI tokens: tick that yourself. On an address that names the AI tools, Spend AI tokens too |
 
 - **Read only** does not include analytics. If you only want reports, choose **Read + analytics**.
 - **Manage users** is in no preset: tick it by hand.
@@ -35,7 +38,7 @@ A preset at the top ticks a set of boxes. You can then tick or untick any box.
   starts on **Read + analytics**. A read-only connection offers only the permissions that read.
 - A preset that would tick the same boxes as an earlier one on this connection is not shown.
 - If the connection's tools need a permission that is not ticked (sharing, managing users, spending AI tokens), the page
-  says so.
+  says so. Each box under **More tools** names the permission its tools need to change things.
 - The request expires after ten minutes; start again from your assistant.
 
 {/* SCREENSHOT: the consent page with the presets (local or test host), taken after the Read text no longer names live
@@ -62,9 +65,10 @@ The consent page shows them in three groups. The last column is the name an erro
 
 ## Read-only and narrower connections [#narrow-connections]
 
-The address you connect with decides which tools the assistant has. An address with `toolsets=` has only the toolsets
-it names. An address with `read_only=true` has only the tools that read, and the server refuses changes even when a
-tool is asked for by name. See [Choose the assistant's tools](/mcp-server/connection-addresses).
+The boxes under **Tools** on the consent page decide which tools the assistant has; on the default address, **View
+viewer data** and **Spend AI tokens** also bring their tools. An address with `toolsets=` has only the toolsets it
+names, and the page offers no other tools. An address with `read_only=true` has only the tools that read, and the
+server refuses changes even when a tool is asked for by name. See [Choose the assistant's tools](/mcp-server/connection-addresses).
 
 ## When the assistant asks you first [#when-it-asks]
 
