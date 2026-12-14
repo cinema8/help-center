@@ -6,7 +6,7 @@ const meta = {
   "studio": "Creative Studio",
   "analytics": "Analytics",
   '###opt-in': { type: 'separator', title: 'Opt-in toolsets' },
-  "studio-advanced": "Scene Document (advanced)",
+  "studio-advanced": "Advanced Creative Studio",
   "viewers": "Viewer data",
   "branding": "Player themes",
   "sharing": "Sharing and lead capture",
