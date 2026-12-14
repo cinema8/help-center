@@ -121,12 +121,14 @@ The state of long-running work another tool reported (a media item processing, a
 |---|---|---|
 | `job_id` | string |  |
 | `kind` | string |  (one of `media_processing`, `video_analysis`, `media_upload`, `media_import`, `subtitle_translation`, `report_export`, `ai_generation`, `ask_ai_analysis`) |
+| `label` | string, optional | An AI generation: what it makes, in words. |
 | `status` | string |  (one of `running`, `done`, `failed`) |
 | `progress` | object, optional |  |
 | `result` | object, optional |  |
 | `cost` | object, optional | AI tokens: charged once it ends. |
 | `error` | object, optional |  |
 | `next_poll_seconds` | number | When to look again; null when the job has finished. |
+| `notes` | array, optional |  |
 
 ## Send feedback to Cinema8 [#send_feedback]
 
