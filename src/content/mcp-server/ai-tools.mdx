@@ -1,6 +1,6 @@
 ---
 title: "AI tools through the Cinema8 MCP Server"
-description: "How an AI assistant connected to Cinema8 generates images, speech, video clips and avatar videos, cleans up media and switches Ask AI on, priced first and within a daily AI budget."
+description: "How an AI assistant connected to Cinema8 makes narrated animated videos, generates images, speech, video clips and avatar videos, cleans up media and switches Ask AI on, priced first and within a daily AI budget."
 
 og:type: website
 og:locale: en_US
@@ -27,6 +27,7 @@ starts a second.
 
 ## Try a prompt [#try-a-prompt]
 
+- “Make a three-minute training video for new staff on strong passwords and why to use a password manager.”
 - “What would a 30-second English voice-over of this script cost? Use a calm female voice.”
 - “Generate three header images for the *Spring offer* video, in our brand colours.”
 - “Clean up the speech in *Interview raw.mp4*.”
@@ -42,10 +43,29 @@ starts a second.
    If the save fails (for example the library is full), it can save the result again; a generation's files are kept 7
    days.
 
-**What it can make**: images (1 to 4 from a text prompt, optionally guided by library images), short video clips (up to
-10 seconds) or an animated library image, a talking-presenter video from a portrait and a voice, speech from text, and
+**What it can make**: narrated, captioned animated videos about a topic (below), images (1 to 4 from a text prompt,
+optionally guided by library images), short video clips (up to 10 seconds) or an animated library image, a talking-presenter video from a portrait and a voice, speech from text, and
 clean-up of a library item into a new one (speech clean-up, vocal removal, face blur, image upscale, smart reframe,
 background). **Dubbing is not available yet.**
+
+## Animated videos [#animated-videos]
+
+Ask for a video about something, such as a lesson, a training, a how-to, an explainer, a promo, a product intro or a news
+piece, and the assistant makes an animated video with narration, captions and music: horizontal (2 to 20 minutes) or
+vertical (15 seconds to 2 minutes), in English, Turkish, German, French, Spanish, Italian, Portuguese, Dutch or
+Indonesian. It works in two paid steps, each priced and asked first:
+
+1. **The plan**: the scenes and what is said in each (about 30 tokens for 2 to 5 minutes). The assistant shows it to
+   you. You can change it: in words (about 7 tokens), or by editing the narration, removing or reordering scenes
+   yourself (free).
+2. **The video**: about 1 token a second of video (voice, music and the render; about 220 for 3.5 minutes). It takes
+   about as long as the video and is saved to your library as *title (v1)*.
+
+After watching, you can ask for a change, which makes a new version (about 120 to 140 tokens for a 3.5-minute video:
+the music is made again for the whole video). The assistant does not read files: for a video from your documents, paste
+their text or ask the assistant to read them first. Films are kept 30 days for changes; the saved videos stay in your
+library. A short clip (a few seconds of footage) is **generate_video**, and a person reading your text on camera is the
+talking presenter.
 
 **Ask AI** lets viewers chat with a video and get answers that cite its moments. Switching it on is priced and asks you
 first: each video's analysis is charged. After that, every question a viewer asks is billed to the account's AI tokens,
@@ -66,6 +86,7 @@ questions viewers ask Ask AI. AI tokens themselves are bought by a person in the
 | Action | What it does | Tool |
 |---|---|---|
 | Find and price | What can be generated; what it would cost | [`list_ai_tools`](/mcp-server/tools/ai#list_ai_tools), [`estimate_ai_cost`](/mcp-server/tools/ai#estimate_ai_cost) |
+| Animated video | Plan, change the plan, make the video, change it after watching; read a film | [`plan_animated_video`](/mcp-server/tools/ai#plan_animated_video), [`render_animated_video`](/mcp-server/tools/ai#render_animated_video), [`get_animated_video`](/mcp-server/tools/ai#get_animated_video) |
 | Generate | Images, video clips, avatar videos, speech | [`generate_image`](/mcp-server/tools/ai#generate_image), [`generate_video`](/mcp-server/tools/ai#generate_video), [`generate_avatar_video`](/mcp-server/tools/ai#generate_avatar_video), [`generate_speech`](/mcp-server/tools/ai#generate_speech) |
 | Clean up | A library item into a new one | [`enhance_media`](/mcp-server/tools/ai#enhance_media) |
 | Save | A result again, or a copy in another folder | [`save_ai_result`](/mcp-server/tools/ai#save_ai_result) |

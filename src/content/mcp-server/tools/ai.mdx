@@ -7,9 +7,9 @@ description: "The AI tools of the Cinema8 MCP Server: what each does, the permis
 
 # AI tools
 
-AI generation (images, speech, short video clips, avatar videos, media clean-up) that spends AI tokens.
+AI generation (images, speech, short video clips, narrated animated videos, avatar videos, media clean-up) that spends AI tokens.
 
-Opt-in: when you connect with the default address, tick **Spend AI tokens** on the consent page (not offered on Claude's directory connector); or connect with the address `https://mcp.cinema8.com/mcp?toolsets=ai`, which lists 15 tools (these and the core tools).
+Opt-in: when you connect with the default address, tick **Spend AI tokens** on the consent page (not offered on Claude's directory connector); or connect with the address `https://mcp.cinema8.com/mcp?toolsets=ai`, which lists 18 tools (these and the core tools).
 
 Every generation is priced first and asks you in the chat; spending stays within the daily AI budget you chose for the connection and the account's AI tokens. **Dubbing is not available yet**: `dub_video` is listed but cannot be used until Cinema8 switches it on. See [AI tools](/mcp-server/ai-tools).
 
@@ -18,7 +18,7 @@ Guide: [AI tools](/mcp-server/ai-tools).
 | | |
 |---|---|
 | Permissions | `read` (View your content), `analytics` (View analytics), `write` (Create and edit), `ai` (Spend AI tokens); for some tools, in some cases, also `viewers` (View viewer data) |
-| Tools | 11 (3 that only read) |
+| Tools | 14 (4 that only read) |
 | Tool version | `2027-01-04` |
 
 | Tool | What it does | Kind | Asks you |
@@ -27,13 +27,16 @@ Guide: [AI tools](/mcp-server/ai-tools).
 | [`estimate_ai_cost`](#estimate_ai_cost) | What planned AI generations would cost, without starting anything. | Reads | No |
 | [`generate_image`](#generate_image) | Generates 1–4 images from a text prompt, optionally guided by library images, and saves them to the image library. | Changes | In the chat |
 | [`generate_video`](#generate_video) | A short video clip (at most 10 s) from a text prompt, or an animated library image (image_id), saved to the media library as a new video. | Changes | In the chat |
-| [`generate_avatar_video`](#generate_avatar_video) | A talking-presenter video from a portrait image and a voice (an audio item, e.g. from generate_speech), saved to the media library. | Changes | In the chat |
+| [`generate_avatar_video`](#generate_avatar_video) | A talking-presenter video from a portrait image and a voice (an audio item, e.g. | Changes | In the chat |
 | [`generate_speech`](#generate_speech) | Speech audio from text in a chosen voice, saved to the media library as an audio item. | Changes | In the chat |
 | [`dub_video`](#dub_video) | Dubs a video's speech into another language with AI voices, saved as a new video in the media library (the original stays). | Changes | In the chat |
 | [`enhance_media`](#enhance_media) | AI clean-up of a library item into a new item (the original stays). | Changes | In the chat |
 | [`save_ai_result`](#save_ai_result) | Saves a finished AI generation (a generate, dub or enhance job) to the library when its own save failed (for example the library was full), or files a copy in another folder. | Changes | No |
 | [`set_ask_ai`](#set_ask_ai) | Switches Ask AI (viewers chat with the video and get answers that cite its moments) on or off for up to 20 videos. | Changes | In the chat |
 | [`get_ask_ai_insights`](#get_ask_ai_insights) | What viewers asked a video's Ask AI in a period. | Reads | No |
+| [`plan_animated_video`](#plan_animated_video) | A narrated, captioned animated video about a topic, minutes long (vertical. | Changes | In the chat |
+| [`render_animated_video`](#render_animated_video) | Makes the video of an animated video's plan (film_id from plan_animated_video or get_animated_video). | Changes | In the chat |
+| [`get_animated_video`](#get_animated_video) | The account's animated videos (films kept 30 days), or one film. | Reads | No |
 
 ## AI tools and their prices [#list_ai_tools]
 
@@ -53,7 +56,7 @@ The AI generation tools this account can use, what each needs and how it is pric
 
 | Name | Type | Meaning |
 |---|---|---|
-| `kind` | string, optional | Left out: a summary of all. (one of `image`, `video`, `avatar`, `speech`, `dubbing`, `enhance`, `ask_ai`) |
+| `kind` | string, optional | Left out: a summary of all. (one of `image`, `video`, `avatar`, `speech`, `dubbing`, `enhance`, `ask_ai`, `animated_video`) |
 | `language` | string, optional | ISO 639-1: voices for this language. |
 
 **Result**
@@ -65,6 +68,7 @@ The AI generation tools this account can use, what each needs and how it is pric
 | `voices` | array, optional |  |
 | `dubbing_languages` | array, optional |  |
 | `operations` | array, optional |  |
+| `animated_video` | object, optional |  |
 | `balance` | number | The account's AI tokens; null: AI not set up for the account yet. |
 | `daily_budget` | object | This connection's AI tokens a day (UTC). |
 | `notes` | array |  |
@@ -148,7 +152,7 @@ Generates 1–4 images from a text prompt, optionally guided by library images, 
 
 `generate_video`
 
-A short video clip (at most 10 s) from a text prompt, or an animated library image (image_id), saved to the media library as a new video. Priced per second by model and resolution. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
+A short video clip (at most 10 s) from a text prompt, or an animated library image (image_id), saved to the media library as a new video: a shot, a scene, an image brought to life. For a whole narrated video about a topic (minutes long), use plan_animated_video. Priced per second by model and resolution. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
 
 | | |
 |---|---|
@@ -180,7 +184,7 @@ The same as [`generate_image`](#generate_image).
 
 `generate_avatar_video`
 
-A talking-presenter video from a portrait image and a voice (an audio item, e.g. from generate_speech), saved to the media library. Takes 10–30 minutes; a refused portrait costs only its 2-token check. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
+A talking-presenter video from a portrait image and a voice (an audio item, e.g. from generate_speech), saved to the media library: a person reading a given text on camera. Takes 10–30 minutes; a refused portrait costs only its 2-token check. For a narrated animated video about a topic, use plan_animated_video. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
 
 | | |
 |---|---|
@@ -406,4 +410,103 @@ What viewers asked a video's Ask AI in a period: conversations, questions, their
 | `questions_list` | array, optional |  |
 | `untrusted` | boolean, optional |  |
 | `truncated` | boolean, optional |  |
+| `notes` | array |  |
+
+## Plan an animated video [#plan_animated_video]
+
+`plan_animated_video`
+
+A narrated, captioned animated video about a topic, minutes long (vertical: up to 2 min): a lesson, training, how-to, explainer, promo, product intro or news. The usual answer to "make a video about …". This call writes the plan (about 30 tokens); render_animated_video makes the video after the user has seen it. With film_id it changes a plan: instruction (about 7 tokens) or own edits (free, started at once). Takes no files: put what the user's documents say into request. Spends AI tokens: without confirm_token a call only quotes; the second, with confirm_token, starts and bills one job (get_job).
+
+| | |
+|---|---|
+| Kind | Changes your account |
+| Permission | `ai` (Spend AI tokens) |
+| Asks you | In the chat, each time |
+| On read-only connections | Not listed |
+| Since | `2027-01-04` |
+
+**Inputs**
+
+| Name | Type | Meaning |
+|---|---|---|
+| `film_id` | string, optional | Change this film's plan; left out: a new film. |
+| `request` | string, optional | New film: what it says. |
+| `language` | string, optional | New film, required: the user's language. (one of `en`, `tr`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `id`) |
+| `use` | string, optional |  (one of `lesson`, `promo`, `product`, `media`) |
+| `format` | string, optional |  (one of `landscape`, `portrait`) |
+| `length` | string, optional | landscape: micro 2–5 min (default) … long 15–20; portrait: 15 s … 2 min. (one of `micro`, `short`, `medium`, `long`) |
+| `voice` | string, optional | female (default), male, or a kind=speech voice id. |
+| `music` | boolean, optional |  |
+| `captions` | boolean, optional |  |
+| `ai_pictures` | boolean, optional | New AI pictures, 13 tokens each in the video. |
+| `theme` | string, optional | A look of list_ai_tools kind=animated_video. |
+| `accent_color` | string, optional |  |
+| `image_ids` | array, optional | Library pictures. |
+| `instruction` | string, optional | With film_id: the change in words. |
+| `narration` | array, optional | 5–70 words a scene. |
+| `remove` | array, optional |  |
+| `order` | array, optional | Every kept scene once. |
+| `pictures` | array, optional | Briefs, 8–300 characters. |
+| `confirm_token` | string, optional | From `confirmation_required`, once you agreed. |
+
+**Result**
+
+The same as [`generate_image`](#generate_image).
+
+## Make an animated video [#render_animated_video]
+
+`render_animated_video`
+
+Makes the video of an animated video's plan (film_id from plan_animated_video or get_animated_video): voiced, captioned, with music, saved to the media library as "&lt;title&gt; (v1)"; about 1 token a second of video, taking about as long as the video. With change (and at, the second it is about) it changes the latest version after watching: a new version. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
+
+| | |
+|---|---|
+| Kind | Changes your account |
+| Permission | `ai` (Spend AI tokens) |
+| Asks you | In the chat, each time |
+| On read-only connections | Not listed |
+| Since | `2027-01-04` |
+
+**Inputs**
+
+| Name | Type | Meaning |
+|---|---|---|
+| `film_id` | string |  |
+| `change` | string, optional | A change after watching the latest version, in words. |
+| `at` | number, optional | With change: the second of the latest version it is about. |
+| `folder_id` | integer, optional | Left out: "AI generations". |
+| `name` | string, optional |  |
+| `confirm_token` | string, optional | From `confirmation_required`, once you agreed. |
+
+**Result**
+
+The same as [`generate_image`](#generate_image).
+
+## Read an animated video [#get_animated_video]
+
+`get_animated_video`
+
+The account's animated videos (films kept 30 days), or one film: its request, settings, plan (each scene's narration), its versions and the library items they were saved as, a step running on it, and the next steps' prices. Spends nothing.
+
+| | |
+|---|---|
+| Kind | Reads: changes nothing |
+| Permission | `read` (View your content) |
+| Asks you | No |
+| On read-only connections | Listed |
+| Since | `2027-01-04` |
+
+**Inputs**
+
+| Name | Type | Meaning |
+|---|---|---|
+| `film_id` | string, optional | Left out: the films. |
+
+**Result**
+
+| Field | Type | Meaning |
+|---|---|---|
+| `films` | array, optional | Without film_id: the account's films, newest first. |
+| `film` | object, optional |  |
 | `notes` | array |  |
