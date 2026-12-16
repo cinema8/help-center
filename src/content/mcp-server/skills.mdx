@@ -50,17 +50,21 @@ Cinema8 account's terms.
 
 ## Skills that arrive by themselves [#skills-over-mcp]
 
-Some assistants can receive skills from the MCP server itself: they get the skills that fit the connection (a skill
-that changes things is never offered on a read-only connection) and their updates. It works only where Cinema8 has
-switched it on for the server and your assistant supports it, so check: ask your assistant *“Which Cinema8 skills do
-you have?”* If it names them, there is nothing to install. If not, install the ones you want as described below.
+The Cinema8 MCP server gives its skills to the assistants that take skills from MCP servers: they get the skills that
+fit the connection (a skill that changes things is never offered on a read-only connection) and their updates, with
+nothing to install. Claude Code does (tried in December 2026, version 2.1.346); Claude (claude.ai and the apps) and
+VS Code list skills from MCP servers too, as a beta. To check yours, ask *“Which Cinema8 skills do you have?”* If it
+names them, there is nothing to install. If not, install the ones you want as described below.
 
 On Claude Team and Enterprise plans, skills from MCP servers arrive only after an Owner switches on **Skills over MCP**
-for the organization.
+for the organization (**Organization settings › Connectors**); the organization's Skills setting must be on too.
 
-{/* OWNER: skills over MCP (SEP-2640) is behind cinema8-mcp's skills.serve switch, off in production until the duplicate
-    check in Claude Code and VS Code (decision 23). Name the assistants that received them in a test here, with the date,
-    once that check is done; until then this section says "where it has been switched on". */}
+Connect Cinema8 once in each assistant: two connections to the same server (for example a claude.ai connector that
+Claude Code also loads, and a server added in Claude Code itself) list every skill twice.
+
+{/* Tried 2026-12-16 (C8-518, cinema8-mcp c8-518/NOTES.md): Claude Code 2.1.346–2.1.348 listed the server's skills by
+    the connection's shape (six on /mcp/claude without Sharing); the plugin carries no skills since then (the owner's
+    decision), so a plugin user sees each skill once. VS Code with Copilot not tried. */}
 
 ## Install a skill [#install-a-skill]
 
@@ -76,9 +80,9 @@ install.
   documents.
 
 {/* OWNER: not yet tried with Cinema8's ZIPs in each assistant (the menu names are the vendors' and change); try the
-    claude.ai upload and Claude Code's folder before launch and name the exact menus then. A plugin that installs the
-    skills and the connection together waits for the public mirror and its licence (decision 22): add it here when it
-    exists. */}
+    claude.ai upload and Claude Code's folder before launch and name the exact menus then. The plugin (the connection
+    only: the skills come from the server, C8-518) waits for the public mirror and its licence (decision 22): add it
+    here when it exists. */}
 
 ## Keeping skills up to date [#updating-skills]
 
