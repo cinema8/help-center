@@ -21,7 +21,7 @@ Guide: [Media and publishing](/mcp-server/media-and-publishing).
 
 | Tool | What it does | Kind | Asks you |
 |---|---|---|---|
-| [`list_videos`](#list_videos) | Lists the account's videos (interactive projects), newest change first, optionally by folder, words in the name or description, or visibility (DRAFT, UNLISTED, PRIVATE, PUBLIC), with ids, links and basic facts; get_video gives one in detail. | Reads | No |
+| [`list_videos`](#list_videos) | Lists the account's videos (interactive videos; the studio also calls them projects), newest change first, optionally by folder, words in the name or description, or visibility (DRAFT, UNLISTED, PRIVATE, PUBLIC), with ids, links and basic facts; get_video gives one in detail. | Reads | No |
 | [`get_video`](#get_video) | One video in detail: name, description, visibility and who can watch (never the password), its media and whether it is processed and analysed, playback switches, controls, theme, chapters, subtitle languages, and links to the studio, the new Creative Studio and the watch page. | Reads | No |
 | [`get_embed_code`](#get_embed_code) | A video's share link and embed code as the studio makes them, and who it plays for (not a draft; a private video needs its password, never returned, an allowed site or a personal link). | Reads | No |
 | [`get_video_analysis`](#get_video_analysis) | Cinema8's analysis of a video's media. | Reads | No |
@@ -39,7 +39,7 @@ Guide: [Media and publishing](/mcp-server/media-and-publishing).
 
 `list_videos`
 
-Lists the account's videos (interactive projects), newest change first, optionally by folder, words in the name or description, or visibility (DRAFT, UNLISTED, PRIVATE, PUBLIC), with ids, links and basic facts; get_video gives one in detail. Uploaded files: list_media.
+Lists the account's videos (interactive videos; the studio also calls them projects), newest change first, optionally by folder, words in the name or description, or visibility (DRAFT, UNLISTED, PRIVATE, PUBLIC), with ids, links and basic facts; get_video gives one in detail. Uploaded files: list_media.
 
 | | |
 |---|---|
