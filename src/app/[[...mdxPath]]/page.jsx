@@ -66,7 +66,8 @@ export default async function Page(props) {
 
   try {
     const result = await importPage(slug)
-    const { default: MDXContent, toc, metadata } = result
+    // no "Last updated on": the date Nextra reads from git is the same old day on every page
+    const { default: MDXContent, toc, metadata: { timestamp: _timestamp, ...metadata } } = result
     return (
       <Wrapper toc={toc} metadata={metadata}>
         <MDXContent {...props} params={params} />
