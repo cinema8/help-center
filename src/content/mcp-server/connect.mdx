@@ -9,11 +9,7 @@ og:title: "Connect an AI assistant to Cinema8"
 og:description: "Add the Cinema8 MCP Server to Claude, ChatGPT, VS Code and other AI assistants."
 ---
 
-{/* Rule (cinema8-mcp PLAN §14.3, the owner's decision of 2026-12-12): every assistant people use gets written steps.
-    Claude, ChatGPT Business and VS Code worked end to end on 2026-12-09 against the test environment (P0b,
-    ~/claude-work/cinema8-mcp/p0b/ACCEPTANCE.md) and say "Tested end to end". Claude Code, Cursor, Codex and Gemini CLI
-    follow their vendors' documentation, read 2026-12-12 (p7d/help-review/), and say that Cinema8 has not tested them yet;
-    when one is tested, say so in its section. The vendors' menu names: check them again before launch. */}
+{/* Every assistant people use gets written steps. The menu names are the vendors' and change: check them now and then. */}
 
 # Connect an assistant
 
@@ -42,9 +38,12 @@ Cinema8 calls it a connection and lists it under **My account → Connected agen
 - [Claude Code](#claude-code), [Cursor](#cursor), [Codex](#codex) and [Gemini CLI](#gemini-cli)
 - [Other MCP clients](#other-mcp-clients): any assistant that can add a remote MCP server
 
+Cinema8 is not in Claude's connector directory or ChatGPT's plugin directory yet, so a search there does not find it: add
+it with the address, as below.
+
 ## Claude [#claude]
 
-Tested end to end in December 2026. Custom connectors work on every Claude plan. The Free plan allows a single custom
+Custom connectors work on every Claude plan. The Free plan allows a single custom
 connector; you choose its tools on the consent page when you connect it
 ([Choose the assistant's tools](/mcp-server/connection-addresses#choose-when-connecting)). On Team and Enterprise plans an Owner adds the connector for the organization once, and each member
 then connects it for themselves.
@@ -84,10 +83,7 @@ Other ways to do step 1:
 
 Things to know:
 
-- **AI generation in Claude:** add `https://mcp.cinema8.com/mcp` as a custom connector, as above, and tick
-  **Spend AI tokens** when you connect. Cinema8 is not in Claude's connector directory yet; when it is listed, that
-  connector will offer the other tools on its consent page but never AI generation, which Anthropic's directory does
-  not list, nor widget authoring.
+- **AI generation:** tick **Spend AI tokens** when you connect.
 - **To change the tools later:** **Settings → Connectors → Cinema8 → Disconnect**, then **Connect**, and tick again.
 - Turn the connector on in each chat where you want Cinema8 (step 3).
 - The Claude desktop and mobile apps use the connectors you add here. Claude Desktop's `claude_desktop_config.json`
@@ -95,17 +91,14 @@ Things to know:
 - Claude has its own approval setting for tools. Keep it on for tools that change things; Cinema8's own confirmations
   and approvals come on top of it.
 
-{/* OWNER: Cinema8's submission to Claude's connector directory is pending (2026-12-12). When it is listed, change
-    "is not in Claude's connector directory yet; when it is listed, that connector will have" to the present tense here
-    and in ai-tools.mdx, and add the directory as the first way to connect. */}
+{/* When Cinema8 is listed in Claude's connector directory, name the directory here as the first way to connect. That
+    connector has no AI generation and no widget authoring: keep the custom connector's steps for those. */}
 
 ## ChatGPT [#chatgpt]
 
-Tested end to end in December 2026, in a Business workspace.
-
 **You need:** a ChatGPT **Business**, **Enterprise** or **Edu** workspace, on the web, and an admin or owner of the
 workspace to add Cinema8 once; members then use it. OpenAI's help names only these plans for adding your own MCP
-server, and Cinema8 has not been connected from ChatGPT Free, Plus or Pro.
+server, not ChatGPT Free, Plus or Pro.
 
 {/* Vendor facts re-read today, 2026-12-10: help.openai.com/en/articles/12584461 "Connecting custom MCP servers in
     ChatGPT" (Business and Enterprise/Edu; web only; Business: only admins and owners create and publish; Enterprise/Edu:
@@ -152,7 +145,7 @@ with other toolsets.
 
 ## VS Code [#vs-code]
 
-Tested end to end in December 2026, with VS Code 1.149. VS Code uses Cinema8 in **Chat** (GitHub Copilot) in **Agent**
+VS Code uses Cinema8 in **Chat** (GitHub Copilot) in **Agent**
 mode.
 
 1. Run **Chat: Open Customizations** from the Command Palette, open **MCP Servers** and select **Add Server** (**+**) in
@@ -188,8 +181,6 @@ Things to know:
 
 ## Claude Code [#claude-code]
 
-These steps follow Claude Code's documentation; Cinema8 has not tested them end to end yet.
-
 1. In a terminal, add Cinema8. Keep the quotes; `--scope user` makes it available in every project:
 
    ```bash
@@ -210,7 +201,7 @@ Things to know:
 
 ## Cursor [#cursor]
 
-These steps follow Cursor's documentation; Cinema8 has not tested them end to end yet.
+These steps follow Cursor's own documentation.
 
 1. Open **Cursor Settings → Tools & MCP** and select **New MCP Server**. Cursor opens its `mcp.json` file
    (`~/.cursor/mcp.json` for all your projects).
@@ -230,7 +221,7 @@ These steps follow Cursor's documentation; Cinema8 has not tested them end to en
 
 ## Codex [#codex]
 
-These steps follow OpenAI's Codex documentation; Cinema8 has not tested them end to end yet. The Codex CLI, its IDE
+These steps follow OpenAI's own documentation. The Codex CLI, its IDE
 extension and the ChatGPT desktop app share this setting.
 
 1. Add Cinema8 to `~/.codex/config.toml`:
@@ -251,7 +242,7 @@ extension and the ChatGPT desktop app share this setting.
 
 ## Gemini CLI [#gemini-cli]
 
-These steps follow the Gemini CLI documentation; Cinema8 has not tested them end to end yet.
+These steps follow Gemini CLI's own documentation.
 
 1. Add Cinema8 to `~/.gemini/settings.json` (for every project) or to `.gemini/settings.json` in one project:
 

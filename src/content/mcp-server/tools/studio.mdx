@@ -111,7 +111,7 @@ Connections pinned to an earlier tool version (`/mcp/2026-12-01`) get its earlie
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `revision` | number | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `elements` | array | Each element as the new Creative Studio stores it, with every time in seconds: id, type, name, start, end, layer, z, visible, closable, box (percent), the type's own fields (html, question&#123;…&#125;, settings&#123;…&#125; …), actions [&#123;on, type, …, if, condition&#125;] where condition is the rule form of if, managed, legacy. |
 | `refs` | object | Names of what the elements point at: images, media, videos, templates, webhooks, forms. |
@@ -300,7 +300,7 @@ Adds 1–10 elements on a video's picture as one revision. A button is a text wi
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -312,7 +312,7 @@ Adds 1–10 elements on a video's picture as one revision. A button is a text wi
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `revision` | number | The revision now: give it to the next write. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. |
 | `replayed` | boolean, optional |  |
@@ -344,7 +344,7 @@ Places 1–10 widgets from search_widgets on a video as one revision; settings b
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -356,7 +356,7 @@ Places 1–10 widgets from search_widgets on a video as one revision; settings b
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `revision` | number | The revision now: give it to the next write. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. |
 | `replayed` | boolean, optional |  |
@@ -389,7 +389,7 @@ Adds 1–10 questions to a video as one revision, each pausing it at `at`. A sin
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -419,7 +419,7 @@ Adds 1–10 moments to a video as one revision, at `at` seconds: jump_to (time: 
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -449,7 +449,7 @@ Changes 1–50 elements of a video as one revision; only the fields given change
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -479,7 +479,7 @@ Changes one question as one revision: text, rows (options, blanks, drop_items or
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -517,7 +517,7 @@ Replaces the whole action list of one element (a hotspot's click, a question's c
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -548,7 +548,7 @@ Changes how the player plays one video, as one revision: switches (show_correct_
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -563,7 +563,7 @@ Changes how the player plays one video, as one revision: switches (show_correct_
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `revision` | number | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. |
 | `settings` | object |  |
@@ -588,7 +588,7 @@ Deletes 1–50 elements of a video as one revision; actions that pointed at them
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -709,7 +709,7 @@ Brings a video's interactive layer back to a stored revision (list_scene_revisio
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -722,7 +722,7 @@ Brings a video's interactive layer back to a stored revision (list_scene_revisio
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `revision` | number | The revision now: give it to the next write. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. |
 | `replayed` | boolean, optional |  |

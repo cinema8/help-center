@@ -150,7 +150,7 @@ A video's share link and embed code as the studio makes them, and who it plays f
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `hash_id` | string |  |
 | `type` | string |  (one of `inline`, `iframe`, `popover_thumbnail`, `popover_link`) |
 | `share_url` | string |  |
@@ -190,7 +190,7 @@ Cinema8's analysis of a video's media: the timed transcript (by time range or wo
 | Field | Type | Meaning |
 |---|---|---|
 | `media_id` | number |  |
-| `video_id` | number, optional | The video to change. |
+| `video_id` | number, optional | The video. |
 | `status` | string |  (one of `not_started`, `processing`, `ready`, `failed`) |
 | `job_id` | string, optional | While the analysis runs: follow it with get_job. |
 | `error` | object, optional |  |
@@ -230,7 +230,7 @@ A video's subtitle tracks (language, how each was made, whether it is ready), or
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `tracks` | array, optional |  |
 | `language` | object, optional |  |
 | `status` | string, optional |  (one of `ready`, `processing`, `failed`) |
@@ -331,7 +331,7 @@ Creates or replaces a video's subtitle track in one language from cues (seconds,
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `language` | string |  |
 | `track_id` | number |  |
 | `cue_count` | number |  |
@@ -369,7 +369,7 @@ Sets a video's chapter menu: titles with whole-second starts, the chapters its a
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `chapters` | array |  |
 | `replaced` | boolean |  |
 | `previous_kept` | boolean |  |
@@ -394,7 +394,7 @@ Changes only the named fields of a video: name, description, tags (replaced; [] 
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `name` | string, optional |  |
 | `description` | string, optional |  |
 | `tags` | array, optional |  |
@@ -407,7 +407,7 @@ Changes only the named fields of a video: name, description, tags (replaced; [] 
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `hash_id` | string |  |
 | `name` | string |  |
 | `description` | string |  |
@@ -435,14 +435,14 @@ Copies a video with its interactive layer, chapters and subtitles into a new DRA
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `name` | string, optional |  |
 
 **Result**
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `hash_id` | string |  |
 | `name` | string |  |
 | `visibility` | string |  |
@@ -468,7 +468,7 @@ Sets who can watch a video. visibility: DRAFT (account only), PRIVATE (password,
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `visibility` | string, optional |  (one of `DRAFT`, `PRIVATE`, `UNLISTED`, `PUBLIC`) |
 | `password` | string, optional |  |
 | `allowed_domains` | array, optional | Host names. |
@@ -479,7 +479,7 @@ Sets who can watch a video. visibility: DRAFT (account only), PRIVATE (password,
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `visibility` | string |  (one of `DRAFT`, `PRIVATE`, `UNLISTED`, `PUBLIC`) |
 | `has_password` | boolean |  |
 | `allowed_domains` | array |  |
@@ -506,7 +506,7 @@ Translates a video's finished subtitle track into up to 10 languages (ISO 639-1)
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `from_language` | string |  |
 | `to_languages` | array |  |
 | `replace` | boolean, optional |  (default `false`) |
@@ -516,7 +516,7 @@ Translates a video's finished subtitle track into up to 10 languages (ISO 639-1)
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `job_id` | string, optional |  |
 | `started` | array |  |
 | `skipped` | array |  |

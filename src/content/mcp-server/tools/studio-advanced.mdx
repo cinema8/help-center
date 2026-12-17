@@ -54,7 +54,7 @@ The interactive layer of a video in the Scene Document form the studio saves (sc
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `revision` | number | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `document` | object | The Scene Document (cinema8://reference/scene-changes), times in seconds. |
 | `truncated` | boolean |  |
@@ -78,7 +78,7 @@ Applies changes in the Scene Document form (get_scene_document; times in seconds
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `revision` | integer | The revision of your last read or write of the video; a stale one answers `conflict`. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. (default `false`) |
 | `idempotency_key` | string, optional | A repeat with the same key answers the first result instead of changing again. |
@@ -90,7 +90,7 @@ Applies changes in the Scene Document form (get_scene_document; times in seconds
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `revision` | number | The revision now: give it to the next write. |
 | `dry_run` | boolean, optional | Check the change and show its result without saving it. |
 | `replayed` | boolean, optional |  |

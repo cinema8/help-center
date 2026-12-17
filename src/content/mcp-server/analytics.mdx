@@ -60,16 +60,12 @@ A change against the previous period compares the same number of days just befor
 ## Viewer-level data [#viewer-data]
 
 Who watched, one row per view; one viewer's path; who answered a question and what; form sign-ups and other collection
-records; and [reports on people](#people) across your account. This is personal data, so it is not in the default
-address. An assistant gets it only when all three hold:
+records; and [reports on people](#people) across your account. This is personal data, so an assistant gets it only when
+you tick the **View viewer data** permission as you connect; on the default address, that also brings the viewer data
+tools. For a connection with viewer data only, use `https://mcp.cinema8.com/mcp?toolsets=viewers`. An account admin can
+keep people from granting it: see [For account admins](/mcp-server/permissions#for-account-admins).
 
-- the connection has the viewer data tools (on the default address they come with the **View viewer data**
-  permission; or `https://mcp.cinema8.com/mcp?toolsets=viewers` for viewer data only);
-- you ticked the **View viewer data** permission;
-- viewer data is switched on for your account (until then the tools say so; an account admin can ask Cinema8 about
-  it).
-
-It never includes IP addresses or locations.
+It never includes IP addresses, or where a viewer is beyond the country.
 
 ## Reports on people [#people]
 
@@ -110,8 +106,8 @@ Periods are up to 12 months. For a long list, the assistant can make the same ta
 
 ## Things to know [#things-to-know]
 
-- One question covers at most 180 days (reports on people: 12 months). Days are counted in the time zone you name,
-  otherwise in UTC; every answer says which.
+- One question covers at most 180 days; a custom report up to two years, a report on people up to 12 months. Days are
+  counted in the time zone you name, otherwise in UTC; every answer says which.
 - A custom report gives at most 1,000 rows; groups of fewer than 5 viewers are merged into “other”.
 - Exports: 10 an hour per connection.
 - A/B test results come with the [A/B tests](/mcp-server/ab-tests-and-crm) tools; what viewers asked Ask AI comes with

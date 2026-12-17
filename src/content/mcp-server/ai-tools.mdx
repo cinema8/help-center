@@ -18,9 +18,6 @@ Cinema8's AI generation spends AI tokens, so it is never in the default address.
   [Choose the assistant's tools](/mcp-server/connection-addresses).
 - **Permissions:** Spend AI tokens, ticked on the consent page. Without it, the assistant can still list the AI tools
   and estimate prices.
-- **In Claude:** add one of these addresses as a custom connector. Cinema8 is not in Claude's connector directory yet;
-  when it is listed, that connector will have the default tools and never AI generation, which Anthropic's directory
-  does not list.
 
 **Every generation is priced first and asks you in the chat.** One yes starts exactly one job; a repeated yes never
 starts a second.
@@ -63,9 +60,9 @@ Indonesian. It works in two paid steps, each priced and asked first:
 
 After watching, you can ask for a change, which makes a new version (about 120 to 140 tokens for a 3.5-minute video:
 the music is made again for the whole video). The assistant does not read files: for a video from your documents, paste
-their text or ask the assistant to read them first. Films are kept 30 days for changes; the saved videos stay in your
-library. A short clip (a few seconds of footage) is **generate_video**, and a person reading your text on camera is the
-talking presenter.
+their text or ask the assistant to read them first. Animated videos are kept 30 days for changes; the saved videos stay
+in your library. For a few seconds of footage, ask for a short video clip instead; for a person reading your text on
+camera, ask for a talking presenter.
 
 **Ask AI** lets viewers chat with a video and get answers that cite its moments. Switching it on is priced and asks you
 first: each video's analysis is charged. After that, every question a viewer asks is billed to the account's AI tokens,
@@ -86,7 +83,7 @@ questions viewers ask Ask AI. AI tokens themselves are bought by a person in the
 | Action | What it does | Tool |
 |---|---|---|
 | Find and price | What can be generated; what it would cost | [`list_ai_tools`](/mcp-server/tools/ai#list_ai_tools), [`estimate_ai_cost`](/mcp-server/tools/ai#estimate_ai_cost) |
-| Animated video | Plan, change the plan, make the video, change it after watching; read a film | [`plan_animated_video`](/mcp-server/tools/ai#plan_animated_video), [`render_animated_video`](/mcp-server/tools/ai#render_animated_video), [`get_animated_video`](/mcp-server/tools/ai#get_animated_video) |
+| Animated video | Plan, change the plan, make the video, change it after watching; read one again | [`plan_animated_video`](/mcp-server/tools/ai#plan_animated_video), [`render_animated_video`](/mcp-server/tools/ai#render_animated_video), [`get_animated_video`](/mcp-server/tools/ai#get_animated_video) |
 | Generate | Images, video clips, avatar videos, speech | [`generate_image`](/mcp-server/tools/ai#generate_image), [`generate_video`](/mcp-server/tools/ai#generate_video), [`generate_avatar_video`](/mcp-server/tools/ai#generate_avatar_video), [`generate_speech`](/mcp-server/tools/ai#generate_speech) |
 | Clean up | A library item into a new one | [`enhance_media`](/mcp-server/tools/ai#enhance_media) |
 | Save | A result again, or a copy in another folder | [`save_ai_result`](/mcp-server/tools/ai#save_ai_result) |

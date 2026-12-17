@@ -54,13 +54,13 @@ The form a video shows before it starts (lead capture): its fields with type, re
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 
 **Result**
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `video_name` | string |  |
 | `visibility` | string |  |
 | `has_form` | boolean |  |
@@ -92,7 +92,7 @@ Replaces a video's intro form (viewers fill it in before the video starts), remo
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `fields` | array, optional |  |
 | `intro_html` | string, optional | text above the fields; simple HTML |
 | `consent` | object, optional | a required checkbox; null removes it |
@@ -105,7 +105,7 @@ Replaces a video's intro form (viewers fill it in before the video starts), remo
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `video_name` | string |  |
 | `visibility` | string |  |
 | `has_form` | boolean |  |
@@ -468,7 +468,7 @@ Gives named people their own watch link to a video: shown to the user to copy on
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `deliver` | string |  (one of `links`, `email`) |
 | `people` | array |  |
 | `valid_from` | string, optional | ISO date-time |
@@ -481,7 +481,7 @@ Gives named people their own watch link to a video: shown to the user to copy on
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `deliver` | string |  (one of `links`, `email`) |
 | `created` | array, optional | links: the personal links made (never the links themselves). |
 | `sent` | number, optional | email: e-mails sent. |
@@ -507,7 +507,7 @@ A video's personal links by label: valid dates, first played, still usable or no
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `query` | string, optional | label contains |
 | `state` | string, optional |  (one of `usable`, `expired`, `all`) |
 | `limit` | integer, optional |  (default `25`) |
@@ -542,7 +542,7 @@ Packages a video for an LMS as SCORM 1.2 or 2004; the video stays hosted by Cine
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `version` | string, optional |  (one of `2004`, `1.2`; default `"1.2"`) |
 | `complete_after_seconds` | integer, optional | watch time that marks it complete |
 | `subtitle_language` | string, optional |  |

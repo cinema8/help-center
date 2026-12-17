@@ -21,11 +21,13 @@ not make a new version; removing or renaming a tool, or changing what an input m
 
 ## 2026-12-18 [#v2026-12-18]
 
-**Added, before launch (same version: additive)**
+The first public release of the Cinema8 MCP Server. The lists below compare it with the earlier version, `2026-12-01`.
+
+**Added**
 
 - Animated videos: `plan_animated_video` (a narrated, captioned animated video's plan, or a change to it),
-  `render_animated_video` (the video, or a change after watching: a new version) and `get_animated_video` (your films and
-  a film's plan, versions and prices), in the AI tools. See [Animated videos](/mcp-server/ai-tools#animated-videos).
+  `render_animated_video` (the video, or a change after watching: a new version) and `get_animated_video` (your
+  animated videos, or one video's plan, versions and prices), in the AI tools. See [Animated videos](/mcp-server/ai-tools#animated-videos).
 
 - Choose the tools when you connect: on the default address, the consent page has a **Tools** section where you tick
   the toolsets you want besides the default ones; **View viewer data** and **Spend AI tokens** bring their tools too. To
@@ -39,9 +41,7 @@ not make a new version; removing or renaming a tool, or changing what an input m
   [Reports on people](/mcp-server/analytics#people).
 
 - `toolsets=all`: every toolset on one connection (`https://mcp.cinema8.com/mcp?toolsets=all`), AI generation
-  included; only `search` stays a connection of its own. `https://mcp.cinema8.com/mcp/claude` is the address Claude's
-  connector directory will use once Cinema8 is listed there: the default tools, and never AI generation (with
-  `toolsets=all`, every toolset but AI).
+  included; only `search` stays a connection of its own.
 
 - Views in the chat (MCP Apps), for assistants that show them: charts on `get_analytics_overview`,
   `get_video_analytics`, `compare_videos` and `get_audience_breakdown`; an upload panel on `start_media_upload`; a
@@ -51,9 +51,9 @@ not make a new version; removing or renaming a tool, or changing what an input m
   [Sending feedback](/mcp-server/using#send-feedback).
 - Opt-in toolset `search` (`?read_only=true&toolsets=search`, read only, on its own): `search` and `fetch`, for ChatGPT
   company knowledge. See [ChatGPT company knowledge](/mcp-server/connect#chatgpt-company-knowledge).
-- Skills 1.0.1: `quiz-from-video`, `chapters-and-subtitles`, `product-tour`, `lead-capture`, `branching-scenario`,
-  `reading-cinema8-analytics`, `interactive-video-design`, `widget-authoring`, under the Apache License 2.0; served over
-  MCP where switched on, and as files at `https://mcp.cinema8.com/.well-known/agent-skills/`. The prompts are made from
+- Skills: `quiz-from-video`, `chapters-and-subtitles`, `product-tour`, `branching-scenario`,
+  `reading-cinema8-analytics` and `interactive-video-design` 1.0.2, `lead-capture` and `widget-authoring` 1.0.3, under the
+  Apache License 2.0; served over MCP to assistants that take skills from a server, and as files at `https://mcp.cinema8.com/.well-known/agent-skills/`. The prompts are made from
   them. See [Skills](/mcp-server/skills).
 - Opt-in toolset `widget-authoring`: `list_my_widgets`, `get_widget_source`, `list_widget_versions`,
   `create_widget_draft`, `update_widget_draft`, `validate_widget_draft`, `preview_widget_draft`,
@@ -62,7 +62,7 @@ not make a new version; removing or renaming a tool, or changing what an input m
   person publishes every widget in the widget editor.
 - Analytics: `describe_report_schema`, `query_report` (custom reports) and `start_report_export` (CSV or Excel).
 - Opt-in toolset `viewers`: `list_viewers`, `get_viewer_journey`, `list_viewer_answers`, `list_collections`,
-  `list_collection_records` (viewer-level data, where switched on for the account).
+  `list_collection_records` (viewer-level data, with the **View viewer data** permission).
 - Opt-in toolset `ai`: `list_ai_tools`, `estimate_ai_cost`, `generate_image`, `generate_video`, `generate_avatar_video`,
   `generate_speech`, `dub_video` (not available yet), `enhance_media`, `save_ai_result`, `set_ask_ai`,
   `get_ask_ai_insights`. Every generation is priced and asks first, within the connection's daily AI budget.

@@ -11,7 +11,7 @@ Who watched: viewers, their journeys and answers, form sign-ups; a person's view
 
 Opt-in: when you connect with the default address, tick **View viewer data** on the consent page; or connect with the address `https://mcp.cinema8.com/mcp?toolsets=viewers`, which lists 11 tools (these and the core tools).
 
-Viewer-level data reaches an assistant only when it is switched on for your account; until then these tools answer `unsupported` and aggregate analytics still work. An account admin can ask Cinema8 about it. The connection also needs the View viewer data permission.
+Viewer-level data is personal data: an assistant gets it only when you tick the **View viewer data** permission as you connect. It is sent to that assistant.
 
 Guide: [Analytics](/mcp-server/analytics).
 
@@ -49,7 +49,7 @@ Who watched one video, one row per view: the viewer (name, e-mail or reference w
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `from` | string, optional | YYYY-MM-DD; left out: the last 30 days. |
 | `to` | string, optional |  |
 | `timezone` | string, optional |  (default `"UTC"`) |
@@ -92,7 +92,7 @@ One viewer's path from a video: the videos it led to, what they watched, clicked
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `viewer` | string | From list_viewers or list_viewer_answers. |
 | `from` | string, optional | YYYY-MM-DD; left out: the last 30 days. |
 | `to` | string, optional |  |

@@ -9,7 +9,7 @@ description: "The AI tools of the Cinema8 MCP Server: what each does, the permis
 
 AI generation (images, speech, short video clips, narrated animated videos, avatar videos, media clean-up) that spends AI tokens.
 
-Opt-in: when you connect with the default address, tick **Spend AI tokens** on the consent page (not offered on Claude's directory connector); or connect with the address `https://mcp.cinema8.com/mcp?toolsets=ai`, which lists 18 tools (these and the core tools).
+Opt-in: when you connect with the default address, tick **Spend AI tokens** on the consent page; or connect with the address `https://mcp.cinema8.com/mcp?toolsets=ai`, which lists 18 tools (these and the core tools).
 
 Every generation is priced first and asks you in the chat; spending stays within the daily AI budget you chose for the connection and the account's AI tokens. **Dubbing is not available yet**: `dub_video` is listed but cannot be used until Cinema8 switches it on. See [AI tools](/mcp-server/ai-tools).
 
@@ -387,7 +387,7 @@ What viewers asked a video's Ask AI in a period: conversations, questions, their
 
 | Name | Type | Meaning |
 |---|---|---|
-| `video_id` | integer | The video to change. |
+| `video_id` | integer | The video. |
 | `from` | string, optional | YYYY-MM-DD; left out: the last 30 days. |
 | `to` | string, optional |  |
 | `timezone` | string, optional |  (default `"UTC"`) |
@@ -398,7 +398,7 @@ What viewers asked a video's Ask AI in a period: conversations, questions, their
 
 | Field | Type | Meaning |
 |---|---|---|
-| `video_id` | number | The video to change. |
+| `video_id` | number | The video. |
 | `period` | object |  |
 | `conversations` | number |  |
 | `conversations_with_questions` | number |  |

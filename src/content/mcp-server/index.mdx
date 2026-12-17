@@ -10,9 +10,6 @@ og:title: "Cinema8 MCP Server"
 og:description: "Connect Claude, ChatGPT and other AI assistants to your Cinema8 account."
 ---
 
-{/* Hidden for the pilot (cinema8-mcp PLAN decision 26): opens by link only; src/lib/launch.js lists the category at
-    launch. Written from cinema8-mcp at tool version 2026-12-18 and the P7b contracts (2026-12-10). */}
-
 # Cinema8 MCP Server
 
 The Cinema8 MCP Server lets an AI assistant such as Claude or ChatGPT work in your Cinema8 account for you: find your
@@ -59,20 +56,13 @@ Every example works with the default tools, except the last two: tick **Sharing 
 
 ## Supported assistants [#supported-assistants]
 
-Tested end to end in December 2026 (sign-in and tool calls, in each assistant):
-
 - **Claude** (claude.ai and the Claude apps), as a custom connector: [steps](/mcp-server/connect#claude)
 - **ChatGPT** Business, Enterprise and Edu, added by a workspace admin: [steps](/mcp-server/connect#chatgpt)
 - **VS Code** (GitHub Copilot Chat in Agent mode): [steps](/mcp-server/connect#vs-code)
+- For developers: [Claude Code](/mcp-server/connect#claude-code), [Cursor](/mcp-server/connect#cursor),
+  [Codex](/mcp-server/connect#codex) and [Gemini CLI](/mcp-server/connect#gemini-cli)
 
-{/* OWNER: the three were tested against the test environment (P0b, 2026-12-09). Before launch, run each once against
-    production and keep or change "December 2026". The others follow their vendors' documentation (the owner's decision
-    of 2026-12-12, PLAN §14.3); move one up to the tested list once it has worked end to end. */}
-
-Also with steps, following each tool's own documentation (not yet tested end to end by Cinema8):
-[Claude Code](/mcp-server/connect#claude-code), [Cursor](/mcp-server/connect#cursor),
-[Codex](/mcp-server/connect#codex) and [Gemini CLI](/mcp-server/connect#gemini-cli). Any other assistant that can add a
-remote MCP server with a sign-in in the browser should work too: see
+Any other assistant that can add a remote MCP server with a sign-in in the browser should work too: see
 [Other MCP clients](/mcp-server/connect#other-mcp-clients).
 
 ## Before you connect [#before-you-connect]
