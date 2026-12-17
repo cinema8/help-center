@@ -115,7 +115,8 @@ Two things to know about an address with `toolsets=`:
 ### Build an address [#build-an-address]
 
 Tick the toolsets you want: the builder writes the address, counts the tools, and adds it to Claude in one click. For
-other assistants, copy the address and follow the steps in [Connect an assistant](/mcp-server/connect).
+other assistants, copy the address and follow the steps in [Connect an assistant](/mcp-server/connect) or
+[Connect developer tools](/mcp-server/connect-developer-tools).
 
 <McpAddressBuilder />
 
@@ -153,9 +154,19 @@ Every address also has the core tools: who is connected and what the connection 
 following long-running work, and sending feedback to Cinema8. The [tool reference](/mcp-server/tools) lists every tool
 of every toolset; it marks the toolsets that are not in the default address as opt-in.
 
-One address stands alone: `https://mcp.cinema8.com/mcp?read_only=true&toolsets=search`, for
-[ChatGPT company knowledge](/mcp-server/connect#chatgpt-company-knowledge). It is never part of another address, the
-all-tools address included.
+### ChatGPT company knowledge [#chatgpt-company-knowledge]
+
+ChatGPT's company knowledge (Business, Enterprise and Edu) answers questions from the sources your workspace
+connected, when they offer search and fetch. Cinema8 has an address made for it, which stands alone: it is never part of
+another address, the all-tools address included.
+
+`https://mcp.cinema8.com/mcp?read_only=true&toolsets=search`
+
+It is read only and lists five tools: `search` (finds videos by words in their name, description or what is said in
+them), `fetch` (the full text of one video: its description, summary, chapters, the interactive layer in brief and the
+timed transcript) and three core tools. Answers cite each video's link in the studio, which opens with the reader's own
+Cinema8 sign-in. It finds only videos, and only what the connected person may see in the studio. A workspace admin adds
+it as a custom MCP server, with the [steps for ChatGPT](/mcp-server/connect#chatgpt) and this address.
 
 ## How an address is written [#how-it-is-written]
 

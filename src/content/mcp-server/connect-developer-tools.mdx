@@ -1,0 +1,156 @@
+---
+title: "Connect VS Code, Claude Code, Cursor, Codex or Gemini CLI to Cinema8"
+description: "Add the Cinema8 MCP Server to VS Code, Claude Code, Cursor, Codex, Gemini CLI or any other MCP client: the address, the settings file or command for each, and how to sign in."
+
+og:type: website
+og:locale: en_US
+og:site_name: Cinema8 Help Center
+og:title: "Connect developer tools to Cinema8"
+og:description: "Add the Cinema8 MCP Server to VS Code, Claude Code, Cursor, Codex or Gemini CLI."
+---
+
+# Connect developer tools
+
+The steps for coding assistants and other MCP clients. For Claude and ChatGPT, see
+[Connect an assistant](/mcp-server/connect).
+
+```text
+https://mcp.cinema8.com/mcp
+```
+
+Each one opens cinema8.com to sign in; there is no API key. The address gives the default tools: for more, fewer or read
+only, see [Choose the assistant's tools](/mcp-server/connection-addresses).
+
+- [VS Code](#vs-code) (GitHub Copilot Chat)
+- [Claude Code](#claude-code)
+- [Cursor](#cursor)
+- [Codex](#codex)
+- [Gemini CLI](#gemini-cli)
+- [Other MCP clients](#other-mcp-clients)
+
+## VS Code [#vs-code]
+
+VS Code uses Cinema8 in **Chat** (GitHub Copilot) in **Agent** mode.
+
+1. Run **Chat: Open Customizations** from the Command Palette, open **MCP Servers** and select **Add Server** (**+**) in
+   the **User** group.
+2. Choose **HTTP**, enter `https://mcp.cinema8.com/mcp` (or another [connection address](/mcp-server/connection-addresses)) and
+   the name `cinema8`, then **Global** and **Copilot Global**.
+3. The first time, sign in from the server list: open **cinema8** under **MCP Servers** and choose **Authenticate**.
+   cinema8.com opens: sign in, check the account and the permissions, and select **Allow Visual Studio Code**.
+4. In Chat, choose **Agent**.
+5. Ask: *“Which Cinema8 account am I connected to, and what may you do in it?”*
+
+VS Code keeps the server in `~/.copilot/mcp-config.json`, which Copilot CLI reads too:
+
+```json
+{
+  "mcpServers": {
+    "cinema8": { "type": "http", "url": "https://mcp.cinema8.com/mcp", "tools": ["*"] }
+  }
+}
+```
+
+Things to know:
+
+- Chat does not open the sign-in by itself: choose **Authenticate** (or **Start**) in the server list the first time.
+- VS Code's older `mcp.json` file (with `servers`) still works but is being retired by VS Code; the steps above use the
+  current way.
+
+## Claude Code [#claude-code]
+
+1. In a terminal, add Cinema8. Keep the quotes; `--scope user` makes it available in every project:
+
+   ```bash
+   claude mcp add --transport http --scope user cinema8 'https://mcp.cinema8.com/mcp'
+   ```
+
+2. Start Claude Code, run `/mcp`, choose **cinema8** and sign in when your browser opens. cinema8.com shows the
+   assistant as **A program on this computer**: check the account and the permissions, and select **Allow**.
+3. Ask: *“Which Cinema8 account am I connected to, and what may you do in it?”*
+
+Things to know:
+
+- Always put the address in single quotes, above all one with `?` or `&` in it (for example
+  `'https://mcp.cinema8.com/mcp?toolsets=all'`): without them the terminal can change or refuse it.
+- Claude Code shows Cinema8's prompts as commands: type `/` to see them.
+- It can upload a video or audio file from your computer directly: see
+  [Uploading files](/mcp-server/media-and-publishing#uploading-files).
+
+## Cursor [#cursor]
+
+These steps follow Cursor's own documentation.
+
+1. Open **Cursor Settings → Tools & MCP** and select **New MCP Server**. Cursor opens its `mcp.json` file
+   (`~/.cursor/mcp.json` for all your projects).
+2. Add Cinema8 and save. If the file already lists other servers, add the `cinema8` entry next to them:
+
+   ```json
+   {
+     "mcpServers": {
+       "cinema8": { "url": "https://mcp.cinema8.com/mcp" }
+     }
+   }
+   ```
+
+3. Back in **Tools & MCP**, select **Connect** next to **cinema8** and sign in when your browser opens: check the account
+   and the permissions, and select **Allow**.
+4. In the chat, in Agent mode, ask: *“Which Cinema8 account am I connected to, and what may you do in it?”*
+
+## Codex [#codex]
+
+These steps follow OpenAI's own documentation. The Codex CLI, its IDE
+extension and the ChatGPT desktop app share this setting.
+
+1. Add Cinema8 to `~/.codex/config.toml`:
+
+   ```toml
+   [mcp_servers.cinema8]
+   url = "https://mcp.cinema8.com/mcp"
+   ```
+
+2. Sign in from a terminal:
+
+   ```bash
+   codex mcp login cinema8
+   ```
+
+   Your browser opens cinema8.com: check the account and the permissions, and select **Allow**.
+3. Ask: *“Which Cinema8 account am I connected to, and what may you do in it?”*
+
+## Gemini CLI [#gemini-cli]
+
+These steps follow Gemini CLI's own documentation.
+
+1. Add Cinema8 to `~/.gemini/settings.json` (for every project) or to `.gemini/settings.json` in one project:
+
+   ```json
+   {
+     "mcpServers": {
+       "cinema8": { "httpUrl": "https://mcp.cinema8.com/mcp" }
+     }
+   }
+   ```
+
+   Use `httpUrl`, not `url`: in Gemini CLI, `url` is for an older kind of server.
+2. Start Gemini CLI and run `/mcp auth cinema8`. Your browser opens cinema8.com: check the account and the permissions,
+   and select **Allow**.
+3. Ask: *“Which Cinema8 account am I connected to, and what may you do in it?”*
+
+Signing in needs a web browser on the same computer; it does not work in a remote terminal session without one.
+
+## Other MCP clients [#other-mcp-clients]
+
+Any other assistant that can add a **remote** MCP server with a sign-in in the browser can use Cinema8 with these
+details:
+
+| | |
+|---|---|
+| Address | `https://mcp.cinema8.com/mcp`, or another [connection address](/mcp-server/connection-addresses) |
+| Transport | Streamable HTTP (some assistants call it HTTP or remote) |
+| Authentication | OAuth, in the browser; no API key, no client ID or secret |
+
+- Assistants name the address field differently in their settings files: `url`, `serverUrl` or `httpUrl`. Use the one
+  their documentation gives for a remote (HTTP) server.
+- A program on your own computer is shown on the consent page as **A program on this computer**.
+- Assistants that can only start local MCP servers on your computer are not supported.

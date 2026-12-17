@@ -3,6 +3,7 @@
 const meta = {
   '###start': { type: 'separator', title: 'Getting started' },
   connect: 'Connect an assistant',
+  'connect-developer-tools': 'Connect developer tools',
   'connection-addresses': "Choose the assistant's tools",
   permissions: 'Permissions and approvals',
   using: 'Asking your assistant',
