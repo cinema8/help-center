@@ -7,7 +7,7 @@ description: "The AI tools of the Cinema8 MCP Server: what each does, the permis
 
 # AI tools
 
-AI generation (images, speech, short video clips, narrated animated videos, avatar videos, media clean-up) that spends AI tokens.
+AI generation (images, speech, short video clips, narrated explainer videos, avatar videos, media clean-up) that spends AI tokens.
 
 Opt-in: when you connect with the default address, tick **Spend AI tokens** on the consent page; or connect with the address `https://mcp.cinema8.com/mcp?toolsets=ai`, which lists 18 tools (these and the core tools).
 
@@ -34,9 +34,9 @@ Guide: [AI tools](/mcp-server/ai-tools).
 | [`save_ai_result`](#save_ai_result) | Saves a finished AI generation (a generate, dub or enhance job) to the library when its own save failed (for example the library was full), or files a copy in another folder. | Changes | No |
 | [`set_ask_ai`](#set_ask_ai) | Switches Ask AI (viewers chat with the video and get answers that cite its moments) on or off for up to 20 videos. | Changes | In the chat |
 | [`get_ask_ai_insights`](#get_ask_ai_insights) | What viewers asked a video's Ask AI in a period. | Reads | No |
-| [`plan_animated_video`](#plan_animated_video) | A narrated, captioned animated video about a topic, minutes long (vertical. | Changes | In the chat |
-| [`render_animated_video`](#render_animated_video) | Makes the video of an animated video's plan (film_id from plan_animated_video or get_animated_video). | Changes | In the chat |
-| [`get_animated_video`](#get_animated_video) | The account's animated videos (films kept 30 days), or one film. | Reads | No |
+| [`plan_explainer_video`](#plan_explainer_video) | A narrated, captioned explainer video about a topic, minutes long (vertical. | Changes | In the chat |
+| [`render_explainer_video`](#render_explainer_video) | Makes the video of an explainer video's plan (film_id from plan_explainer_video or get_explainer_video). | Changes | In the chat |
+| [`get_explainer_video`](#get_explainer_video) | The account's explainer videos (films kept 30 days), or one film. | Reads | No |
 
 ## AI tools and their prices [#list_ai_tools]
 
@@ -56,7 +56,7 @@ The AI generation tools this account can use, what each needs and how it is pric
 
 | Name | Type | Meaning |
 |---|---|---|
-| `kind` | string, optional | Left out: a summary of all. (one of `image`, `video`, `avatar`, `speech`, `dubbing`, `enhance`, `ask_ai`, `animated_video`) |
+| `kind` | string, optional | Left out: a summary of all. (one of `image`, `video`, `avatar`, `speech`, `dubbing`, `enhance`, `ask_ai`, `explainer_video`) |
 | `language` | string, optional | ISO 639-1: voices for this language. |
 
 **Result**
@@ -68,7 +68,7 @@ The AI generation tools this account can use, what each needs and how it is pric
 | `voices` | array, optional |  |
 | `dubbing_languages` | array, optional |  |
 | `operations` | array, optional |  |
-| `animated_video` | object, optional |  |
+| `explainer_video` | object, optional |  |
 | `balance` | number | The account's AI tokens; null: AI not set up for the account yet. |
 | `daily_budget` | object | This connection's AI tokens a day (UTC). |
 | `notes` | array |  |
@@ -152,7 +152,7 @@ Generates 1–4 images from a text prompt, optionally guided by library images, 
 
 `generate_video`
 
-A short video clip (at most 10 s) from a text prompt, or an animated library image (image_id), saved to the media library as a new video: a shot, a scene, an image brought to life. For a whole narrated video about a topic (minutes long), use plan_animated_video. Priced per second by model and resolution. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
+A short video clip (at most 10 s) from a text prompt, or an animated library image (image_id), saved to the media library as a new video: a shot, a scene, an image brought to life. For a whole narrated video about a topic (minutes long), use plan_explainer_video. Priced per second by model and resolution. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
 
 | | |
 |---|---|
@@ -184,7 +184,7 @@ The same as [`generate_image`](#generate_image).
 
 `generate_avatar_video`
 
-A talking-presenter video from a portrait image and a voice (an audio item, e.g. from generate_speech), saved to the media library: a person reading a given text on camera. Takes 10–30 minutes; a refused portrait costs only its 2-token check. For a narrated animated video about a topic, use plan_animated_video. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
+A talking-presenter video from a portrait image and a voice (an audio item, e.g. from generate_speech), saved to the media library: a person reading a given text on camera. Takes 10–30 minutes; a refused portrait costs only its 2-token check. For a narrated explainer video about a topic, use plan_explainer_video. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
 
 | | |
 |---|---|
@@ -412,11 +412,11 @@ What viewers asked a video's Ask AI in a period: conversations, questions, their
 | `truncated` | boolean, optional |  |
 | `notes` | array |  |
 
-## Plan an animated video [#plan_animated_video]
+## Plan an explainer video [#plan_explainer_video]
 
-`plan_animated_video`
+`plan_explainer_video`
 
-A narrated, captioned animated video about a topic, minutes long (vertical: up to 2 min): a lesson, training, how-to, explainer, promo, product intro or news. The usual answer to "make a video about …". This call writes the plan (about 30 tokens); render_animated_video makes the video after the user has seen it. With film_id it changes a plan: instruction (about 7 tokens) or own edits (free, started at once). Takes no files: put what the user's documents say into request. Spends AI tokens: without confirm_token a call only quotes; the second, with confirm_token, starts and bills one job (get_job).
+A narrated, captioned explainer video about a topic, minutes long (vertical: up to 2 min): a lesson, training, how-to, promo, product intro or news. The usual answer to "make a video about …". This call writes the plan (about 30 tokens); render_explainer_video makes the video after the user has seen it. With film_id it changes a plan: instruction (about 7 tokens) or own edits (free, started at once). Takes no files: put what the user's documents say into request. Spends AI tokens: without confirm_token a call only quotes; the second, with confirm_token, starts and bills one job (get_job).
 
 | | |
 |---|---|
@@ -440,7 +440,7 @@ A narrated, captioned animated video about a topic, minutes long (vertical: up t
 | `music` | boolean, optional |  |
 | `captions` | boolean, optional |  |
 | `ai_pictures` | boolean, optional | New AI pictures, 13 tokens each. |
-| `theme` | string, optional | A look of list_ai_tools kind=animated_video. |
+| `theme` | string, optional | A look of list_ai_tools kind=explainer_video. |
 | `accent_color` | string, optional |  |
 | `image_ids` | array, optional | Library pictures. |
 | `instruction` | string, optional | With film_id: the change in words. |
@@ -454,11 +454,11 @@ A narrated, captioned animated video about a topic, minutes long (vertical: up t
 
 The same as [`generate_image`](#generate_image).
 
-## Make an animated video [#render_animated_video]
+## Make an explainer video [#render_explainer_video]
 
-`render_animated_video`
+`render_explainer_video`
 
-Makes the video of an animated video's plan (film_id from plan_animated_video or get_animated_video): voiced, captioned, with music, saved to the media library as "&lt;title&gt; (v1)"; about 1 token a second of video, taking about as long as the video. With change (and at, the second it is about) it changes the latest version after watching: a new version. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
+Makes the video of an explainer video's plan (film_id from plan_explainer_video or get_explainer_video): voiced, captioned, with music, saved to the media library as "&lt;title&gt; (v1)"; about 1 token a second of video, taking about as long as the video. With change (and at, the second it is about) it changes the latest version after watching: a new version. Spends AI tokens: without confirm_token a call only quotes (a new quote each time); the second call with the same arguments and confirm_token starts and bills exactly one job (get_job).
 
 | | |
 |---|---|
@@ -483,11 +483,11 @@ Makes the video of an animated video's plan (film_id from plan_animated_video or
 
 The same as [`generate_image`](#generate_image).
 
-## Read an animated video [#get_animated_video]
+## Read an explainer video [#get_explainer_video]
 
-`get_animated_video`
+`get_explainer_video`
 
-The account's animated videos (films kept 30 days), or one film: its request, settings, plan (each scene's narration), its versions and the library items they were saved as, a step running on it, and the next steps' prices. Spends nothing.
+The account's explainer videos (films kept 30 days), or one film: its request, settings, plan (each scene's narration), its versions and the library items they were saved as, a step running on it, and the next steps' prices. Spends nothing.
 
 | | |
 |---|---|
