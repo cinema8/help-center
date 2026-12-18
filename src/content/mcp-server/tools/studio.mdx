@@ -46,7 +46,7 @@ Guide: [Creative Studio](/mcp-server/creative-studio).
 
 `get_scene_outline`
 
-A video's interactive layer at a glance: its length and shape, layers, every element as one line in time order (type, name, start and end in seconds, layer, a short summary of its text, options and actions), the variables and which elements set and read them, chapters, warnings. Read this first; get_scene_elements gives full detail.
+A video's interactive layer at a glance: its length and shape, layers, every element as one line in time order (type, name, start and end in seconds, layer, a short summary of its text, options and actions), the variables and which elements set and read them, chapters, warnings (also when the video's analysis, what is said in it, is not ready). Read this first; get_scene_elements gives full detail.
 
 | | |
 |---|---|
@@ -286,7 +286,7 @@ The questions, calls to action and lead forms the Cinema8 AI suggested for a vid
 
 `add_overlay`
 
-Adds 1–10 elements on a video's picture as one revision. A button is a text with an on click action, not a link in its text. Needs the revision of your last read; a published video asks once (live_edit_token).
+Adds 1–10 elements on a video's picture as one revision. A button is a text with an on click action, not a link in its text. Needs the revision of your last read; a published video asks once (live_edit_token). Texts about what is said in the video: read get_video_analysis first, and wait for it while it runs.
 
 | | |
 |---|---|
@@ -375,7 +375,7 @@ Places 1–10 widgets from search_widgets on a video as one revision; settings b
 
 `add_question`
 
-Adds 1–10 questions to a video as one revision, each pausing it at `at`. A singleChoice has one correct option (a poll or branch marks any one); actions run on correct / wrong (e.g. wrong → jump_to). Needs the revision of your last read.
+Adds 1–10 questions to a video as one revision, each pausing it at `at`. A singleChoice has one correct option (a poll or branch marks any one); actions run on correct / wrong (e.g. wrong → jump_to). Needs the revision of your last read. Questions about what is said in the video: read get_video_analysis first, and wait for it while it runs.
 
 | | |
 |---|---|
